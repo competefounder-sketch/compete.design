@@ -1,20 +1,20 @@
 /* Shared COMPETE type. All pages and controls inherit this family. */
 @font-face {
-  font-family:"URW Gothic";
-  src:url("URWGothic-Book.otf") format("opentype");
+  font-family:"Compete Lettering";
+  src:url("CompeteLettering-Text.otf") format("opentype");
   font-style:normal;
   font-weight:100 500;
   font-display:block;
 }
 @font-face {
-  font-family:"URW Gothic";
-  src:url("URWGothic-Demi.otf") format("opentype");
+  font-family:"Compete Lettering";
+  src:url("CompeteLettering-Display.otf") format("opentype");
   font-style:normal;
   font-weight:600 900;
   font-display:block;
 }
 :root {
-  --font-compete:"URW Gothic",sans-serif;
+  --font-compete:"Compete Lettering",sans-serif;
   font-family:var(--font-compete);
   font-synthesis:none;
   color-scheme:light;
