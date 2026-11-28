@@ -159,7 +159,7 @@
       } else if (link.getAttribute('href') === '#login') {
         event.preventDefault();
         if (atLogin()) return;
-        trigger = link;
+        trigger = link.closest('.site-menu')?.querySelector('.menu-toggle') || link;
         const destination = new URL(location.href);
         destination.hash = 'login';
         history.pushState({competeLoginDocument:documentKey}, '', destination);
@@ -172,7 +172,7 @@
         closeLogin();
       }
     });
-    function onHistory() {
+    function onHistory(event) {
       backPending = false;
       const current = new URL(location.href);
       if (current.searchParams.has('theme') && current.searchParams.get('theme') !== root.dataset.theme) {
@@ -180,6 +180,11 @@
         history.replaceState(history.state, '', current);
       }
       renderRoute();
+      // Native fragment restoration may clear focus after the preceding popstate.
+      if (event?.type === 'hashchange' && new URL(event.oldURL).hash === '#login' &&
+          !atLogin() && !flight.length && document.activeElement === document.body) {
+        trigger.focus({preventScroll:true});
+      }
     }
     window.addEventListener('popstate', onHistory);
     window.addEventListener('hashchange', onHistory);
