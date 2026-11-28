@@ -84,9 +84,6 @@
 :root {
   --inset:clamp(24px,6vw,92px);
   --content:1160px;
-  --rule:rgba(22,24,21,.24);
-  --muted:#50554d;
-  --night:#151815;
 }
 body { margin:0; }
 [hidden] { display:none!important; }
@@ -138,18 +135,18 @@ nav a:hover { text-decoration:underline; text-underline-offset:4px; }
 .approach-copy>div+div::before { content:""; position:absolute; left:0; right:0; top:-2px; height:2px; background:linear-gradient(90deg,#c94a5d,#d79431,#49a46d,#4989b4,#9968bc); }
 .perk-layout { display:grid; grid-template-columns:1.04fr 1fr; align-items:center; gap:clamp(28px,6vw,92px); margin-top:clamp(26px,4vw,55px); }
 .demo-window {
-  position:relative; isolation:isolate; overflow:hidden; border:1px solid #373c34;
-  background:radial-gradient(ellipse at center,#272d24,transparent 73%),var(--night);
-  color:var(--paper); aspect-ratio:1.34; border-radius:2px;
+  position:relative; isolation:isolate; overflow:hidden; border:1px solid var(--rule);
+  background:var(--paper);
+  color:var(--ink); aspect-ratio:1.34; border-radius:2px;
 }
 .demo-window::before,.final-cta::before {
   content:""; position:absolute; inset:0; pointer-events:none;
-  background:linear-gradient(90deg,#cbd5c00c 1px,transparent 1px) center/42px 42px,linear-gradient(#cbd5c00c 1px,transparent 1px) center/42px 42px;
+  background:linear-gradient(90deg,var(--grid) 1px,transparent 1px) center/42px 42px,linear-gradient(var(--grid) 1px,transparent 1px) center/42px 42px;
 }
-.demo-window::after {content:"";position:absolute; inset:12px; border:1px solid #c7d0be22;pointer-events:none;}
+.demo-window::after {content:"";position:absolute; inset:12px; border:1px solid var(--line);pointer-events:none;}
 .demo-pane { position:absolute; inset:0; display:grid; place-items:center; z-index:1; }
 .demo-pane svg { display:block; width:100%; height:auto; fill:currentColor; }
-.demo-pane svg text { fill:var(--paper); text-anchor:middle; font-weight:700; letter-spacing:-.045em; }
+.demo-pane svg text { fill:var(--ink); text-anchor:middle; font-weight:700; letter-spacing:-.045em; }
 .perk-options, .faq-items { min-width:0; }
 details { border-bottom:1px solid var(--rule); }
 details:first-child { border-top:1px solid var(--rule); }
@@ -175,14 +172,14 @@ details p { margin:0 26px clamp(18px,2vw,28px) 0; max-width:46ch; color:var(--mu
 .faq-items summary span { font-size:clamp(18px,2vw,26px); }
 .faq-items details:first-child { border-top:0; }
 .faq-items details:first-child summary {padding-top:0;}
-.final-cta { position:relative; isolation:isolate; overflow:hidden; display:grid; justify-items:center; align-content:center; gap:clamp(24px,3vw,44px); min-height:clamp(355px,48vw,570px); padding:60px var(--inset); background:var(--night); color:var(--paper); }
+.final-cta { position:relative; isolation:isolate; overflow:hidden; display:grid; justify-items:center; align-content:center; gap:clamp(24px,3vw,44px); min-height:clamp(355px,48vw,570px); padding:60px var(--inset); background:var(--paper); color:var(--ink); border-block:1px solid var(--rule); }
 .final-cta>*:not(.local-grid) { position:relative; z-index:1; }
 .closing-emblem .monogram { width:clamp(60px,7vw,90px); }
 .closing-claim { margin:0; width:min(100%,815px); }
 .closing-claim svg { display:block; width:100%; height:auto; }
-.action { display:inline-flex; align-items:center; justify-content:center; min-height:50px; padding:14px 25px; background:var(--paper); color:var(--ink); font-weight:700; letter-spacing:-.025em; border:1px solid var(--paper); }
-.action:hover { background:#fff; }
-.action:focus-visible { outline-color:white; }
+.action { display:inline-flex; align-items:center; justify-content:center; min-height:50px; padding:14px 25px; background:var(--paper); color:var(--ink); font-weight:700; letter-spacing:-.025em; border:1px solid var(--ink); }
+.action:hover { background:var(--hover); }
+.action:focus-visible { outline-color:var(--ink); }
 .local-grid { pointer-events:none; z-index:0; }
 footer { position:relative; background:var(--paper); }
 .footer-row { justify-content:space-between; flex-wrap:wrap; gap:18px 36px; padding-block:38px; }
@@ -242,4 +239,10 @@ body:has(.glow:not([hidden]), .cta-dots:not([hidden])) .grid-reactions {visibili
 }
 @media (min-width:721px) {
   .hero-description {max-width:54ch;}
+}
+
+@media (max-width:580px) {
+  .topbar .theme-label {display:none;}
+  .topbar nav {gap:clamp(5px,2.5vw,14px);}
+  .topbar .theme-toggle {padding-inline:0;}
 }

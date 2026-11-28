@@ -1,4 +1,53 @@
-:root{color-scheme:light;--paper:#e9ebe3;--ink:#161815;--line:#16181533;--frame-inset:15px}
+:root {
+  color-scheme:light;
+  --paper:#e9ebe3;
+  --ink:#161815;
+  --line:#16181533;
+  --rule:#1618153d;
+  --grid:#16181512;
+  --muted:#50554d;
+  --field-rule:#16181566;
+  --hover:#1618150b;
+  --spectrum-1:#b82446;
+  --spectrum-2:#a94512;
+  --spectrum-3:#786000;
+  --spectrum-4:#16713c;
+  --spectrum-5:#136c98;
+  --spectrum-6:#663bac;
+  --frame-inset:15px;
+  background:var(--paper);
+}
+:root[data-theme="dark"] {
+  color-scheme:dark;
+  --paper:#000;
+  --ink:#f5f5f5;
+  --line:#ffffff30;
+  --rule:#ffffff42;
+  --grid:#ffffff10;
+  --muted:#b6b6b6;
+  --field-rule:#ffffff77;
+  --hover:#ffffff12;
+  --spectrum-1:#ff91a7;
+  --spectrum-2:#ffb274;
+  --spectrum-3:#efdb73;
+  --spectrum-4:#82e4a6;
+  --spectrum-5:#7fd8ff;
+  --spectrum-6:#c0a5ff;
+}
+[data-theme="dark"] image[href="wordmark.png"] {filter:brightness(0) invert(.96);}
+.theme-toggle {
+  appearance:none; display:inline-flex; align-items:center; justify-content:center;
+  gap:7px; min-width:44px; min-height:44px; padding:0 7px; margin:0;
+  color:var(--ink); background:transparent; border:0; font:600 .875rem/1 Arial,Helvetica,sans-serif; cursor:pointer;
+}
+.theme-toggle[hidden] {display:none;}
+.theme-toggle:focus-visible {outline:2px solid var(--ink); outline-offset:1px;}
+.theme-toggle svg {width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round;}
+.theme-toggle .theme-sun, [data-theme="dark"] .theme-toggle .theme-moon {display:none;}
+[data-theme="dark"] .theme-toggle .theme-sun {display:inline;}
+@media (hover:hover) {.theme-toggle:hover {background:var(--hover);}}
+.login-page>.theme-toggle {position:absolute; z-index:4; top:max(18px,env(safe-area-inset-top)); right:max(22px,env(safe-area-inset-right));}
+
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
 .shell{position:relative}
@@ -7,7 +56,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helveti
 .glow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .background{position:fixed;inset:0;pointer-events:none}
 .background::before,.background::after{content:"";position:absolute;inset:0;pointer-events:none}
-.background::before{background:linear-gradient(90deg,#16181512 1px,transparent 1px) center/42px 42px,linear-gradient(#16181512 1px,transparent 1px) center/42px 42px;mask-image:linear-gradient(180deg,#000,transparent 38%,transparent 62%,#000)}
+.background::before{background:linear-gradient(90deg,var(--grid) 1px,transparent 1px) center/42px 42px,linear-gradient(var(--grid) 1px,transparent 1px) center/42px 42px;mask-image:linear-gradient(180deg,#000,transparent 38%,transparent 62%,#000)}
 .background::after{inset:var(--frame-inset);border:1px solid var(--line)}
 .cross{position:absolute;width:13px;height:13px;background:linear-gradient(currentColor,currentColor) center/13px 1px no-repeat,linear-gradient(currentColor,currentColor) center/1px 13px no-repeat}
 .tl{top:calc(var(--frame-inset) - 6px);left:calc(var(--frame-inset) - 6px)}.tr{top:calc(var(--frame-inset) - 6px);right:calc(var(--frame-inset) - 6px)}.bl{bottom:calc(var(--frame-inset) - 6px);left:calc(var(--frame-inset) - 6px)}.br{bottom:calc(var(--frame-inset) - 6px);right:calc(var(--frame-inset) - 6px)}
@@ -18,9 +67,9 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helveti
 .login[inert]{pointer-events:none}
 .email-field:focus-within{border-color:var(--ink)}
 .login input{min-height:48px;border:0;background:none;color:var(--ink);font:inherit}
-.email-field{display:flex;align-items:center;gap:9px;min-width:0;border-bottom:1px solid #16181566;transition:border-color 180ms ease}
-.email-hint{margin:7px 0 0;color:#575b51;text-align:center;font-size:.8rem}
-.email-field svg{width:18px;height:18px;flex:none;fill:none;stroke:#575b51;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.email-field{display:flex;align-items:center;gap:9px;min-width:0;border-bottom:1px solid var(--field-rule);transition:border-color 180ms ease}
+.email-hint{margin:7px 0 0;color:var(--muted);text-align:center;font-size:.8rem}
+.email-field svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--muted);stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 .login input{flex:1;min-width:0;padding:0 2px;outline:0}
 button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .scroll-hint{position:fixed;z-index:2;pointer-events:none;left:50%;bottom:max(24px,calc(env(safe-area-inset-bottom) + 12px));translate:-50% 0;display:flex;align-items:center;gap:8px;margin:0;color:var(--ink);font-size:.875rem;font-weight:600;white-space:nowrap}

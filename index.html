@@ -6,8 +6,9 @@
 <meta name="theme-color" content="#e9ebe3">
 <meta name="description" content="Find tournaments for your game, online or near you. Learn, compete and track your progress with Compete.">
 <title>COMPETE — They haven’t played you yet.</title>
-<link rel="stylesheet" href="compete.css?v=color-motion">
-<link rel="stylesheet" href="compete-landing.css?v=1">
+<script src="theme.js?v=1"></script>
+<link rel="stylesheet" href="compete.css?v=themes-1">
+<link rel="stylesheet" href="compete-landing.css?v=themes-1">
 <script defer src="join-glow.js"></script>
 <script defer src="compete-landing.js?v=1"></script>
 </head>
@@ -21,7 +22,7 @@
 <div class="cursor-light" aria-hidden="true"><b></b></div>
 
 <svg class="definitions" width="0" height="0" aria-hidden="true" focusable="false"><defs>
-<linearGradient id="better-text-spectrum" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="#c8294b"/><stop offset="20%" stop-color="#b75117"/><stop offset="40%" stop-color="#846a02"/><stop offset="60%" stop-color="#218348"/><stop offset="80%" stop-color="#167bad"/><stop offset="100%" stop-color="#6e41bc"/></linearGradient><linearGradient class="animated-spectrum" id="ahead-spectrum" x1="0%" y1="100%" x2="100%" y2="0%">
+<linearGradient id="better-text-spectrum" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="var(--spectrum-1)"/><stop offset="20%" stop-color="var(--spectrum-2)"/><stop offset="40%" stop-color="var(--spectrum-3)"/><stop offset="60%" stop-color="var(--spectrum-4)"/><stop offset="80%" stop-color="var(--spectrum-5)"/><stop offset="100%" stop-color="var(--spectrum-6)"/></linearGradient><linearGradient class="animated-spectrum" id="ahead-spectrum" x1="0%" y1="100%" x2="100%" y2="0%">
 <stop offset="0%" stop-color="#fc4449"/>
 <stop offset="20%" stop-color="#ff9839"/>
 <stop offset="37%" stop-color="#fce64d"/>
@@ -30,9 +31,12 @@
 <stop offset="84%" stop-color="#6358fa"/>
 <stop offset="100%" stop-color="#b348ee"/>
 </linearGradient><path id="ahead-chevron" d="M0 0h88l117 118-117 117H0l118-117Z"/><path id="interlock-chevron" d="M0 117.5 117.5 0h88L88 117.5l117.5 117.5h-88Z"/>
-<linearGradient id="panel-spectrum"><stop stop-color="#ffa390"/><stop offset=".24" stop-color="#f8cd77"/><stop offset=".46" stop-color="#a3e685"/><stop offset=".66" stop-color="#69d9da"/><stop offset=".82" stop-color="#96acff"/><stop offset="1" stop-color="#db9dea"/></linearGradient>
+
 </defs></svg>
-<header class="topbar page-width"><a class="brand-home" href="#top" aria-label="Compete home"><svg class="monogram" viewBox="0 0 422 235" aria-hidden="true" focusable="false"><use href="#interlock-chevron"/><use href="#ahead-chevron" x="217" fill="url(#rainbow)"/></svg></a><nav aria-label="Main navigation"><a href="#story">Approach</a><a href="#features">Perks</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav></header>
+<header class="topbar page-width"><a class="brand-home" href="#top" aria-label="Compete home"><svg class="monogram" viewBox="0 0 422 235" aria-hidden="true" focusable="false"><use href="#interlock-chevron"/><use href="#ahead-chevron" x="217" fill="url(#rainbow)"/></svg></a><nav aria-label="Main navigation"><a href="#story">Approach</a><a href="#features">Perks</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><button type="button" class="theme-toggle" lang="en" hidden aria-label="Switch to dark mode">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="theme-moon" d="M19.9 14.3A8.3 8.3 0 0 1 9.7 4.1 8.25 8.25 0 1 0 19.9 14.3Z"/><g class="theme-sun"><circle cx="12" cy="12" r="3.6"/><path d="M12 1.8v2.4m0 15.6v2.4M1.8 12h2.4m15.6 0h2.4M4.8 4.8l1.7 1.7m11 11 1.7 1.7M4.8 19.2l1.7-1.7m11-11 1.7-1.7"/></g></svg>
+  <span class="theme-label">Dark mode</span>
+</button></nav></header>
 <main id="main" class="shell">
 <section id="home" class="hero" aria-label="Compete">
   <div class="hero-core">
@@ -69,7 +73,7 @@
 </g>
 <polygon id="rainbow-dot" fill="url(#rainbow)" points="1416,296 1481,296 1481,328 1481,360 1416,360 1416,328"/>
 </svg>
-<a class="login-cta" href="login.html" aria-label="Login"><svg viewBox="68 -780 2512 1030" aria-hidden="true"><defs><linearGradient id="login-spectrum" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="#c8294b"/><stop offset="20%" stop-color="#b75117"/><stop offset="40%" stop-color="#846a02"/><stop offset="60%" stop-color="#218348"/><stop offset="80%" stop-color="#167bad"/><stop offset="100%" stop-color="#6e41bc"/></linearGradient></defs><path fill="url(#login-spectrum)" d="M68 0H431V-131H205V-739H68ZM763 -567C602 -567 470 -436 470 -277C470 -117 602 13 764 13C925 13 1059 -117 1059 -273C1059 -438 930 -567 763 -567ZM764 -445C853 -445 925 -370 925 -277C925 -184 853 -109 765 -109C675 -109 604 -184 604 -279C604 -370 676 -445 764 -445ZM1564 -554V-484C1522 -540 1463 -567 1383 -567C1226 -567 1110 -445 1110 -281C1110 -110 1224 13 1382 13C1460 13 1512 -12 1564 -73C1559 46 1508 104 1409 104C1347 104 1309 88 1270 45H1119C1164 156 1268 221 1404 221C1504 221 1583 186 1635 120C1674 69 1691 1 1691 -105V-554ZM1398 -445C1493 -445 1558 -377 1558 -275C1558 -175 1496 -109 1400 -109C1305 -109 1244 -174 1244 -275C1244 -377 1305 -445 1398 -445ZM1794 0H1927V-554H1794ZM1794 -614H1927V-739H1794ZM2034 0H2167V-261C2167 -335 2172 -367 2189 -394C2210 -427 2244 -445 2287 -445C2322 -445 2349 -433 2367 -410C2385 -386 2393 -345 2393 -271V0H2526V-297C2526 -396 2516 -444 2486 -487C2450 -539 2390 -567 2313 -567C2249 -567 2206 -549 2157 -501V-554H2034Z"/></svg></a>
+<a class="login-cta" href="login.html" data-theme-link aria-label="Login"><svg viewBox="68 -780 2512 1030" aria-hidden="true"><defs><linearGradient id="login-spectrum" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="var(--spectrum-1)"/><stop offset="20%" stop-color="var(--spectrum-2)"/><stop offset="40%" stop-color="var(--spectrum-3)"/><stop offset="60%" stop-color="var(--spectrum-4)"/><stop offset="80%" stop-color="var(--spectrum-5)"/><stop offset="100%" stop-color="var(--spectrum-6)"/></linearGradient></defs><path fill="url(#login-spectrum)" d="M68 0H431V-131H205V-739H68ZM763 -567C602 -567 470 -436 470 -277C470 -117 602 13 764 13C925 13 1059 -117 1059 -273C1059 -438 930 -567 763 -567ZM764 -445C853 -445 925 -370 925 -277C925 -184 853 -109 765 -109C675 -109 604 -184 604 -279C604 -370 676 -445 764 -445ZM1564 -554V-484C1522 -540 1463 -567 1383 -567C1226 -567 1110 -445 1110 -281C1110 -110 1224 13 1382 13C1460 13 1512 -12 1564 -73C1559 46 1508 104 1409 104C1347 104 1309 88 1270 45H1119C1164 156 1268 221 1404 221C1504 221 1583 186 1635 120C1674 69 1691 1 1691 -105V-554ZM1398 -445C1493 -445 1558 -377 1558 -275C1558 -175 1496 -109 1400 -109C1305 -109 1244 -174 1244 -275C1244 -377 1305 -445 1398 -445ZM1794 0H1927V-554H1794ZM1794 -614H1927V-739H1794ZM2034 0H2167V-261C2167 -335 2172 -367 2189 -394C2210 -427 2244 -445 2287 -445C2322 -445 2349 -433 2367 -410C2385 -386 2393 -345 2393 -271V0H2526V-297C2526 -396 2516 -444 2486 -487C2450 -539 2390 -567 2313 -567C2249 -567 2206 -549 2157 -501V-554H2034Z"/></svg></a>
 </div>
 
   <h1 class="home-claim" lang="en">
@@ -114,7 +118,7 @@
     
     <g class="speed-mark" transform="translate(262 80) scale(.4)"><use href="#ahead-chevron"/></g>
     <g class="speed-mark" transform="translate(355 80) scale(.4)" fill="url(#ahead-spectrum)"><use href="#ahead-chevron"/></g>
-    <text class="speed-caption" x="350" y="257" font-size="48">One step <tspan fill="url(#panel-spectrum)">ahead.</tspan></text>
+    <text class="speed-caption" x="350" y="257" font-size="48">One step <tspan fill="url(#better-text-spectrum)">ahead.</tspan></text>
   </svg></div>
 <div class="demo-pane" id="learn" hidden><svg viewBox="80 30 540 290" role="img" aria-label="Study the play"><g fill="none" stroke="#737b72" stroke-width="2" stroke-dasharray="4 8"><path d="M231 169L291 109L353 169L430 95"/></g><g class="play-piece"><use href="#interlock-chevron" transform="translate(203 141) scale(.22)"/></g><g class="play-piece"><use href="#ahead-chevron" transform="translate(275 86) scale(.2)" fill="url(#rainbow)"/></g><g class="play-piece"><use href="#interlock-chevron" transform="translate(331 145) scale(.2)"/></g><g class="play-piece"><use href="#ahead-chevron" transform="translate(413 66) scale(.23)" fill="url(#rainbow)"/></g><text x="350" y="257" font-size="39">Study the play.</text></svg></div>
 <div class="demo-pane" id="rank" hidden><svg viewBox="80 30 540 290" role="img" aria-label="Three chevrons climbing"><g class="rank-piece"><use href="#ahead-chevron" transform="translate(254 160) rotate(-90) scale(.24)"/></g><g class="rank-piece"><use href="#ahead-chevron" transform="translate(325 141) rotate(-90) scale(.28)"/></g><g class="rank-piece"><use href="#ahead-chevron" transform="translate(401 118) rotate(-90) scale(.33)" fill="url(#rainbow)"/></g><text x="350" y="257" font-size="39">Move up.</text></svg></div>
@@ -166,15 +170,15 @@
 </section>
 <section id="get-started" class="final-cta" aria-labelledby="cta-title">
   <div class="closing-emblem" id="together"><svg class="monogram" viewBox="0 0 422 235" aria-hidden="true" focusable="false"><use href="#interlock-chevron"/><use href="#ahead-chevron" x="217" fill="url(#rainbow)"/></svg></div>
-  <h2 id="cta-title" class="closing-claim"><span class="sr">They haven’t played you yet.</span><svg viewBox="0 -800 13390 1060" aria-hidden="true"><use href="#claim-outline" fill="url(#panel-spectrum)"/></svg></h2>
-  <a class="action" href="login.html">Find my next tournament</a>
+  <h2 id="cta-title" class="closing-claim"><span class="sr">They haven’t played you yet.</span><svg viewBox="0 -800 13390 1060" aria-hidden="true"><use href="#claim-outline" fill="url(#better-text-spectrum)"/></svg></h2>
+  <a class="action" href="login.html" data-theme-link>Find my next tournament</a>
   <canvas class="cta-dots" aria-hidden="true" hidden></canvas>
   <div class="local-grid grid-reactions" aria-hidden="true"></div>
 </section>
 </main>
 <footer><div class="page-width footer-row">
   <a class="footer-brand" href="#top" aria-label="Compete, back to top"><svg viewBox="120 146 1361 280" aria-hidden="true" focusable="false"><use href="#left"/><image href="wordmark.png" x="329" y="146" width="1067" height="279"/><use href="#rainbow-dot"/></svg></a>
-  <nav aria-label="Footer navigation"><a href="#features">Perks</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="login.html">Login</a></nav>
+  <nav aria-label="Footer navigation"><a href="#features">Perks</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="login.html" data-theme-link>Login</a></nav>
   <small>© 2026 Compete</small>
 </div></footer>
 </body></html>
