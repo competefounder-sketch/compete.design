@@ -395,3 +395,11 @@ if ('IntersectionObserver' in window) {
     }
   });
 }
+
+// Freeze the hero between visits so the next frame continues from the same pose.
+const heroScenes = document.querySelector('.hero-scenes');
+if (heroScenes && 'IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => {
+    heroScenes.classList.toggle('out-of-view', !entry.isIntersecting);
+  }).observe(heroScenes);
+}
