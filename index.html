@@ -81,16 +81,6 @@
 .feature-scene.is-ready.is-open .feature-chevron{transform:rotate(90deg)}
 .feature-scene.is-ready.is-open li{opacity:1;transform:none;transition-delay:var(--delay)}
 }
-.ahead-scene{min-height:100svh;display:grid;align-content:center;justify-items:center;gap:clamp(20px,4vw,40px);padding:48px 20px;text-align:center}
-.ahead-marks{display:block;width:min(60vw,380px);height:auto;fill:var(--ink)}
-.ahead-scene h2{margin:0;font-size:clamp(32px,7vw,72px);line-height:1.15;letter-spacing:-.045em}
-.ahead-scene h2 span{display:inline-block}
-.ahead-word{color:#7645ad;background:linear-gradient(100deg,#c8294b,#b75117,#846a02,#218348,#167bad,#6e41bc);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-@media(prefers-reduced-motion:no-preference){
-.ahead-scene[data-ready] h2 span{opacity:0;transform:translateX(-10px);transition:opacity .48s,transform .48s}
-.ahead-scene[data-ready].revealed h2 span{opacity:1;transform:none}
-.ahead-scene[data-ready].revealed h2 .ahead-word{transition-delay:.5s}
-}
 .feature-scene ul{display:flex;align-items:flex-end;justify-content:center;width:min(100%,620px);gap:clamp(10px,4vw,48px);margin-bottom:18px}
 .feature-scene li{flex:1;min-width:0;display:grid;justify-items:center;gap:12px;font-size:clamp(16px,4.3vw,28px)}
 .feature-gem{width:clamp(62px,18vw,106px);aspect-ratio:1;display:grid;place-items:center;position:relative}
@@ -107,21 +97,6 @@
 .feature-scene li:nth-child(3) .feature-gem{animation-delay:-2.4s}
 }
 @keyframes feature-hover{from{transform:translateY(2px) rotate(-2deg)}to{transform:translateY(-4px) rotate(2deg)}}
-
-@media(prefers-reduced-motion:no-preference){
-  .ahead-scene{overflow:clip}
-  .ahead-scene[data-ready] .ahead-marks{opacity:0}
-  .ahead-scene[data-ready].revealed .ahead-marks{animation:ahead-dash .85s both}
-  .ahead-scene[data-ready].revealed h2 span{transition-delay:.57s}
-  .ahead-scene[data-ready].revealed h2 .ahead-word{transition-delay:.91s}
-}
-@keyframes ahead-dash{
-  0%{opacity:0;transform:translateX(-75vw) scaleX(1.26) skewX(-12deg);filter:blur(4px)}
-  12%{opacity:1;animation-timing-function:cubic-bezier(.4,0,.78,.35)}
-  56%{opacity:1;transform:translateX(-7vw) scaleX(1.12) skewX(-7deg);filter:drop-shadow(-13px 0 2px #615ce455) drop-shadow(-20px 0 4px #47cce230);animation-timing-function:ease-out}
-  78%{transform:translateX(6px) scaleX(.98);filter:drop-shadow(-2px 0 1px transparent);animation-timing-function:ease-in-out}
-  100%{opacity:1;transform:translateX(0) scaleX(1);filter:none}
-}
 
 .together-scene{min-height:100svh;display:grid;align-content:center;justify-items:center;gap:clamp(20px,4vw,40px);padding:48px 16px;overflow:clip;text-align:center}
 .together-marks{width:min(56vw,360px);height:auto;overflow:visible;fill:var(--ink)}
@@ -310,8 +285,10 @@
 </linearGradient></defs><path fill="url(#feature-spectrum)" d="M0 0h88l117 118-117 117H0l118-117Z"/></svg>
 <ul><li><span class="feature-gem" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5v2a4 4 0 0 0 4 4m7-6h3v2a4 4 0 0 1-4 4m-3 1v5m-4 2h8"/></svg></span><span>Discover</span><span class="feature-context"> tournaments</span></li><li><span class="feature-gem" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7h8c2 0 3 1 4 5l1 4c.4 2-1.2 3-2.8 1.6L15 15H9l-3.2 2.6C4.2 19 2.6 18 3 16l1-4c1-4 2-5 4-5zM6.5 11h4m-2-2v4"/><circle cx="16" cy="10.5" r=".8"/><circle cx="18" cy="12.5" r=".8"/></svg></span><span>Explore</span><span class="feature-context"> games</span></li><li><span class="feature-gem" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5"/></svg></span><span>Invite</span><span class="feature-context"> a friend</span></li></ul>
 </section>
-<section id="ahead" class="ahead-scene" lang="en" aria-label="One step ahead.">
-<svg class="ahead-marks" viewBox="0 0 430 235" aria-hidden="true"><defs><linearGradient class="animated-spectrum" id="ahead-spectrum" x1="0%" y1="100%" x2="100%" y2="0%">
+<div id="ahead">
+<section id="one-step-ahead" class="motion-study" lang="en" aria-label="One step ahead.">
+  <svg viewBox="0 0 700 350" role="img" aria-label="One step ahead.">
+    <defs><linearGradient class="animated-spectrum" id="ahead-spectrum" x1="0%" y1="100%" x2="100%" y2="0%">
 <stop offset="0%" stop-color="#fc4449"/>
 <stop offset="20%" stop-color="#ff9839"/>
 <stop offset="37%" stop-color="#fce64d"/>
@@ -319,9 +296,13 @@
 <stop offset="70%" stop-color="#32c7ef"/>
 <stop offset="84%" stop-color="#6358fa"/>
 <stop offset="100%" stop-color="#b348ee"/>
-</linearGradient><path id="ahead-chevron" d="M0 0h88l117 118-117 117H0l118-117Z"/></defs><use href="#ahead-chevron"/><use href="#ahead-chevron" x="225" fill="url(#ahead-spectrum)"/></svg>
-<h2><span>One step</span> <span class="ahead-word">ahead.</span></h2>
+</linearGradient><path id="ahead-chevron" d="M0 0h88l117 118-117 117H0l118-117Z"/></defs>
+    <g class="speed-mark" transform="translate(262 80) scale(.4)"><use href="#ahead-chevron"/></g>
+    <g class="speed-mark" transform="translate(355 80) scale(.4)" fill="url(#ahead-spectrum)"><use href="#ahead-chevron"/></g>
+    <text class="speed-caption" x="350" y="257" font-size="48">One step <tspan fill="url(#better-text-spectrum)">ahead.</tspan></text>
+  </svg>
 </section>
+</div>
 <section id="together" class="together-scene" lang="en" aria-labelledby="together-heading">
 <svg class="together-marks" viewBox="0 0 422 235" aria-hidden="true">
   <g class="invite-left"><use href="#interlock-chevron"/></g>
@@ -344,13 +325,6 @@
   </g>
   <text class="house-copy" x="168" y="237"><tspan x="168" font-size="54">Free.</tspan><tspan x="168" dy="28" font-size="22">now and <tspan fill="url(#forever-spectrum)">forever</tspan>.</tspan></text>
 </svg>
-</section>
-<section id="one-step-ahead" class="motion-study" lang="en" aria-label="One step ahead.">
-  <svg viewBox="0 0 700 350" role="img" aria-label="One step ahead.">
-    <g class="speed-mark" transform="translate(262 80) scale(.4)"><use href="#ahead-chevron"/></g>
-    <g class="speed-mark" transform="translate(355 80) scale(.4)" fill="url(#ahead-spectrum)"><use href="#ahead-chevron"/></g>
-    <text class="speed-caption" x="350" y="257" font-size="48">One step <tspan fill="url(#better-text-spectrum)">ahead.</tspan></text>
-  </svg>
 </section>
 <section id="invite-a-friend" class="motion-study" lang="en" aria-label="Invite a friend">
   <svg viewBox="0 0 700 350" role="img" aria-label="Invite a friend">
@@ -533,18 +507,17 @@ document.querySelector('.login-cta').addEventListener('click', event => {
       else if (entry.intersectionRatio <= .01) entry.target.classList.remove('revealed');
     }
   }, {threshold:[0,.01,.3]});
-  // Emit from the leading point, the join, or the roof when the marks settle.
+  // Emit where the two marks meet as they settle.
   const impacts = [
-    ['#ahead', '.ahead-marks', 'ahead-dash', 'svg', 430, 118, gridWaves.emit],
-    ['#together', '.invite-right', 'invite-arrive', 'svg', 211, 12, gridWaves.join],
-    ['#house', '.house-right', 'house-right', '.house-pair', 168, 118, gridWaves.join]
+    ['#together', '.invite-right', 'invite-arrive', 'svg', 211, 12],
+    ['#house', '.house-right', 'house-right', '.house-pair', 168, 118]
   ];
-  for (const [id, selector, animation, anchor, x, y, impact] of impacts) {
+  for (const [id, selector, animation, anchor, x, y] of impacts) {
     const scene = document.querySelector(id);
     const art = scene.querySelector(anchor);
     scene.querySelector(selector).addEventListener('animationend', event => {
       if (event.animationName === animation && scene.classList.contains('revealed')) {
-        impact(art, x, y);
+        gridWaves.join(art, x, y);
       }
     });
     scene.dataset.ready = '';
