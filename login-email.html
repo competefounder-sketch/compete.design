@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e9ebe3">
+<meta name="description" content="COMPETE">
+<title>Email login | COMPETE</title>
+<link rel="stylesheet" href="onboarding.css?v=1">
+<script src="theme.js?v=1"></script>
+<link rel="stylesheet" href="compete.css?v=themes-1">
+<style>
+.field-home{position:absolute;left:0;top:0;width:44px;height:100%;z-index:3}
+.field-home:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.login:not([data-step="email"]) .field-home{display:none}
+
+.login .email-field{position:relative;height:50px;padding-inline:44px}
+.email-field .field-mark{position:absolute;top:50%;transform:translateY(-50%);width:calc(20px + var(--join,0)*20px);height:auto;pointer-events:none;fill:currentColor;stroke:none}
+.email-field .mark-left{left:calc(12px + var(--join,0)*(50% - 53px))}
+.email-field .mark-right{right:calc(12px + var(--join,0)*(50% - 53px))}
+.send-step{position:absolute;right:0;top:0;width:44px;height:100%;display:grid;place-items:center;border:0;background:transparent;color:inherit;cursor:pointer;padding:0}
+.send-step:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.login[data-step="done"] .email-field{border-color:transparent}
+.login[data-step="done"] .email-hint{visibility:hidden}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.login [hidden]{display:none}
+</style>
+
+</head>
+<body class="login-page">
+<button type="button" class="theme-toggle" lang="en" hidden aria-label="Switch to dark mode">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="theme-moon" d="M19.9 14.3A8.3 8.3 0 0 1 9.7 4.1 8.25 8.25 0 1 0 19.9 14.3Z"/><g class="theme-sun"><circle cx="12" cy="12" r="3.6"/><path d="M12 1.8v2.4m0 15.6v2.4M1.8 12h2.4m15.6 0h2.4M4.8 4.8l1.7 1.7m11 11 1.7 1.7M4.8 19.2l1.7-1.7m11-11 1.7-1.7"/></g></svg>
+  <span class="theme-label">Dark mode</span>
+</button>
+<div class="background" aria-hidden="true"><i class="cross tl" aria-hidden="true"></i><i class="cross tr" aria-hidden="true"></i><i class="cross bl" aria-hidden="true"></i><i class="cross br" aria-hidden="true"></i></div>
+<canvas class="glow" aria-hidden="true" hidden></canvas>
+<main class="shell" aria-label="COMPETE">
+<div class="landing">
+<div class="email-demo">
+<h1 class="visually-hidden">Email login</h1>
+<form class="login" data-step="email" novalidate aria-label="Demo email login" autocomplete="off">
+<div class="email-field">
+<svg class="field-mark mark-left" viewBox="0 0 205 235" aria-hidden="true"><path d="M0 118 117 0h88L87 118l118 117h-88Z"/></svg>
+<a data-theme-link href="./" class="field-home" aria-label="Back to Compete"></a>
+<input id="demo-email" type="text" inputmode="email" enterkeyhint="next" autocapitalize="none" autocomplete="off" spellcheck="false" aria-labelledby="step-label">
+<input id="demo-password" type="password" enterkeyhint="go" autocomplete="off" aria-labelledby="step-label" hidden disabled>
+<svg class="field-mark mark-right" viewBox="0 0 205 235" aria-hidden="true"><defs><linearGradient class="animated-spectrum" id="field-spectrum" x1="0%" y1="100%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="#fc4449"/>
+<stop offset="20%" stop-color="#ff9839"/>
+<stop offset="37%" stop-color="#fce64d"/>
+<stop offset="53%" stop-color="#67dc54"/>
+<stop offset="70%" stop-color="#32c7ef"/>
+<stop offset="84%" stop-color="#6358fa"/>
+<stop offset="100%" stop-color="#b348ee"/>
+</linearGradient></defs><path fill="url(#field-spectrum)" d="M0 0h88l117 118-117 117H0l118-117Z"/></svg>
+<button class="send-step" type="submit" aria-label="Continue"></button>
+</div>
+<p id="step-label" class="email-hint" lang="en">Email</p>
+<span class="sr-only" role="status" aria-live="polite"></span>
+</form>
+<p class="demo-note">Use any test email and password. Nothing you type is saved.</p>
+<a class="change-method" data-theme-link href="login.html">Choose another method</a>
+<a id="after-email" data-theme-link href="email-updates.html" hidden>Continue to email updates</a>
+<noscript><p><a data-theme-link href="email-updates.html">Skip the demo login</a></p></noscript>
+</div>
+</div>
+</main>
+<script src="join-glow.js"></script>
+<script src="login-demo.js?v=shared-join"></script>
+<script src="onboarding.js?v=1"></script>
+</body>
+</html>

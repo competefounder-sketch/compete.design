@@ -1,47 +1,14 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#e9ebe3">
-<meta name="description" content="COMPETE">
 <title>Login | COMPETE</title>
 <script src="theme.js?v=1"></script>
 <link rel="stylesheet" href="compete.css?v=themes-1">
-<style>
-.entry-logo,.entry-rule{display:none;pointer-events:none;position:fixed;z-index:1}
-.entering .entry-logo,.entering .entry-rule{display:block}
-.entry-rule{height:1px;background:var(--field-rule);transform-origin:0 50%}
-.entering .email-field{border-bottom-color:transparent}
-.entering .entry-logo{overflow:visible}
-.entering .mark-left{z-index:2}
-.field-home{position:absolute;left:0;top:0;width:44px;height:100%;z-index:3}
-.field-home:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
-.login:not([data-step="email"]) .field-home{display:none}
-
-.login .email-field{position:relative;height:50px;padding-inline:44px}
-.email-field .field-mark{position:absolute;top:50%;transform:translateY(-50%);width:calc(20px + var(--join,0)*20px);height:auto;pointer-events:none;fill:currentColor;stroke:none}
-.email-field .mark-left{left:calc(12px + var(--join,0)*(50% - 53px))}
-.email-field .mark-right{right:calc(12px + var(--join,0)*(50% - 53px))}
-.send-step{position:absolute;right:0;top:0;width:44px;height:100%;display:grid;place-items:center;border:0;background:transparent;color:inherit;cursor:pointer;padding:0}
-.send-step:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
-.login[data-step="done"] .email-field{border-color:transparent}
-.login[data-step="done"] .email-hint{visibility:hidden}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.login [hidden]{display:none}
-</style>
-<script>
-let loginOrigin;
-try {
-  const entry = JSON.parse(sessionStorage.getItem('compete-login-entry'));
-  sessionStorage.removeItem('compete-login-entry');
-  if (entry && Date.now()-entry.time < 15000 && entry.width > 0 &&
-      !matchMedia('(prefers-reduced-motion: reduce)').matches && Element.prototype.animate) {
-    loginOrigin = entry;
-    document.documentElement.classList.add('entering');
-  }
-} catch {}
-</script>
+<link rel="stylesheet" href="onboarding.css?v=1">
+<script defer src="onboarding.js?v=1"></script>
 </head>
 <body class="login-page">
 <button type="button" class="theme-toggle" lang="en" hidden aria-label="Switch to dark mode">
@@ -49,109 +16,18 @@ try {
   <span class="theme-label">Dark mode</span>
 </button>
 <div class="background" aria-hidden="true"><i class="cross tl" aria-hidden="true"></i><i class="cross tr" aria-hidden="true"></i><i class="cross bl" aria-hidden="true"></i><i class="cross br" aria-hidden="true"></i></div>
-<canvas class="glow" aria-hidden="true" hidden></canvas>
-<main class="shell" aria-label="COMPETE">
-<div class="landing">
-<form class="login" data-step="email" novalidate aria-label="Accesso dimostrativo" autocomplete="off">
-<div class="email-field">
-<svg class="field-mark mark-left" viewBox="0 0 205 235" aria-hidden="true"><path d="M0 118 117 0h88L87 118l118 117h-88Z"/></svg>
-<a data-theme-link href="./" class="field-home" aria-label="Torna alla homepage"></a>
-<input id="demo-email" type="text" inputmode="email" enterkeyhint="next" autocapitalize="none" autocomplete="off" spellcheck="false" aria-labelledby="step-label">
-<input id="demo-password" type="password" enterkeyhint="go" autocomplete="off" aria-labelledby="step-label" hidden disabled>
-<svg class="field-mark mark-right" viewBox="0 0 205 235" aria-hidden="true"><defs><linearGradient class="animated-spectrum" id="field-spectrum" x1="0%" y1="100%" x2="100%" y2="0%">
-<stop offset="0%" stop-color="#fc4449"/>
-<stop offset="20%" stop-color="#ff9839"/>
-<stop offset="37%" stop-color="#fce64d"/>
-<stop offset="53%" stop-color="#67dc54"/>
-<stop offset="70%" stop-color="#32c7ef"/>
-<stop offset="84%" stop-color="#6358fa"/>
-<stop offset="100%" stop-color="#b348ee"/>
-</linearGradient></defs><path fill="url(#field-spectrum)" d="M0 0h88l117 118-117 117H0l118-117Z"/></svg>
-<button class="send-step" type="submit" aria-label="Continua"></button>
+<main class="flow-shell">
+<section class="flow-panel" aria-labelledby="access-title">
+<a class="flow-back" data-theme-link href="./"><svg class="chevron" aria-hidden="true" focusable="false" viewBox="0 0 205 235"><path d="M0 118 117 0h88L87 118l118 117h-88Z"/></svg><span>Back</span></a>
+<h1 class="flow-title" id="access-title" tabindex="-1"><span class="visually-hidden">Log in.</span><svg viewBox="0 -790 3002 1010" aria-hidden="true" style="width:3.002em"><path d="M68 0H431V-131H205V-739H68ZM733 -567C572 -567 440 -436 440 -277C440 -117 572 13 734 13C895 13 1029 -117 1029 -273C1029 -438 900 -567 733 -567ZM734 -445C823 -445 895 -370 895 -277C895 -184 823 -109 735 -109C645 -109 574 -184 574 -279C574 -370 646 -445 734 -445ZM1514 -554V-484C1472 -540 1413 -567 1333 -567C1176 -567 1060 -445 1060 -281C1060 -110 1174 13 1332 13C1410 13 1462 -12 1514 -73C1509 46 1458 104 1359 104C1297 104 1259 88 1220 45H1069C1114 156 1218 221 1354 221C1454 221 1533 186 1585 120C1624 69 1641 1 1641 -105V-554ZM1348 -445C1443 -445 1508 -377 1508 -275C1508 -175 1446 -109 1350 -109C1255 -109 1194 -174 1194 -275C1194 -377 1255 -445 1348 -445ZM1980 0H2113V-554H1980ZM1980 -614H2113V-739H1980ZM2198 0H2331V-261C2331 -335 2336 -367 2353 -394C2374 -427 2408 -445 2451 -445C2486 -445 2513 -433 2531 -410C2549 -386 2557 -345 2557 -271V0H2690V-297C2690 -396 2680 -444 2650 -487C2614 -539 2554 -567 2477 -567C2413 -567 2370 -549 2321 -501V-554H2198ZM2794 0H2927V-128H2794Z"/></svg></h1>
+<p class="flow-intro">Choose how to sign in to Compete.</p>
+<div class="method-list">
+<a class="method" data-theme-link href="email-updates.html"><span>Continue with Google</span><svg class="chevron" aria-hidden="true" focusable="false" viewBox="0 0 205 235"><path d="M0 0h88l117 118-117 117H0l118-117Z"/></svg></a>
+<a class="method" data-theme-link href="email-updates.html"><span>Continue with Apple</span><svg class="chevron" aria-hidden="true" focusable="false" viewBox="0 0 205 235"><path d="M0 0h88l117 118-117 117H0l118-117Z"/></svg></a>
+<a class="method" data-theme-link href="login-email.html"><span>Continue with email</span><svg class="chevron" aria-hidden="true" focusable="false" viewBox="0 0 205 235"><path d="M0 0h88l117 118-117 117H0l118-117Z"/></svg></a>
 </div>
-<p id="step-label" class="email-hint" lang="en">Email</p>
-<span class="sr-only" role="status" aria-live="polite"></span>
-</form>
-</div>
+<p class="demo-note">Demo only. You can try every option without connecting an account.</p>
+</section>
 </main>
-<template id="entry-art"><svg class="logo entry-logo" viewBox="120 146 1361 280" aria-hidden="true">
-<defs>
-<linearGradient class="animated-spectrum" id="rainbow" x1="0%" y1="100%" x2="100%" y2="0%">
-<stop offset="0%" stop-color="#fc4449"/>
-<stop offset="20%" stop-color="#ff9839"/>
-<stop offset="37%" stop-color="#fce64d"/>
-<stop offset="53%" stop-color="#67dc54"/>
-<stop offset="70%" stop-color="#32c7ef"/>
-<stop offset="84%" stop-color="#6358fa"/>
-<stop offset="100%" stop-color="#b348ee"/>
-</linearGradient></defs>
-<polygon id="left" points="120,264 237,146 325,146 207,264 325,381 237,381"/>
-<image href="wordmark.png" x="329" y="146" width="1067" height="279"/>
-<polygon id="rainbow-dot" fill="url(#rainbow)" points="1416,296 1481,296 1481,328 1481,360 1416,360 1416,328"/>
-</svg></template>
-<script>
-if (loginOrigin) {
-  const root = document.documentElement;
-  const art = document.querySelector('#entry-art').content.firstElementChild.cloneNode(true);
-  const rule = document.createElement('span');
-  rule.className = 'entry-rule';
-  rule.setAttribute('aria-hidden','true');
-  Object.assign(art.style, {left:loginOrigin.x+'px', top:loginOrigin.y+'px', width:loginOrigin.width+'px'});
-  document.body.append(art, rule);
-  const animations = [];
-  function finish() {
-    root.classList.remove('entering');
-    animations.forEach(animation => animation.cancel());
-    art.remove();
-    rule.remove();
-    window.removeEventListener('pagehide', finish);
-  }
-  function play(element, frames, duration, delay=0) {
-    const animation = element.animate(frames, {duration, delay, fill:'both', easing:'cubic-bezier(.4,0,.2,1)'});
-    animations.push(animation);
-    return animation;
-  }
-  try {
-    const field = document.querySelector('.email-field');
-    const box = field.getBoundingClientRect();
-    const fieldChevron = field.querySelector('.mark-left');
-    const icon = fieldChevron.getBoundingClientRect();
-    const dot = art.querySelector('#rainbow-dot').getBoundingClientRect();
-    const chevron = art.querySelector('#left');
-    const unitsPerPixel = 1361 / art.getBoundingClientRect().width;
-    const word = art.querySelector('image');
-    const mark = art.querySelector('#rainbow-dot');
-    // Move the actual field glyph from the logo's position, keeping its fill solid.
-    const from = chevron.getBoundingClientRect();
-    const dxIcon = from.left + from.width/2 - icon.left - icon.width/2;
-    const dyIcon = from.top + from.height/2 - icon.top - icon.height/2;
-    chevron.remove();
-    play(fieldChevron, [
-      {transform:'translateY(-50%) translate('+dxIcon+'px,'+dyIcon+'px) scale('+from.width/icon.width+')'},
-      {transform:'translateY(-50%)'}
-    ], 680);
-
-    const r = word.getBoundingClientRect();
-    const wordX = (icon.left + icon.width/2 - r.left - r.width/2) * unitsPerPixel;
-    const wordY = (icon.top + icon.height/2 - r.top - r.height/2) * unitsPerPixel;
-    word.style.transformBox = 'fill-box';
-    word.style.transformOrigin = 'center';
-    play(word,[{transform:'none',opacity:1},{transform:'translate('+wordX+'px,'+wordY+'px) scale(.08)',opacity:0}],490);
-    Object.assign(rule.style,{left:box.left+'px',top:(box.bottom-1)+'px',width:box.width+'px'});
-    const dx = dot.left-box.left, dy = dot.top+dot.height/2-(box.bottom-.5);
-    play(rule,[{transform:'translate('+dx+'px,'+dy+'px) scale('+dot.width/box.width+','+dot.height+')',opacity:0},
-      {opacity:.9,offset:.28},{transform:'none',opacity:1}],720);
-    play(mark,[{opacity:1},{opacity:0}],230);
-    play(document.querySelector('.background'),[{clipPath:'inset(48% 44%)',opacity:0},{clipPath:'inset(0% 0%)',opacity:1}],740);
-    for (const el of [field.querySelector('.mark-right'),document.querySelector('.email-hint')]) {
-      play(el,[{opacity:0},{opacity:1}],240,470);
-    }
-    window.addEventListener('pagehide',finish,{once:true});
-    Promise.all(animations.map(animation=>animation.finished)).then(finish,()=>{});
-  } catch { finish(); }
-}
-</script>
-<script src="join-glow.js"></script>
-<script src="login-demo.js?v=shared-join"></script>
 </body>
 </html>
