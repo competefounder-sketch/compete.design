@@ -36,7 +36,7 @@
     const header = document.querySelector('.header-login');
     const back = document.querySelector('.flow-back');
     const spectrum = '.login-mark.mark-spectrum';
-    const duration = 860;
+    const duration = 740;
     const animations = [];
     let busy = false;
     let sequence = 0;
@@ -56,6 +56,13 @@
       if (cycle) cycle.currentTime = Date.now() % 4900;
     }
 
+    function syncFrame() {
+      syncColor(frame.querySelector(spectrum));
+      const surface = frame.querySelector('.frame-surface');
+      const reflection = surface.getAnimations?.({subtree:true}).find(a => a.animationName === 'panel-reflections');
+      if (reflection) reflection.currentTime = Date.now() % reflection.effect.getTiming().duration;
+    }
+
     function resetHome() {
       root.classList.remove('login-transit');
       cancelAnimations();
@@ -63,39 +70,44 @@
       syncColor(header.querySelector(spectrum));
     }
 
-    async function moveHome(reverse) {
+    async function moveHome(reverse, link = header) {
       root.classList.add('login-transit');
       cancelAnimations();
       const timing = {duration, direction:reverse ? 'reverse' : 'normal'};
+      const headerBounds = header.getBoundingClientRect();
+      // If the header has scrolled away, let both marks emerge from the chosen CTA.
+      const headerOffscreen = headerBounds.bottom <= 0 || headerBounds.top >= innerHeight;
+      const origin = link !== header && headerOffscreen ? link.getBoundingClientRect() : null;
       for (const pin of frame.querySelectorAll('.frame-pin')) {
         const mark = pin.querySelector('.login-mark');
         const source = header.querySelector(mark.matches(spectrum) ? '.mark-spectrum' : '.mark-ink');
         const start = source.getBoundingClientRect();
         const end = pin.getBoundingClientRect();
-        const x = start.left + start.width / 2 - end.left - end.width / 2;
-        const y = start.top + start.height / 2 - end.top - end.height / 2;
+        const sourceRect = origin || start;
+        const side = mark.matches(spectrum) ? 1 : -1;
+        const startX = sourceRect.left + sourceRect.width / 2 + (origin ? side * start.width : 0);
+        const startY = sourceRect.top + sourceRect.height / 2;
+        const x = startX - end.left - end.width / 2;
+        const y = startY - end.top - end.height / 2;
         const from = 'translate(' + x + 'px,' + y + 'px) scale(' + start.width / end.width + ')';
         const corner = getComputedStyle(mark).transform;
         animate(pin, [
-          {transform:from}, {transform:from,offset:.25,easing:'cubic-bezier(.45,0,.14,1)'},
+          {transform:from,easing:'cubic-bezier(.38,.04,.18,1)'},
           {transform:'translate(0px,0px) scale(1)'}
         ], timing);
         animate(mark, [
-          {transform:'rotate(0deg)',easing:'cubic-bezier(.25,.8,.3,1)'},
-          {transform:corner,offset:245/duration}, {transform:corner}
+          {transform:'rotate(0deg)',opacity:origin ? 0 : 1,easing:'cubic-bezier(.26,.65,.25,1)'},
+          {transform:corner,opacity:1,offset:290/duration}, {transform:corner,opacity:1}
         ], timing);
       }
-      // The two corner marks draw the edges as they settle; the same timeline unwinds on Back.
-      const closed = '0% 1px, 1px 0%, 0% 1px, 1px 0%';
-      const open = '100% 1px, 1px 100%, 100% 1px, 1px 100%';
       animate(frame.querySelector('.frame-surface'), [
-        {opacity:0, backgroundSize:closed},
-        {opacity:0, backgroundSize:closed, offset:.45, easing:'ease-out'},
-        {opacity:1, backgroundSize:open}
+        {opacity:0, transform:'scale(.93)'},
+        {opacity:0, transform:'scale(.93)', offset:.28, easing:'cubic-bezier(.2,.65,.28,1)'},
+        {opacity:1, transform:'scale(1)'}
       ], timing);
-      syncColor(frame.querySelector(spectrum));
+      syncFrame();
       for (const element of document.querySelectorAll('.topbar,.shell,footer,.cursor-light,.glow,.grid-reactions')) {
-        animate(element, [{opacity:1,easing:'ease-out'}, {opacity:0,offset:360/duration}, {opacity:0}], timing);
+        animate(element, [{opacity:1,easing:'ease-out'}, {opacity:0,offset:320/duration}, {opacity:0}], timing);
       }
       await Promise.all(animations.map(a => a.finished));
     }
@@ -137,17 +149,21 @@
         history.replaceState({...history.state, competeFrame:'home'}, '');
         target.searchParams.set('login-transition', 'enter');
         if (canAnimate()) {
-          if (link === header) {
-            try { await moveHome(false); } catch {}
-          } else {
-            // Other entry links keep their own arrival, with the same stable handoff.
-            root.classList.add('login-transit');
+          // Start loading the destination while the two corners are travelling.
+          let prefetch = document.querySelector('link[data-login-prefetch]');
+          if (!prefetch) {
+            prefetch = document.createElement('link');
+            prefetch.rel = 'prefetch';
+            prefetch.dataset.loginPrefetch = '';
+            document.head.append(prefetch);
           }
+          prefetch.href = target.href;
+          try { await moveHome(false, link); } catch {}
         }
         if (id === sequence) location.assign(target.href);
       });
     } else if (back) {
-      syncColor(frame.querySelector(spectrum));
+      syncFrame();
       back.addEventListener('click', async event => {
         if (!ordinaryClick(event)) return;
         event.preventDefault();
