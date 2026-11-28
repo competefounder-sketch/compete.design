@@ -106,10 +106,8 @@
   display:grid; grid-template-rows: 44px 1fr 44px;
   width:100%; min-height:100%; flex:none;
 }
-.login-card-tools {display:flex; align-items:center; justify-content:space-between; gap:8px;}
-.login-card-tools .flow-back,.login-card-tools .theme-toggle {margin:0; font-size:.8125rem;}
-.login-card-tools .theme-toggle {padding-inline:4px; color:var(--muted);}
-.login-card-tools .theme-toggle svg {width:15px; height:15px;}
+.login-card-tools {display:flex; align-items:center;}
+.login-card-tools .flow-back {margin:0; font-size:.8125rem;}
 .provider-picker {
   grid-row:2; place-self:center; width:min(100%,17.25rem);
 }
@@ -119,7 +117,7 @@
 }
 .provider-options {
   display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:clamp(12px,2.8vw,20px) clamp(12px,3vw,22px); padding-block:12px;
+  grid-auto-rows:1fr; gap:clamp(12px,3vw,18px); padding-block:12px;
 }
 @media (max-height:360px) {
   .login-frame .flow-shell {padding-block:6px;}
@@ -127,7 +125,6 @@
   .provider-options {padding-block:8px; row-gap:10px;}
 }
 .login-frame .method {
-  --lift:-5px; --drift:2px; --phase:-1s; --period:5.8s;
   display:grid; grid-template-columns:1fr; align-items:stretch; min-width:0; min-height:52px; padding:0; border:0; background:transparent;
   font:700 clamp(1.05rem,3vw,1.25rem)/1.1 var(--font-compete);
 }
@@ -135,14 +132,11 @@
 .provider-google {
   --button-fill:#fff; --button-label:#1f1f1f; --button-border:#747775;
 }
-.login-frame .provider-google {--lift:5px; --drift:-2px; --phase:-2.8s; --period:6.4s;}
 .login-frame .provider-discord {
   --button-fill:#5865f2; --button-label:#fff;
-  --lift:4px; --drift:2px; --phase:-4s; --period:6.2s;
 }
 .login-frame .provider-twitch {
   --button-fill:#9146ff; --button-label:#fff;
-  --lift:-5px; --drift:-2px; --phase:-.4s; --period:5.6s;
 }
 [data-theme="dark"] .provider-apple {--button-fill:#fff; --button-label:#000;}
 [data-theme="dark"] .provider-google {
@@ -159,17 +153,11 @@
   content:""; position:absolute; inset:auto 0 0; height:3px;
   background:linear-gradient(to right,#4285f4 25%,#ea4335 25% 50%,#fbbc04 50% 75%,#34a853 75%);
 }
-@media (prefers-reduced-motion:no-preference) {
-  .login-frame .method span {
-    animation:provider-float var(--period) ease-in-out var(--phase) infinite alternate;
-  }
-  @keyframes provider-float {from {transform:translate(0,0);} to {transform:translate(var(--drift),var(--lift));}}
-}
 .login-frame .method:focus-visible span,.login-frame .method:active span {
-  animation-play-state:paused; border-color:currentColor;
+  border-color:currentColor;
 }
 @media (hover:hover) {
-  .login-frame .method:hover span {animation-play-state:paused; border-color:currentColor;}
+  .login-frame .method:hover span {border-color:currentColor;}
 }
 @media (prefers-reduced-motion:no-preference) {
   .frame-spectrum::before {animation:panel-spectrum-turn 8s linear infinite;}
