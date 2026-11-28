@@ -121,13 +121,21 @@ nav a:hover { text-decoration:underline; text-underline-offset:4px; }
   .hero-free {color:CanvasText; background:none; filter:none;}
 }
 .hero-action {
-  display:inline-flex; align-items:center; gap:.04em; max-width:100%;
-  min-height:48px; padding-inline:10px; margin-top:clamp(16px,2.5vh,24px);
+  position:relative; display:inline-flex; align-items:center; gap:.04em; max-width:100%;
+  min-height:max(48px,2.3em); padding-inline:1.1em; margin-top:clamp(16px,2.5vh,24px);
   font:700 clamp(1.2rem,2vw,1.5rem)/1 var(--font-compete);
   white-space:nowrap;
 }
-.hero-action svg {width:3.68em; min-width:0; height:auto; fill:currentColor;}
+.hero-action-mark {width:.72em; height:auto; fill:currentColor;}
+.hero-action-orbit {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+  fill:none; stroke-width:3.8; stroke-linecap:round;
+}
+.hero-action-orbit use {stroke-dasharray:.06 99.94; stroke-dashoffset:calc(var(--phase) * 1px);}
+@keyframes hero-action-orbit {to {stroke-dashoffset:calc(var(--phase) * 1px - 100px);}}
 @media (prefers-reduced-motion:no-preference) {
+  .hero-action-orbit use {animation:hero-action-orbit 8s linear infinite;}
+  .hero-action-orbit {filter:hue-rotate(var(--compete-hue));}
   .hero-action-end {animation:hero-action-nudge 1.8s ease-in-out infinite alternate;}
 }
 @keyframes hero-action-nudge {from {transform:translateX(0);} to {transform:translateX(.28em);}}
