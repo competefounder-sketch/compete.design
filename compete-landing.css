@@ -106,6 +106,10 @@ a:focus-visible, summary:focus-visible { outline:2px solid currentColor; outline
 nav { gap:clamp(14px,2.4vw,35px); }
 nav a { display:inline-flex; align-items:center; min-height:44px; font-weight:600; font-size:.94rem; }
 nav a:hover { text-decoration:underline; text-underline-offset:4px; }
+.topbar .nav-login {position:relative; justify-content:center; padding-inline:clamp(8px,1vw,14px);}
+.topbar .nav-login::before {content:"";position:absolute;inset:5px 0;border:1px solid currentColor;pointer-events:none;}
+.topbar .nav-login:hover {text-decoration:none;}
+.topbar .nav-login:hover::before {background:var(--hover);}
 .hero {
   min-height:max(450px,calc(100svh - 82px)); display:grid; place-items:center;
   position:relative; padding:clamp(65px,10svh,140px) var(--inset) clamp(98px,15svh,175px);
@@ -252,4 +256,13 @@ body:has(.glow:not([hidden]), .cta-dots:not([hidden])) .grid-reactions {visibili
 
 @media (max-width:580px) {
   .topbar nav {gap:clamp(5px,2.5vw,14px);}
+}
+
+@media (max-width:380px) {
+  .topbar {flex-wrap:wrap;column-gap:4px;}
+  .topbar nav {margin-left:auto;flex-wrap:wrap;gap:clamp(4px,1.4vw,6px);}
+}
+@media (max-width:350px) {
+  .topbar .monogram {width:28px;}
+  .topbar .nav-login {padding-inline:4px;}
 }
