@@ -144,14 +144,15 @@ nav a:hover { text-decoration:underline; text-underline-offset:4px; }
   overflow:visible; pointer-events:none; fill:none; stroke-width:1.5;
 }
 .hero-grid-dividers {opacity:.22; stroke-width:1;}
-.hero-grid-outline {opacity:.8;}
+.hero-grid-outline {opacity:.8; stroke-dasharray:1.5 1;}
 @media (prefers-reduced-motion:no-preference) {
   .hero-action-grid {filter:hue-rotate(var(--compete-hue));}
-  .hero-grid-outline {stroke-dasharray:100; animation:trace-hero-grid 1.8s cubic-bezier(.32,0,.18,1) both;}
+  .hero-grid-outline {animation:hero-grid-march 1s linear infinite;}
   .hero-action:is(:hover,:focus-visible) .hero-grid-outline {opacity:1;}
   .hero-action-end {animation:hero-action-nudge 1.8s ease-in-out infinite alternate;}
 }
-@keyframes trace-hero-grid {from {stroke-dashoffset:100;} to {stroke-dashoffset:0;}}
+/* One dash plus one gap per cycle keeps the pattern continuous at the corners. */
+@keyframes hero-grid-march {from {stroke-dashoffset:0;} to {stroke-dashoffset:-2.5;}}
 @keyframes hero-action-nudge {from {transform:translateX(0);} to {transform:translateX(.28em);}}
 .chapter { position:relative; }
 .section-heading { display:flex; align-items:center; gap:18px; margin:0; color:var(--ink); font-size:.91rem; line-height:1.35; font-weight:600; }
