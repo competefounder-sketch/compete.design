@@ -14,7 +14,7 @@
 }
 .login-frame[hidden] {display:none;}
 .frame-pin {position:absolute; width:var(--corner-size); height:var(--corner-size);}
-.frame-fold,.frame-pin .login-mark {display:block; width:100%; height:100%;}
+.frame-pin .login-mark {width:100%; height:100%; transform:rotate(45deg);}
 /* The outside elbow of a turned mark is 19.1% in from its square's edge. */
 .pin-left {
   top:calc(var(--frame-inset) - .191 * var(--corner-size));
@@ -24,9 +24,6 @@
   bottom:calc(var(--frame-inset) - .191 * var(--corner-size));
   right:calc(var(--frame-inset) - .191 * var(--corner-size));
 }
-.pin-left .login-mark {transform:rotate(-45deg);}
-.pin-left .frame-fold {transform:rotateX(180deg);}
-.pin-right .login-mark {transform:rotate(45deg);}
 :is(.login-departing,.login-page:has(.login-frame)) .background :is(.tl,.br) {visibility:hidden;}
 @media (prefers-reduced-motion:no-preference) {
   .login-mark.mark-spectrum {animation:login-rainbow 4.9s linear infinite;}

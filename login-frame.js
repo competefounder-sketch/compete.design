@@ -46,7 +46,6 @@
         const x = start.left + start.width / 2 - end.left - end.width / 2;
         const y = start.top + start.height / 2 - end.top - end.height / 2;
         const from = 'translate(' + x + 'px,' + y + 'px) scale(' + start.width / end.width + ')';
-        const angle = ink ? -45 : 45;
 
         if (!ink) {
           // Hand off the live colors without restarting the gradient at the click.
@@ -58,14 +57,8 @@
           {transform:from}, {transform:from,offset:.25,easing:'cubic-bezier(.45,0,.14,1)'},
           {transform:'translate(0px,0px) scale(1)'}
         ], 860, 'linear');
-        play(mark, [{transform:'rotate(0deg)'},{transform:'rotate(' + angle + 'deg)'}], 245, 'cubic-bezier(.25,.8,.3,1)');
-        if (ink) {
-          // Turn the left-hand L over in flight so its arms frame the top and left edges.
-          play(pin.querySelector('.frame-fold'), [
-            {transform:'rotateX(0deg)'},{transform:'rotateX(0deg)',offset:.29},
-            {transform:'rotateX(180deg)',offset:.9},{transform:'rotateX(180deg)'}
-          ], 860, 'linear');
-        }
+        // Rotate in the page plane into the same pose the login page draws.
+        play(mark, [{transform:'rotate(0deg)'},{transform:getComputedStyle(mark).transform}], 245, 'cubic-bezier(.25,.8,.3,1)');
       }
       document.documentElement.classList.add('login-departing');
       await Promise.all(animations.map(animation => animation.finished));
