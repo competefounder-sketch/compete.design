@@ -102,15 +102,44 @@
   height:100%; min-height:0; padding:16px clamp(19px,5.8vw,32px);
   overflow:auto; overscroll-behavior:contain; pointer-events:auto;
 }
-.login-frame .flow-panel {flex:none; width:100%; margin-block:auto;}
+.login-frame .flow-panel {
+  display:grid; grid-template-rows: 44px 1fr 44px;
+  width:100%; min-height:100%; flex:none;
+}
 .login-card-tools {display:flex; align-items:center; justify-content:space-between; gap:8px;}
 .login-card-tools .flow-back,.login-card-tools .theme-toggle {margin:0; font-size:.8125rem;}
 .login-card-tools .theme-toggle {padding-inline:4px; color:var(--muted);}
 .login-card-tools .theme-toggle svg {width:15px; height:15px;}
-.login-frame .flow-title {font-size:clamp(2.125rem,4.5vw,2.5rem);}
-.login-frame .flow-intro {font-size:.9rem; line-height:1.35; margin:4px 0 14px;}
-.login-frame .method {min-height:44px; padding:8px 2px; font-size:1rem; line-height:1.25;}
-.login-frame .demo-note {font-size:.78rem; line-height:1.4; margin:12px 0 0;}
+.provider-options {
+  grid-row:2; align-self:center; justify-self:center; width:min(100%,17.25rem);
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(12px,2.8vw,20px) clamp(12px,3vw,22px); padding-block:12px;
+}
+.login-frame .method {
+  --lift:-5px; --drift:2px; --phase:-1s; --period:5.8s;
+  display:grid; grid-template-columns:1fr; align-items:stretch; min-width:0; min-height:52px; padding:0; border:0; background:transparent;
+  font:700 clamp(1.05rem,3vw,1.25rem)/1.1 var(--font-compete);
+}
+.login-frame .method:nth-child(2) {--lift:5px; --drift:-2px; --phase:-2.8s; --period:6.4s;}
+.login-frame .method:nth-child(3) {--lift:4px; --drift:2px; --phase:-4s; --period:6.2s;}
+.login-frame .method:nth-child(4) {--lift:-5px; --drift:-2px; --phase:-.4s; --period:5.6s;}
+.login-frame .method span {
+  display:grid; place-items:center; padding:8px; border:1px solid var(--field-rule);
+  background:color-mix(in srgb,var(--paper) 88%,transparent);
+  box-shadow:0 4px 8px -5px rgb(0 0 0 / 35%);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .login-frame .method span {
+    animation:provider-float var(--period) ease-in-out var(--phase) infinite alternate;
+  }
+  @keyframes provider-float {from {transform:translate(0,0);} to {transform:translate(var(--drift),var(--lift));}}
+}
+.login-frame .method:focus-visible span,.login-frame .method:active span {
+  animation-play-state:paused; border-color:var(--ink); background:var(--paper);
+}
+@media (hover:hover) {
+  .login-frame .method:hover span {animation-play-state:paused; border-color:var(--ink); background:var(--paper);}
+}
 @media (prefers-reduced-motion:no-preference) {
   .frame-spectrum::before {animation:panel-spectrum-turn 8s linear infinite;}
   .login-mark.mark-spectrum {animation:login-rainbow 4.9s linear infinite;}
