@@ -1,6 +1,6 @@
 'use strict';
 
-// Keep the highlighted five cells and the background on the same intersections.
+// Keep the highlighted cells and the background on the same intersections.
 (() => {
   const backdrop = document.querySelector('.home-grid');
   const row = document.querySelector('.hero-action-grid');
