@@ -10,32 +10,62 @@
   background:repeating-linear-gradient(90deg,#fc4449 0%,#ff9839 8%,#fce64d 16%,#67dc54 24%,#32c7ef 32%,#6358fa 40%,#b348ee 46%,#fc4449 50%) 0 50% / 200% 100%;
 }
 .login-frame {
-  --corner-size:clamp(42px,6.5vw,82px);
-  display:none; position:fixed; inset:0; pointer-events:none; z-index:6; color:var(--ink);
+  --corner-size:clamp(28px, 5vw, 40px);
+  --corner-offset:calc(-.191 * var(--corner-size));
+  display:none;
+  position:fixed;
+  z-index:6;
+  left:50vw;
+  top:50vh;
+  top:50dvh;
+  transform:translate(-50%,-50%);
+  width:min(23.25rem, calc(100% - 2 * clamp(1.25rem,7vw,2.5rem)));
+  height:min(24.75rem, calc(100vh - 2rem));
+  height:min(24.75rem, calc(100dvh - 2rem));
+  color:var(--ink);
+  pointer-events:none;
 }
-.login-page .login-frame {display:block;}
-.frame-pin {position:absolute; width:var(--corner-size); height:var(--corner-size);}
+.login-card-page .login-frame {display:block;}
+.frame-surface {
+  position:absolute; inset:0;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--rule),var(--rule)), linear-gradient(var(--rule),var(--rule)),
+    linear-gradient(var(--rule),var(--rule)), linear-gradient(var(--rule),var(--rule));
+  background-repeat:no-repeat;
+  background-position:top left, top left, bottom right, bottom right;
+  background-size:100% 1px,1px 100%,100% 1px,1px 100%;
+}
+.frame-pin {position:absolute; z-index:2; width:var(--corner-size); height:var(--corner-size);}
 .frame-pin .login-mark {width:100%; height:100%; transform:rotate(45deg);}
-/* The outside elbow of a turned mark is 19.1% in from its square's edge. */
-.pin-left {
-  top:calc(var(--frame-inset) - .191 * var(--corner-size));
-  left:calc(var(--frame-inset) - .191 * var(--corner-size));
+/* The visible elbow sits 19.1% inside its square. Place it exactly on the panel edge. */
+.pin-left {top:var(--corner-offset); left:var(--corner-offset);}
+.pin-right {bottom:var(--corner-offset); right:var(--corner-offset);}
+.login-card-page .background::after,.login-card-page .background .cross {opacity:0;}
+.login-frame .flow-shell {
+  display:flex; flex-direction:column; align-items:stretch;
+  height:100%; min-height:0; padding:16px clamp(19px,5.8vw,32px);
+  overflow:auto; overscroll-behavior:contain; pointer-events:auto;
 }
-.pin-right {
-  bottom:calc(var(--frame-inset) - .191 * var(--corner-size));
-  right:calc(var(--frame-inset) - .191 * var(--corner-size));
-}
-:is(.login-transit,.login-page:has(.login-frame)) .background :is(.tl,.br) {visibility:hidden;}
+.login-frame .flow-panel {flex:none; width:100%; margin-block:auto;}
+.login-card-tools {display:flex; align-items:center; justify-content:space-between; gap:8px;}
+.login-card-tools .flow-back,.login-card-tools .theme-toggle {margin:0; font-size:.8125rem;}
+.login-card-tools .theme-toggle {padding-inline:4px; color:var(--muted);}
+.login-card-tools .theme-toggle svg {width:15px; height:15px;}
+.login-frame .flow-title {font-size:clamp(2.125rem,4.5vw,2.5rem);}
+.login-frame .flow-intro {font-size:.9rem; line-height:1.35; margin:4px 0 14px;}
+.login-frame .method {min-height:44px; padding:8px 2px; font-size:1rem; line-height:1.25;}
+.login-frame .demo-note {font-size:.78rem; line-height:1.4; margin:12px 0 0;}
 @media (prefers-reduced-motion:no-preference) {
   .login-mark.mark-spectrum {animation:login-rainbow 4.9s linear infinite;}
+  .login-transit .background::after,.login-transit .background .cross {opacity:0;}
   .login-transit .header-login .login-mark {visibility:hidden;}
   /* Hold the shared corner pose across navigation, including a cached history snapshot. */
   .login-transit .login-frame {display:block;}
   .login-transit :is(.topbar,.shell,footer,.cursor-light,.glow,.skip-link,.grid-reactions) {
     opacity:0; pointer-events:none;
   }
-  .login-exit :is(.flow-shell,.theme-toggle) {opacity:0; pointer-events:none;}
-  .login-page .login-frame + .flow-shell .flow-panel {animation:login-form-in .3s cubic-bezier(.2,.8,.2,1) both;}
+  .login-exit .flow-shell {opacity:0; pointer-events:none;}
+  .login-card-page .flow-panel {animation:login-form-in .3s cubic-bezier(.2,.8,.2,1) both;}
 }
 @keyframes login-rainbow {to {background-position:100% 50%;}}
 @keyframes login-form-in {from {opacity:0;transform:translateY(6px);} to {opacity:1;transform:none;}}

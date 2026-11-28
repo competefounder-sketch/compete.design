@@ -85,6 +85,14 @@
           {transform:corner,offset:245/duration}, {transform:corner}
         ], timing);
       }
+      // The two corner marks draw the edges as they settle; the same timeline unwinds on Back.
+      const closed = '0% 1px, 1px 0%, 0% 1px, 1px 0%';
+      const open = '100% 1px, 1px 100%, 100% 1px, 1px 100%';
+      animate(frame.querySelector('.frame-surface'), [
+        {opacity:0, backgroundSize:closed},
+        {opacity:0, backgroundSize:closed, offset:.45, easing:'ease-out'},
+        {opacity:1, backgroundSize:open}
+      ], timing);
       syncColor(frame.querySelector(spectrum));
       for (const element of document.querySelectorAll('.topbar,.shell,footer,.cursor-light,.glow,.grid-reactions')) {
         animate(element, [{opacity:1,easing:'ease-out'}, {opacity:0,offset:360/duration}, {opacity:0}], timing);
@@ -148,9 +156,7 @@
         const id = ++sequence;
         if (canAnimate()) {
           root.classList.add('login-exit');
-          for (const part of document.querySelectorAll('.flow-shell,.theme-toggle')) {
-            animate(part, [{opacity:1},{opacity:0}], {duration:180,easing:'ease-in'});
-          }
+          animate(frame.querySelector('.flow-shell'), [{opacity:1},{opacity:0}], {duration:180,easing:'ease-in'});
           try { await Promise.all(animations.map(a => a.finished)); } catch {}
         }
         if (id !== sequence) return;
