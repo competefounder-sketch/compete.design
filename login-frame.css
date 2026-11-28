@@ -13,7 +13,8 @@
   --panel-base:linear-gradient(135deg,#e0e0e5 0%,#d0d4d9 49%,#bcc6ce 100%);
   --panel-border:#333b5452;
   --panel-shadow:0 14px 44px -16px #252f4945,0 3px 10px -5px #232b4140;
-  --panel-tint:.64;
+  --panel-tint:.53;
+  --muted:#40424b;
   --pulse-strength:.54;
   --corner-size:clamp(28px, 5vw, 40px);
   --corner-offset:calc(-.191 * var(--corner-size));
@@ -43,7 +44,8 @@
   --panel-base:linear-gradient(135deg,#262634 0%,#191b23 49%,#1f2530 100%);
   --panel-border:#bfc8e046;
   --panel-shadow:0 12px 44px -20px #7586c72e;
-  --panel-tint:.43;
+  --panel-tint:.50;
+  --muted:#e1e2e8;
   --pulse-strength:.72;
 }
 .frame-surface {
@@ -51,16 +53,18 @@
   background:var(--panel-base); border:1px solid var(--panel-border);
   box-shadow:var(--panel-shadow); pointer-events:none;
 }
-/* Keep the spectrum at the edges so the form stays readable. */
-.frame-surface::before {
-  content:""; position:absolute; inset:-9%;
-  background:
-    radial-gradient(ellipse at 100% 97%,#ffa05890,transparent 22%),
-    radial-gradient(ellipse at 86% 103%,#df65de96,transparent 32%),
-    radial-gradient(ellipse at 113% 63%,#4393f395,transparent 40%),
-    radial-gradient(ellipse at -7% 5%,#908aff80,transparent 40%),
-    radial-gradient(ellipse at 64% -12%,#67dedb76,transparent 38%);
-  opacity:var(--panel-tint);
+/* The falloff stays fixed behind the text while the colors circulate beneath it. */
+.frame-spectrum {
+  position:absolute; inset:0; overflow:hidden; opacity:var(--panel-tint);
+  --spectrum-mask:radial-gradient(ellipse farthest-side at center,
+    #0002 0%,#0003 45%,#0008 84%,#000c 108%,#000 138%);
+  -webkit-mask-image:var(--spectrum-mask);
+  mask-image:var(--spectrum-mask);
+}
+.frame-spectrum::before {
+  content:""; position:absolute; inset:-65%;
+  background:conic-gradient(from 25deg,#ff7750,#ffbf45,#a3df50,#48d6a0,
+    #40bdf5,#6865f5,#ba62ec,#f166a5,#ff7750);
 }
 .frame-pin {position:absolute; z-index:2; width:var(--corner-size); height:var(--corner-size);}
 .frame-pin .login-mark {width:100%; height:100%; transform:rotate(45deg);}
@@ -83,7 +87,7 @@
 .login-frame .method {min-height:44px; padding:8px 2px; font-size:1rem; line-height:1.25;}
 .login-frame .demo-note {font-size:.78rem; line-height:1.4; margin:12px 0 0;}
 @media (prefers-reduced-motion:no-preference) {
-  .frame-surface::before {animation:panel-reflections 12s ease-in-out infinite;}
+  .frame-spectrum::before {animation:panel-spectrum-turn 8s linear infinite;}
   /* A single ring travels inward from the rainbow elbow when the form arrives. */
   .login-open .frame-surface::after {
     content:""; position:absolute; width:200%; height:200%; right:-100%; bottom:-100%;
@@ -95,9 +99,9 @@
 }
 @keyframes login-rainbow {to {background-position:100% 50%;}}
 
-@keyframes panel-reflections {
-  0%,100% {transform:translate3d(-1%,0,0);}
-  50% {transform:translate3d(3%,-3%,0) scale(1.04);}
+@keyframes panel-spectrum-turn {
+  from {transform:rotate(0turn);}
+  to {transform:rotate(1turn);}
 }
 @keyframes panel-arrival {
   0% {transform:scale(.05); opacity:0;}
