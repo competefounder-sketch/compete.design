@@ -15,7 +15,7 @@
 <script defer src="join-glow.js"></script>
 <script defer src="compete-landing.js?v=2"></script>
 <link rel="stylesheet" href="onboarding.css?v=compete-lettering">
-<link rel="stylesheet" href="login-frame.css?v=13">
+<link rel="stylesheet" href="login-frame.css?v=14">
 <noscript><style>
 #login:target {display:block;}
 :root:has(#login:target) {overflow:hidden;}
@@ -224,12 +224,14 @@ body:has(#login:target) > :is(.skip-link,.topbar,.shell,footer,.cursor-light,.gl
   <span class="theme-label">Dark mode</span>
 </button>
 </div>
-<h1 class="visually-hidden" id="access-title" tabindex="-1">Log in.</h1>
+<div class="provider-picker">
+<h1 class="flow-title" id="access-title" tabindex="-1">How would you like to log in?</h1>
 <div class="provider-options">
   <a class="method" data-theme-link href="email-updates.html"><span>Apple</span></a>
   <a class="method" data-theme-link href="email-updates.html"><span>Google</span></a>
   <a class="method" data-theme-link href="email-updates.html"><span>Discord</span></a>
   <a class="method" data-theme-link href="email-updates.html"><span>Twitch</span></a>
+</div>
 </div>
 </section>
 </div>

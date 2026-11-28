@@ -110,10 +110,21 @@
 .login-card-tools .flow-back,.login-card-tools .theme-toggle {margin:0; font-size:.8125rem;}
 .login-card-tools .theme-toggle {padding-inline:4px; color:var(--muted);}
 .login-card-tools .theme-toggle svg {width:15px; height:15px;}
+.provider-picker {
+  grid-row:2; place-self:center; width:min(100%,17.25rem);
+}
+.provider-picker .flow-title {
+  margin:0 0 8px; text-align:center; text-wrap:balance;
+  font-size:clamp(1.125rem,3.8vw,1.25rem); line-height:1.2;
+}
 .provider-options {
-  grid-row:2; align-self:center; justify-self:center; width:min(100%,17.25rem);
   display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
   gap:clamp(12px,2.8vw,20px) clamp(12px,3vw,22px); padding-block:12px;
+}
+@media (max-height:360px) {
+  .login-frame .flow-shell {padding-block:6px;}
+  .provider-picker .flow-title {font-size:1.125rem; margin-bottom:4px;}
+  .provider-options {padding-block:8px; row-gap:10px;}
 }
 .login-frame .method {
   --lift:-5px; --drift:2px; --phase:-1s; --period:5.8s;
