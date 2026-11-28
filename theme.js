@@ -20,8 +20,7 @@
     theme = value;
     root.dataset.theme = value;
     themeMeta.content = value === 'dark' ? '#000000' : '#e9ebe3';
-    const button = document.querySelector('.theme-toggle');
-    if (button) {
+    for (const button of document.querySelectorAll('.theme-toggle')) {
       const label = value === 'dark' ? 'Light mode' : 'Dark mode';
       button.querySelector('.theme-label').textContent = label;
       button.setAttribute('aria-label', 'Switch to ' + label.toLowerCase());
@@ -48,7 +47,8 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     apply(theme);
-    document.querySelector('.theme-toggle').addEventListener('click', () => {
+    document.addEventListener('click', event => {
+      if (!event.target.closest?.('.theme-toggle')) return;
       const next = theme === 'dark' ? 'light' : 'dark';
       save(next);
       apply(next);

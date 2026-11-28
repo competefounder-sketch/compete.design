@@ -30,7 +30,15 @@
   color:var(--ink);
   pointer-events:none;
 }
-.login-card-page .login-frame {display:block;}
+.login-open,.login-transit {overflow:hidden;}
+:is(.login-open,.login-transit) .login-frame {display:block;}
+:is(.login-open,.login-transit) :is(.topbar,.shell,footer,.cursor-light,.glow,.skip-link,.grid-reactions) {
+  opacity:0; pointer-events:none;
+}
+.login-open :is(.topbar,.shell,footer,.skip-link) {visibility:hidden;}
+.login-open .home-grid::before {mask-image:linear-gradient(180deg,#000,transparent 38%,transparent 62%,#000);}
+.login-transit .header-login .login-mark {visibility:hidden;}
+.login-transit .login-frame .flow-shell {pointer-events:none;}
 [data-theme="dark"] .login-frame {
   --panel-base:linear-gradient(135deg,#262634 0%,#191b23 49%,#1f2530 100%);
   --panel-border:#bfc8e046;
@@ -59,7 +67,7 @@
 /* The visible elbow sits 19.1% inside its square. Place it exactly on the panel edge. */
 .pin-left {top:var(--corner-offset); left:var(--corner-offset);}
 .pin-right {bottom:var(--corner-offset); right:var(--corner-offset);}
-.login-card-page .background::after,.login-card-page .background .cross {opacity:0;}
+:is(.login-open,.login-transit) .background::after,:is(.login-open,.login-transit) .background .cross {opacity:0;}
 .login-frame .flow-shell {
   display:flex; flex-direction:column; align-items:stretch;
   height:100%; min-height:0; padding:16px clamp(19px,5.8vw,32px);
@@ -77,26 +85,15 @@
 @media (prefers-reduced-motion:no-preference) {
   .frame-surface::before {animation:panel-reflections 12s ease-in-out infinite;}
   /* A single ring travels inward from the rainbow elbow when the form arrives. */
-  .login-card-page .frame-surface::after {
+  .login-open .frame-surface::after {
     content:""; position:absolute; width:200%; height:200%; right:-100%; bottom:-100%;
     background:radial-gradient(ellipse closest-side,
       transparent 43%,#9474ff24 50%,#74d6ff58 55%,#99e4db6e 58%,#ffcf9080 60%,#fa94d63d 63%,transparent 70%);
     opacity:0; animation:panel-arrival .85s cubic-bezier(.18,.5,.24,1);
   }
-  .login-exit .frame-surface::after {animation:none;}
   .login-mark.mark-spectrum {animation:login-rainbow 4.9s linear infinite;}
-  .login-transit .background::after,.login-transit .background .cross {opacity:0;}
-  .login-transit .header-login .login-mark {visibility:hidden;}
-  /* Hold the shared corner pose across navigation, including a cached history snapshot. */
-  .login-transit .login-frame {display:block;}
-  .login-transit :is(.topbar,.shell,footer,.cursor-light,.glow,.skip-link,.grid-reactions) {
-    opacity:0; pointer-events:none;
-  }
-  .login-exit .flow-shell {opacity:0; pointer-events:none;}
-  .login-card-page .flow-panel {animation:login-form-in .38s cubic-bezier(.15,.72,.22,1) both;}
 }
 @keyframes login-rainbow {to {background-position:100% 50%;}}
-@keyframes login-form-in {from {opacity:0;transform:translateY(6px);} to {opacity:1;transform:none;}}
 
 @keyframes panel-reflections {
   0%,100% {transform:translate3d(-1%,0,0);}

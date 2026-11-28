@@ -8,13 +8,19 @@
 <meta name="theme-color" content="#e9ebe3">
 <meta name="description" content="Your free coach, from start to first place. Find tournaments, learn your game and track your progress with Compete.">
 <title>COMPETE — The ultimate platform for competitors.</title>
-<script src="login-frame.js?v=5"></script>
-<script src="theme.js?v=1"></script>
+<script src="login-frame.js?v=6"></script>
+<script src="theme.js?v=2"></script>
 <link rel="stylesheet" href="compete.css?v=compete-lettering">
 <link rel="stylesheet" href="compete-landing.css?v=compete-lettering">
 <script defer src="join-glow.js"></script>
-<script defer src="compete-landing.js?v=1"></script>
-<link rel="stylesheet" href="login-frame.css?v=5">
+<script defer src="compete-landing.js?v=2"></script>
+<link rel="stylesheet" href="onboarding.css?v=compete-lettering">
+<link rel="stylesheet" href="login-frame.css?v=6">
+<noscript><style>
+#login:target {display:block;}
+:root:has(#login:target) {overflow:hidden;}
+body:has(#login:target) > :is(.skip-link,.topbar,.shell,footer,.cursor-light,.glow) {visibility:hidden;}
+</style></noscript>
 </head>
 <body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -37,7 +43,7 @@
 </linearGradient><path id="ahead-chevron" d="M0 0h88l117 118-117 117H0l118-117Z"/><path id="interlock-chevron" d="M0 117.5 117.5 0h88L88 117.5l117.5 117.5h-88Z"/>
 
 </defs></svg>
-<header class="topbar page-width"><a class="header-login" data-theme-link href="login.html" aria-label="Login">
+<header class="topbar page-width"><a class="header-login" href="#login" aria-label="Login">
   <span class="login-mark mark-ink" aria-hidden="true"></span><span>login</span><span class="login-mark mark-spectrum" aria-hidden="true"></span>
 </a><nav aria-label="Main navigation"><a href="#story">Approach</a><a href="#features">Perks</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav></header>
 <main id="main" class="shell">
@@ -86,7 +92,7 @@
     <text id="claim-outline" class="compete-lettering" x="0" y="0" font-size="1000" font-weight="700" letter-spacing="0" textLength="14248" lengthAdjust="spacingAndGlyphs">They haven’t played you yet.</text>
   </svg>
 </p>
-<a class="login-cta" data-theme-link href="login.html" aria-label="Login"></a>
+<a class="login-cta" href="#login" aria-label="Login"></a>
 <button type="button" class="theme-toggle dot-theme-button" hidden aria-label="Switch to dark mode"><span class="theme-label sr">Dark mode</span></button>
 </div>
   <h1 class="hero-title"><span class="sr">The ultimate platform for competitors.</span>
@@ -181,19 +187,39 @@
 <section id="get-started" class="final-cta" aria-labelledby="cta-title">
   <div class="closing-emblem" id="together"><svg class="monogram" viewBox="0 0 422 235" aria-hidden="true" focusable="false"><use href="#interlock-chevron"/><use href="#ahead-chevron" x="217" fill="url(#rainbow)"/></svg></div>
   <h2 id="cta-title" class="closing-claim"><span class="sr">They haven’t played you yet.</span><svg viewBox="0 -805 14248 1050" aria-hidden="true"><use href="#claim-outline" fill="url(#better-text-spectrum)"/></svg></h2>
-  <a class="action" href="login.html" data-theme-link>Find my next tournament</a>
+  <a class="action" href="#login">Find my next tournament</a>
   <canvas class="cta-dots" aria-hidden="true" hidden></canvas>
   <div class="local-grid grid-reactions" aria-hidden="true"></div>
 </section>
 </main>
 <footer><div class="page-width footer-row">
   <a class="footer-brand" href="#top" aria-label="Compete, back to top"><svg viewBox="120 146 1361 280" aria-hidden="true" focusable="false"><use href="#left"/><image href="wordmark.png" x="329" y="146" width="1067" height="279"/><use href="#rainbow-dot"/></svg></a>
-  <nav aria-label="Footer navigation"><a href="#features">Perks</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="login.html" data-theme-link>Login</a></nav>
+  <nav aria-label="Footer navigation"><a href="#features">Perks</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#login">Login</a></nav>
   <small>© 2026 Compete</small>
 </div></footer>
-<div class="login-frame" aria-hidden="true">
-  <span class="frame-surface"></span>
-  <span class="frame-pin pin-left"><span class="login-mark mark-ink"></span></span>
-  <span class="frame-pin pin-right"><span class="login-mark mark-spectrum"></span></span>
+<div id="login" class="login-frame" role="dialog" aria-modal="true" aria-labelledby="access-title">
+  <span class="frame-surface" aria-hidden="true"></span>
+  <span class="frame-pin pin-left" aria-hidden="true"><span class="login-mark mark-ink"></span></span>
+  <span class="frame-pin pin-right" aria-hidden="true"><span class="login-mark mark-spectrum"></span></span>
+<div class="flow-shell">
+<section class="flow-panel" aria-labelledby="access-title">
+<div class="login-card-tools">
+<a class="flow-back" data-theme-link href="./"><svg class="chevron" aria-hidden="true" focusable="false" viewBox="0 0 205 235"><path d="M0 118 117 0h88L87 118l118 117h-88Z"/></svg><span>Back</span></a>
+<button type="button" class="theme-toggle" lang="en" hidden aria-label="Switch to dark mode">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="theme-moon" d="M19.9 14.3A8.3 8.3 0 0 1 9.7 4.1 8.25 8.25 0 1 0 19.9 14.3Z"/><g class="theme-sun"><circle cx="12" cy="12" r="3.6"/><path d="M12 1.8v2.4m0 15.6v2.4M1.8 12h2.4m15.6 0h2.4M4.8 4.8l1.7 1.7m11 11 1.7 1.7M4.8 19.2l1.7-1.7m11-11 1.7-1.7"/></g></svg>
+  <span class="theme-label">Dark mode</span>
+</button>
+</div>
+<h1 class="flow-title" id="access-title" tabindex="-1"><span class="visually-hidden">Log in.</span><svg viewBox="0 -805 3066 1050" aria-hidden="true" style="width:3.066em"><text class="compete-lettering" x="0" y="0" font-size="1000" font-weight="700" letter-spacing="0" textLength="3066" lengthAdjust="spacingAndGlyphs">Log in.</text></svg></h1>
+<p class="flow-intro">Choose how to sign in to Compete.</p>
+<div class="method-list">
+<a class="method" data-theme-link href="email-updates.html"><span>Continue with Apple</span><svg class="chevron" aria-hidden="true" focusable="false" viewBox="0 0 205 235"><path d="M0 0h88l117 118-117 117H0l118-117Z"/></svg></a>
+<a class="method" data-theme-link href="email-updates.html"><span>Continue with Google</span><svg class="chevron" aria-hidden="true" focusable="false" viewBox="0 0 205 235"><path d="M0 0h88l117 118-117 117H0l118-117Z"/></svg></a>
+<a class="method" data-theme-link href="email-updates.html"><span>Continue with Discord</span><svg class="chevron" aria-hidden="true" focusable="false" viewBox="0 0 205 235"><path d="M0 0h88l117 118-117 117H0l118-117Z"/></svg></a>
+<a class="method" data-theme-link href="email-updates.html"><span>Continue with Twitch</span><svg class="chevron" aria-hidden="true" focusable="false" viewBox="0 0 205 235"><path d="M0 0h88l117 118-117 117H0l118-117Z"/></svg></a>
+</div>
+<p class="demo-note">Demo only. You can try every option without connecting an account.</p>
+</section>
+</div>
 </div>
 </body></html>

@@ -125,14 +125,6 @@ const gridWaves = (() => {
   reduced.addEventListener('change', clear);
 })();
 
-document.querySelector('.login-cta').addEventListener('click', event => {
-  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  const rect = document.querySelector('.brand-lockup .logo').getBoundingClientRect();
-  try {
-    sessionStorage.setItem('compete-login-entry', JSON.stringify({x:rect.x, y:rect.y, width:rect.width, time:Date.now()}));
-  } catch {}
-});
-
 if ('IntersectionObserver' in window && 'ResizeObserver' in window) {
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 
