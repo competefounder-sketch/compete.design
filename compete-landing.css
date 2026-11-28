@@ -101,15 +101,13 @@ a:focus-visible, summary:focus-visible { outline:2px solid currentColor; outline
 .page-width { width:min(calc(100% - 2 * var(--inset)),var(--content)); margin-inline:auto; }
 .topbar,.footer-row,nav { display:flex; align-items:center; }
 .topbar { position:relative; z-index:2; min-height:82px; justify-content:space-between; border-bottom:1px solid var(--rule); }
-.brand-home { min-height:46px; display:grid; align-items:center; }
+.header-login {display:inline-flex; align-items:center; gap:3px; min-height:46px; font-size:clamp(1.05rem,1.65vw,1.35rem); font-weight:600; line-height:1; letter-spacing:-.04em;}
+.header-login .login-mark {width:clamp(16px,1.8vw,22px); aspect-ratio:1;}
+.header-login:hover span:nth-child(2) {text-decoration:underline; text-underline-offset:3px;}
 .monogram { display:block; width:42px; fill:currentColor; overflow:visible; }
 nav { gap:clamp(14px,2.4vw,35px); }
 nav a { display:inline-flex; align-items:center; min-height:44px; font-weight:600; font-size:.94rem; }
 nav a:hover { text-decoration:underline; text-underline-offset:4px; }
-.topbar .nav-login {position:relative; justify-content:center; padding-inline:clamp(8px,1vw,14px);}
-.topbar .nav-login::before {content:"";position:absolute;inset:5px 0;border:1px solid currentColor;pointer-events:none;}
-.topbar .nav-login:hover {text-decoration:none;}
-.topbar .nav-login:hover::before {background:var(--hover);}
 .hero {
   min-height:max(450px,calc(100svh - 82px)); display:grid; place-items:center;
   position:relative; padding:clamp(65px,10svh,140px) var(--inset) clamp(98px,15svh,175px);
@@ -235,7 +233,6 @@ footer { position:relative; background:var(--paper); }
   .footer-row small {grid-column:1/-1;}
 }
 @media(max-width:480px) {
-  .brand-home .monogram {width:32px;}
   .topbar nav a,.footer-row nav a {font-size:.85rem;}
   .approach-copy {grid-template-columns:minmax(0,1fr);gap:20px;}
   .approach .story-stage {grid-template-columns:minmax(24px,.52fr) minmax(0,4.3fr) minmax(24px,.52fr);column-gap:9px;}
@@ -263,6 +260,5 @@ body:has(.glow:not([hidden]), .cta-dots:not([hidden])) .grid-reactions {visibili
   .topbar nav {margin-left:auto;flex-wrap:wrap;gap:clamp(4px,1.4vw,6px);}
 }
 @media (max-width:350px) {
-  .topbar .monogram {width:28px;}
-  .topbar .nav-login {padding-inline:4px;}
+  .header-login {gap:2px;}
 }

@@ -1,0 +1,38 @@
+/* Both pages draw the same two brand marks in the same square coordinate system. */
+.login-mark {
+  display:block;
+  background:currentColor;
+  clip-path:polygon(6.4% 50%,56.4% 0,93.8% 0,43.8% 50%,93.8% 100%,56.4% 100%);
+}
+.login-mark.mark-spectrum {
+  clip-path:polygon(6.4% 0,43.8% 0,93.6% 50%,43.8% 100%,6.4% 100%,56.4% 50%);
+  background:repeating-linear-gradient(90deg,#fc4449 0%,#ff9839 8%,#fce64d 16%,#67dc54 24%,#32c7ef 32%,#6358fa 40%,#b348ee 46%,#fc4449 50%) 0 50% / 200% 100%;
+}
+.login-frame {
+  --corner-size:clamp(42px,6.5vw,82px);
+  position:fixed; inset:0; pointer-events:none; z-index:6; color:var(--ink);
+}
+.login-frame[hidden] {display:none;}
+.frame-pin {position:absolute; width:var(--corner-size); height:var(--corner-size);}
+.frame-fold,.frame-pin .login-mark {display:block; width:100%; height:100%;}
+/* The outside elbow of a turned mark is 19.1% in from its square's edge. */
+.pin-left {
+  top:calc(var(--frame-inset) - .191 * var(--corner-size));
+  left:calc(var(--frame-inset) - .191 * var(--corner-size));
+}
+.pin-right {
+  bottom:calc(var(--frame-inset) - .191 * var(--corner-size));
+  right:calc(var(--frame-inset) - .191 * var(--corner-size));
+}
+.pin-left .login-mark {transform:rotate(-45deg);}
+.pin-left .frame-fold {transform:rotateX(180deg);}
+.pin-right .login-mark {transform:rotate(45deg);}
+:is(.login-departing,.login-page:has(.login-frame)) .background :is(.tl,.br) {visibility:hidden;}
+@media (prefers-reduced-motion:no-preference) {
+  .login-mark.mark-spectrum {animation:login-rainbow 4.9s linear infinite;}
+  .login-departing .header-login .login-mark {visibility:hidden;}
+  .login-departing :is(.topbar,.shell,footer,.cursor-light) {opacity:0; transition:opacity 360ms ease-out; pointer-events:none;}
+  .login-page .login-frame + .flow-shell .flow-panel {animation:login-form-in .3s cubic-bezier(.2,.8,.2,1) both;}
+}
+@keyframes login-rainbow {to {background-position:100% 50%;}}
+@keyframes login-form-in {from {opacity:0;transform:translateY(6px);} to {opacity:1;transform:none;}}

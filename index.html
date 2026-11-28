@@ -10,9 +10,11 @@
 <title>COMPETE — The ultimate platform for competitors.</title>
 <script src="theme.js?v=1"></script>
 <link rel="stylesheet" href="compete.css?v=brand-type">
-<link rel="stylesheet" href="compete-landing.css?v=login-nav">
+<link rel="stylesheet" href="compete-landing.css?v=corner-login">
 <script defer src="join-glow.js"></script>
 <script defer src="compete-landing.js?v=1"></script>
+<link rel="stylesheet" href="login-frame.css?v=1">
+<script defer src="login-frame.js?v=1"></script>
 </head>
 <body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -35,7 +37,9 @@
 </linearGradient><path id="ahead-chevron" d="M0 0h88l117 118-117 117H0l118-117Z"/><path id="interlock-chevron" d="M0 117.5 117.5 0h88L88 117.5l117.5 117.5h-88Z"/>
 
 </defs></svg>
-<header class="topbar page-width"><a class="brand-home" href="#top" aria-label="Compete home"><svg class="monogram" viewBox="0 0 422 235" aria-hidden="true" focusable="false"><use href="#interlock-chevron"/><use href="#ahead-chevron" x="217" fill="url(#rainbow)"/></svg></a><nav aria-label="Main navigation"><a href="#story">Approach</a><a href="#features">Perks</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="nav-login" data-theme-link href="login.html">Login</a></nav></header>
+<header class="topbar page-width"><a class="header-login" data-theme-link href="login.html" aria-label="Login">
+  <span class="login-mark mark-ink" aria-hidden="true"></span><span>login</span><span class="login-mark mark-spectrum" aria-hidden="true"></span>
+</a><nav aria-label="Main navigation"><a href="#story">Approach</a><a href="#features">Perks</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav></header>
 <main id="main" class="shell">
 <section id="home" class="hero" aria-label="Compete">
   <div class="hero-core">
@@ -188,4 +192,8 @@
   <nav aria-label="Footer navigation"><a href="#features">Perks</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="login.html" data-theme-link>Login</a></nav>
   <small>© 2026 Compete</small>
 </div></footer>
+<div class="login-frame" aria-hidden="true" hidden>
+  <span class="frame-pin pin-left"><span class="frame-fold"><span class="login-mark mark-ink"></span></span></span>
+  <span class="frame-pin pin-right"><span class="login-mark mark-spectrum"></span></span>
+</div>
 </body></html>
