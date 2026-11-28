@@ -11,7 +11,7 @@
 <script src="login-frame.js?v=7"></script>
 <script src="theme.js?v=2"></script>
 <link rel="stylesheet" href="compete.css?v=compete-lettering">
-<link rel="stylesheet" href="compete-landing.css?v=compete-lettering">
+<link rel="stylesheet" href="compete-landing.css?v=footer-logo">
 <script defer src="join-glow.js"></script>
 <script defer src="compete-landing.js?v=2"></script>
 <link rel="stylesheet" href="onboarding.css?v=compete-lettering">
@@ -32,6 +32,15 @@ body:has(#login:target) > :is(.skip-link,.topbar,.shell,footer,.cursor-light,.gl
 <div class="cursor-light" aria-hidden="true"><b></b></div>
 
 <svg class="definitions" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<linearGradient class="animated-spectrum" id="rainbow" x1="0%" y1="100%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="#fc4449"/>
+<stop offset="20%" stop-color="#ff9839"/>
+<stop offset="37%" stop-color="#fce64d"/>
+<stop offset="53%" stop-color="#67dc54"/>
+<stop offset="70%" stop-color="#32c7ef"/>
+<stop offset="84%" stop-color="#6358fa"/>
+<stop offset="100%" stop-color="#b348ee"/>
+</linearGradient>
 <linearGradient id="better-text-spectrum" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="var(--spectrum-1)"/><stop offset="20%" stop-color="var(--spectrum-2)"/><stop offset="40%" stop-color="var(--spectrum-3)"/><stop offset="60%" stop-color="var(--spectrum-4)"/><stop offset="80%" stop-color="var(--spectrum-5)"/><stop offset="100%" stop-color="var(--spectrum-6)"/></linearGradient><linearGradient class="animated-spectrum" id="ahead-spectrum" x1="0%" y1="100%" x2="100%" y2="0%">
 <stop offset="0%" stop-color="#fc4449"/>
 <stop offset="20%" stop-color="#ff9839"/>
@@ -49,52 +58,12 @@ body:has(#login:target) > :is(.skip-link,.topbar,.shell,footer,.cursor-light,.gl
 <main id="main" class="shell">
 <section id="home" class="hero" aria-label="Compete">
   <div class="hero-core">
-  <div class="brand-lockup">
-<svg class="logo" viewBox="120 146 1361 280" role="img" aria-label="Logo COMPETE">
-<defs>
-<linearGradient class="animated-spectrum" id="rainbow" x1="0%" y1="100%" x2="100%" y2="0%">
-<stop offset="0%" stop-color="#fc4449"/>
-<stop offset="20%" stop-color="#ff9839"/>
-<stop offset="37%" stop-color="#fce64d"/>
-<stop offset="53%" stop-color="#67dc54"/>
-<stop offset="70%" stop-color="#32c7ef"/>
-<stop offset="84%" stop-color="#6358fa"/>
-<stop offset="100%" stop-color="#b348ee"/>
-</linearGradient></defs>
-<polygon id="left" points="120,264 237,146 325,146 207,264 325,381 237,381"/>
-<image href="wordmark.png" x="329" y="146" width="1067" height="279"/>
-<g class="square-particles" aria-hidden="true">
-  <circle cx="1420" cy="296" r="3.1" fill="#f34561" style="--x:-32px;--y:-165px;--life:2.40s;--delay:-0.00s"/>
-  <circle cx="1443" cy="296" r="4.2" fill="#ff983c" style="--x:-13px;--y:-194px;--life:2.64s;--delay:-1.23s"/>
-  <circle cx="1466" cy="296" r="5" fill="#e7c839" style="--x:6px;--y:-223px;--life:2.88s;--delay:-2.69s"/>
-  <circle cx="1432" cy="296" r="3.6" fill="#51ca76" style="--x:25px;--y:-252px;--life:3.12s;--delay:-1.25s"/>
-  <circle cx="1455" cy="296" r="3.1" fill="#27a8eb" style="--x:-21px;--y:-281px;--life:2.40s;--delay:-2.08s"/>
-  <circle cx="1421" cy="296" r="4.2" fill="#8958ed" style="--x:-2px;--y:-182px;--life:2.64s;--delay:-0.88s"/>
-  <circle cx="1444" cy="296" r="5" fill="#f34561" style="--x:17px;--y:-211px;--life:2.88s;--delay:-2.30s"/>
-  <circle cx="1467" cy="296" r="3.6" fill="#ff983c" style="--x:-29px;--y:-240px;--life:3.12s;--delay:-0.83s"/>
-  <circle cx="1433" cy="296" r="3.1" fill="#e7c839" style="--x:-10px;--y:-269px;--life:2.40s;--delay:-1.76s"/>
-  <circle cx="1456" cy="296" r="4.2" fill="#51ca76" style="--x:9px;--y:-170px;--life:2.64s;--delay:-0.53s"/>
-  <circle cx="1422" cy="296" r="5" fill="#27a8eb" style="--x:28px;--y:-199px;--life:2.88s;--delay:-1.92s"/>
-  <circle cx="1445" cy="296" r="3.6" fill="#8958ed" style="--x:-18px;--y:-228px;--life:3.12s;--delay:-0.42s"/>
-  <circle cx="1468" cy="296" r="3.1" fill="#f34561" style="--x:1px;--y:-257px;--life:2.40s;--delay:-1.44s"/>
-  <circle cx="1434" cy="296" r="4.2" fill="#ff983c" style="--x:20px;--y:-286px;--life:2.64s;--delay:-0.18s"/>
-  <circle cx="1457" cy="296" r="5" fill="#e7c839" style="--x:-26px;--y:-187px;--life:2.88s;--delay:-1.54s"/>
-</g>
-<polygon id="rainbow-dot" fill="url(#rainbow)" points="1416,296 1481,296 1481,328 1481,360 1416,360 1416,328"/>
-<g class="dot-theme-icon" aria-hidden="true" transform="translate(1417.8 297.5) scale(2.56)" fill="currentColor">
-  <path class="dot-moon" d="M20.8 14.6A9.25 9.25 0 0 1 9.4 3.2 9.2 9.2 0 1 0 20.8 14.6Z"/>
-  <g class="dot-sun"><circle cx="12" cy="12" r="4.15"/><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M12 2.1v2.2m0 15.4v2.2M2.1 12h2.2m15.4 0h2.2M5 5l1.6 1.6m10.8 10.8L19 19M5 19l1.6-1.6M17.4 6.6 19 5"/></g>
-</g>
-</svg>
-<p class="home-claim" lang="en">
+<a class="home-claim login-cta" href="#login" aria-label="They haven’t played you yet. Log in to Compete.">
   <span class="claim-text">They haven’t played you yet.</span>
   <svg fill="url(#better-text-spectrum)" aria-hidden="true" focusable="false" viewBox="0 -805 14248 1050">
     <text id="claim-outline" class="compete-lettering" x="0" y="0" font-size="1000" font-weight="700" letter-spacing="0" textLength="14248" lengthAdjust="spacingAndGlyphs">They haven’t played you yet.</text>
   </svg>
-</p>
-<a class="login-cta" href="#login" aria-label="Login"></a>
-<button type="button" class="theme-toggle dot-theme-button" hidden aria-label="Switch to dark mode"><span class="theme-label sr">Dark mode</span></button>
-</div>
+</a>
   <h1 class="hero-title"><span class="sr">The ultimate platform for competitors.</span>
     <svg viewBox="0 -805 10530 1050" aria-hidden="true" focusable="false" style="width:10.530em"><text class="compete-lettering" x="0" y="0" font-size="1000" font-weight="700" letter-spacing="0" textLength="10530" lengthAdjust="spacingAndGlyphs">The ultimate platform</text></svg>
     <svg viewBox="0 -805 7887 1050" aria-hidden="true" focusable="false" style="width:7.887em"><text class="compete-lettering" x="0" y="0" font-size="1000" font-weight="700" letter-spacing="0" textLength="7887" lengthAdjust="spacingAndGlyphs">for competitors.</text></svg>
@@ -192,10 +161,41 @@ body:has(#login:target) > :is(.skip-link,.topbar,.shell,footer,.cursor-light,.gl
   <div class="local-grid grid-reactions" aria-hidden="true"></div>
 </section>
 </main>
-<footer><div class="page-width footer-row">
-  <a class="footer-brand" href="#top" aria-label="Compete, back to top"><svg viewBox="120 146 1361 280" aria-hidden="true" focusable="false"><use href="#left"/><image href="wordmark.png" x="329" y="146" width="1067" height="279"/><use href="#rainbow-dot"/></svg></a>
+<footer id="footer"><div class="page-width footer-row">
   <nav aria-label="Footer navigation"><a href="#features">Perks</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#login">Login</a></nav>
   <small>© 2026 Compete</small>
+  <div class="footer-lockup">
+    <a class="footer-brand" href="#top" aria-label="Compete, back to top">
+<svg class="logo" viewBox="120 146 1361 280" aria-hidden="true" focusable="false">
+
+<polygon id="left" points="120,264 237,146 325,146 207,264 325,381 237,381"/>
+<image href="wordmark.png" x="329" y="146" width="1067" height="279"/>
+<g class="square-particles" aria-hidden="true">
+  <circle cx="1420" cy="296" r="3.1" fill="#f34561" style="--x:-32px;--y:-165px;--life:2.40s;--delay:-0.00s"/>
+  <circle cx="1443" cy="296" r="4.2" fill="#ff983c" style="--x:-13px;--y:-194px;--life:2.64s;--delay:-1.23s"/>
+  <circle cx="1466" cy="296" r="5" fill="#e7c839" style="--x:6px;--y:-223px;--life:2.88s;--delay:-2.69s"/>
+  <circle cx="1432" cy="296" r="3.6" fill="#51ca76" style="--x:25px;--y:-252px;--life:3.12s;--delay:-1.25s"/>
+  <circle cx="1455" cy="296" r="3.1" fill="#27a8eb" style="--x:-21px;--y:-281px;--life:2.40s;--delay:-2.08s"/>
+  <circle cx="1421" cy="296" r="4.2" fill="#8958ed" style="--x:-2px;--y:-182px;--life:2.64s;--delay:-0.88s"/>
+  <circle cx="1444" cy="296" r="5" fill="#f34561" style="--x:17px;--y:-211px;--life:2.88s;--delay:-2.30s"/>
+  <circle cx="1467" cy="296" r="3.6" fill="#ff983c" style="--x:-29px;--y:-240px;--life:3.12s;--delay:-0.83s"/>
+  <circle cx="1433" cy="296" r="3.1" fill="#e7c839" style="--x:-10px;--y:-269px;--life:2.40s;--delay:-1.76s"/>
+  <circle cx="1456" cy="296" r="4.2" fill="#51ca76" style="--x:9px;--y:-170px;--life:2.64s;--delay:-0.53s"/>
+  <circle cx="1422" cy="296" r="5" fill="#27a8eb" style="--x:28px;--y:-199px;--life:2.88s;--delay:-1.92s"/>
+  <circle cx="1445" cy="296" r="3.6" fill="#8958ed" style="--x:-18px;--y:-228px;--life:3.12s;--delay:-0.42s"/>
+  <circle cx="1468" cy="296" r="3.1" fill="#f34561" style="--x:1px;--y:-257px;--life:2.40s;--delay:-1.44s"/>
+  <circle cx="1434" cy="296" r="4.2" fill="#ff983c" style="--x:20px;--y:-286px;--life:2.64s;--delay:-0.18s"/>
+  <circle cx="1457" cy="296" r="5" fill="#e7c839" style="--x:-26px;--y:-187px;--life:2.88s;--delay:-1.54s"/>
+</g>
+<polygon id="rainbow-dot" fill="url(#rainbow)" points="1416,296 1481,296 1481,328 1481,360 1416,360 1416,328"/>
+<g class="dot-theme-icon" aria-hidden="true" transform="translate(1417.8 297.5) scale(2.56)" fill="currentColor">
+  <path class="dot-moon" d="M20.8 14.6A9.25 9.25 0 0 1 9.4 3.2 9.2 9.2 0 1 0 20.8 14.6Z"/>
+  <g class="dot-sun"><circle cx="12" cy="12" r="4.15"/><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M12 2.1v2.2m0 15.4v2.2M2.1 12h2.2m15.4 0h2.2M5 5l1.6 1.6m10.8 10.8L19 19M5 19l1.6-1.6M17.4 6.6 19 5"/></g>
+</g>
+</svg>
+    </a>
+    <button type="button" class="theme-toggle dot-theme-button" hidden aria-label="Switch to dark mode"><span class="theme-label sr">Dark mode</span></button>
+  </div>
 </div></footer>
 <div id="login" class="login-frame" role="dialog" aria-modal="true" aria-labelledby="access-title">
   <span class="frame-surface" aria-hidden="true"><span class="frame-spectrum"></span></span>

@@ -4,11 +4,8 @@
 .cursor-light b{width:30px;height:30px;margin:-15px;border-radius:50%;background:conic-gradient(#f34561,#ff973c,#e7c839,#51ca76,#27a8eb,#8958ed,#f34561);filter:blur(6px);transition:opacity .25s}
 @media(prefers-reduced-motion:reduce){.cursor-light{display:none}}
 
-.brand-lockup{position:relative;width:min(100%,628px);margin-inline:auto}
-/* The p descender and the last e define this space in the wordmark artwork. */
 .home-claim {
-  position:absolute; left:50.7%; bottom:1.07%; width:43.05%;
-  margin:0; line-height:1;
+  display:inline-flex; align-items:center; width:min(100%,26rem); min-height:44px;
 }
 .home-claim svg {display:block; width:100%; height:auto;}
 .claim-text {
@@ -17,20 +14,11 @@
 @media(prefers-reduced-motion:no-preference) {
   .home-claim svg { filter:hue-rotate(var(--compete-hue)); }
 }
-.login-cta {position:absolute; inset:0; z-index:1; min-height:44px; cursor:pointer;}
-.login-cta:focus-visible {outline:2px dashed var(--ink); outline-offset:6px;}
-/* The square occupies x=1416…1481 and y=296…360 in the logo artwork.
-   Its hit area extends into the empty space to the right of the lettering. */
-.brand-lockup .login-cta {right:6%;}
-.brand-lockup .dot-theme-button {
-  position:absolute; left:94%; top:65%; transform:translateY(-50%); z-index:2;
-  width:max(44px,6%); height:max(44px,24%); padding:0; background:transparent;
-}
 .dot-theme-icon {display:none; color:#10110f;}
 :root[data-theme] .dot-theme-icon {display:inline;}
 .dot-sun, [data-theme="dark"] .dot-moon {display:none;}
 [data-theme="dark"] .dot-sun {display:inline;}
-.brand-lockup:has(.dot-theme-button:focus-visible) #rainbow-dot {stroke:var(--ink); stroke-width:6;}
+.footer-lockup:has(.dot-theme-button:focus-visible) #rainbow-dot {stroke:var(--ink); stroke-width:6;}
 
 .square-particles{pointer-events:none}
 .square-particles circle{opacity:0}
@@ -99,7 +87,7 @@ a:focus-visible, summary:focus-visible { outline:2px solid currentColor; outline
 .sr, .skip-link:not(:focus) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .skip-link:focus { position:fixed; z-index:8; top:16px; left:16px; padding:14px; background:var(--ink); color:var(--paper); }
 .page-width { width:min(calc(100% - 2 * var(--inset)),var(--content)); margin-inline:auto; }
-.topbar,.footer-row,nav { display:flex; align-items:center; }
+.topbar,nav { display:flex; align-items:center; }
 .topbar { position:relative; z-index:2; min-height:82px; justify-content:space-between; border-bottom:1px solid var(--rule); }
 .header-login {display:inline-flex; align-items:center; gap:3px; min-height:46px; font-size:clamp(1.05rem,1.65vw,1.35rem); font-weight:600; line-height:1; letter-spacing:0;}
 .header-login .login-mark {width:clamp(16px,1.8vw,22px); aspect-ratio:1;}
@@ -113,7 +101,6 @@ nav a:hover { text-decoration:underline; text-underline-offset:4px; }
   position:relative; padding:clamp(65px,10svh,140px) var(--inset) clamp(98px,15svh,175px);
 }
 .hero-core { width:min(100%,850px); text-align:center; }
-.brand-lockup { width:min(94%,690px); }
 .home-claim svg { fill:url(#better-text-spectrum); }
 .hero-title {
   display:flex; flex-wrap:wrap; align-items:center; justify-content:center; column-gap:.24em;
@@ -194,9 +181,19 @@ details p { margin:0 26px clamp(18px,2vw,28px) 0; max-width:46ch; color:var(--mu
 .action:focus-visible { outline-color:var(--ink); }
 .local-grid { pointer-events:none; z-index:0; }
 footer { position:relative; background:var(--paper); }
-.footer-row { justify-content:space-between; flex-wrap:wrap; gap:18px 36px; padding-block:38px; }
-.footer-brand svg { display:block; width:clamp(95px,11vw,145px); fill:var(--ink); }
-.footer-row small { font-size:.82rem; color:var(--muted); }
+.footer-row {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"nav nav" "brand legal";
+  align-items:end; gap:24px 16px; padding-block:24px 32px; border-top:1px solid var(--rule);
+}
+.footer-row nav {grid-area:nav; justify-self:end; flex-wrap:wrap;}
+.footer-row small {grid-area:legal; font-size:.82rem; color:var(--muted);}
+.footer-lockup {grid-area:brand; position:relative; width:min(100%,clamp(156px,23vw,305px));}
+.footer-brand {display:flex; align-items:center; min-height:44px;}
+/* Anchor the theme control to the center of the square in the original artwork. */
+.footer-lockup .dot-theme-button {
+  position:absolute; left:97.6%; top:65%; transform:translate(-50%,-50%);
+  width:44px; height:44px; padding:0; background:transparent;
+}
 @media (prefers-reduced-motion:no-preference) {
   .approach-copy>div+div::before { filter:hue-rotate(var(--compete-hue)); }
   .price-free,.closing-claim svg,.speed-caption tspan { filter:hue-rotate(var(--compete-hue)); }
@@ -218,7 +215,6 @@ footer { position:relative; background:var(--paper); }
 @media(max-width:720px) {
   .topbar {min-height:68px;}
   .hero {min-height:max(420px,calc(100svh - 68px));}
-  .brand-lockup { width:min(94%,530px); }
   .perk-layout,.price-layout,.faq-layout {grid-template-columns:minmax(0,1fr);}
   .perk-layout {gap:25px;}
   .demo-window {aspect-ratio:1.9;}
@@ -228,25 +224,18 @@ footer { position:relative; background:var(--paper); }
   .faq-layout {gap:18px;}
   .faq-items details:first-child {border-top:1px solid var(--rule);}
   .faq-items details:first-child summary {padding-top:16px;}
-  .footer-row {display:grid;grid-template-columns:auto 1fr;column-gap:16px;}
-  .footer-row nav {justify-self:end;}
-  .footer-row small {grid-column:1/-1;}
 }
 @media(max-width:480px) {
   .topbar nav a,.footer-row nav a {font-size:.85rem;}
   .approach-copy {grid-template-columns:minmax(0,1fr);gap:20px;}
   .approach .story-stage {grid-template-columns:minmax(24px,.52fr) minmax(0,4.3fr) minmax(24px,.52fr);column-gap:9px;}
   .story-stage .story-mark {height:96px;}
-  .footer-row {grid-template-columns:1fr;}
-  .footer-row nav {justify-self:start;gap:24px;}
+  .footer-row nav {justify-self:start; gap:20px;}
 }
 
 .final-cta .cta-dots {position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none;}
 body:has(.glow:not([hidden]), .cta-dots:not([hidden])) .grid-reactions {visibility:hidden;}
 @media(prefers-reduced-motion:no-preference){.cta-dots {filter:hue-rotate(var(--compete-hue));}}
-@media (max-width:480px) {
-  .hero-core .brand-lockup {width:min(100%,calc(100vw - 64px));}
-}
 @media (min-width:721px) {
   .hero-description {max-width:54ch;}
 }
