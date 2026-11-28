@@ -100,10 +100,7 @@ a:focus-visible, summary:focus-visible { outline:2px solid currentColor; outline
 .skip-link:focus { position:fixed; z-index:8; top:16px; left:16px; padding:14px; background:var(--ink); color:var(--paper); }
 .page-width { width:min(calc(100% - 2 * var(--inset)),var(--content)); margin-inline:auto; }
 .topbar,nav { display:flex; align-items:center; }
-.topbar { position:relative; z-index:2; min-height:82px; justify-content:space-between; border-bottom:1px solid var(--rule); }
-.header-login {display:inline-flex; align-items:center; gap:3px; min-height:46px; font-size:clamp(1.05rem,1.65vw,1.35rem); font-weight:600; line-height:1; letter-spacing:0;}
-.header-login .login-mark {width:clamp(16px,1.8vw,22px); aspect-ratio:1;}
-.header-login:hover span:nth-child(2) {text-decoration:underline; text-underline-offset:3px;}
+.topbar { position:relative; z-index:2; min-height:82px; justify-content:flex-end; border-bottom:1px solid var(--rule); }
 .monogram { display:block; width:42px; fill:currentColor; overflow:visible; }
 nav { gap:clamp(14px,2.4vw,35px); }
 nav a { display:inline-flex; align-items:center; min-height:44px; font-weight:600; font-size:.94rem; }
@@ -137,8 +134,9 @@ nav a:hover { text-decoration:underline; text-underline-offset:4px; }
   margin:4px auto clamp(16px,2.5vh,24px);
   font:700 clamp(1.2rem,2vw,1.5rem)/1 var(--font-compete); white-space:nowrap;
 }
-.hero-action-mark {width:.72em; height:auto; fill:currentColor;}
-.hero-action-mark,.hero-action > span {position:relative; z-index:1;}
+.hero-mark-slot {display:block; width:.72em; aspect-ratio:205.5/235;}
+.hero-action-mark {display:block; width:100%; height:100%; fill:currentColor;}
+.hero-action > span {position:relative; z-index:1;}
 .hero-action-grid {
   position:absolute; left:0; top:50%; transform:translateY(-50%); width:100%; height:var(--landing-cell);
   overflow:visible; pointer-events:none; fill:none; stroke-width:1.5;
@@ -149,7 +147,8 @@ nav a:hover { text-decoration:underline; text-underline-offset:4px; }
   .hero-action-grid {filter:hue-rotate(var(--compete-hue));}
   .hero-grid-outline {animation:hero-grid-march 1s linear infinite;}
   .hero-action:is(:hover,:focus-visible) .hero-grid-outline {opacity:1;}
-  .hero-action-end {animation:hero-action-nudge 1.8s ease-in-out infinite alternate;}
+  .hero-mark-right {animation:hero-action-nudge 1.8s ease-in-out infinite alternate;}
+  :is(.login-open,.login-transit) .hero-mark-right {animation-play-state:paused;}
 }
 /* One dash plus one gap per cycle keeps the pattern continuous at the corners. */
 @keyframes hero-grid-march {from {stroke-dashoffset:0;} to {stroke-dashoffset:-2.5;}}
@@ -291,7 +290,4 @@ body:has(.glow:not([hidden]), .cta-dots:not([hidden])) .grid-reactions {visibili
 @media (max-width:380px) {
   .topbar {flex-wrap:wrap;column-gap:4px;}
   .topbar nav {margin-left:auto;flex-wrap:wrap;gap:clamp(4px,1.4vw,6px);}
-}
-@media (max-width:350px) {
-  .header-login {gap:2px;}
 }

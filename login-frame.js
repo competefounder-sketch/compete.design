@@ -11,21 +11,27 @@
   document.addEventListener('DOMContentLoaded', () => {
     const frame = document.getElementById('login');
     const form = frame.querySelector('.flow-shell');
-    const header = document.querySelector('.header-login');
+    const getIn = document.querySelector('.hero-action');
+    const corners = ['left', 'right'].map(side => {
+      const slot = getIn.querySelector('.hero-mark-' + side);
+      return {slot, mark:slot.querySelector('svg'), pin:frame.querySelector('.pin-' + side)};
+    });
     const homeContent = document.querySelectorAll('.skip-link,.topbar,.shell,footer');
     const homeVisuals = document.querySelectorAll('.topbar,.shell,footer,.cursor-light,.glow,.home-grid .grid-reactions');
-    const spectrum = '.login-mark.mark-spectrum';
     const homeTitle = document.title;
     const documentKey = performance.timeOrigin;
-    let trigger = header;
+    let trigger = getIn;
     let open = atLogin() && !drawOnLoad;
     let backPending = false;
     let revision = 0;
     let flight = [];
 
-    function syncCycle(element, name) {
-      const cycle = element.getAnimations?.({subtree:true}).find(a => a.animationName === name);
-      if (cycle) cycle.currentTime = Date.now() % cycle.effect.getTiming().duration;
+    // Empty slots preserve the CTA layout and its exact return coordinates.
+    function placeMarks(inFrame) {
+      for (const {slot, mark, pin} of corners) {
+        const host = inFrame ? pin : slot;
+        if (mark.parentElement !== host) host.append(mark);
+      }
     }
 
     function settle(focus) {
@@ -36,7 +42,7 @@
       for (const element of homeContent) element.inert = open;
       form.inert = !open;
       document.title = open ? 'Login | COMPETE' : homeTitle;
-      syncCycle((open ? frame : header).querySelector(spectrum), 'login-rainbow');
+      placeMarks(open);
       if (focus) (open ? document.getElementById('access-title') : trigger).focus({preventScroll:true});
     }
 
@@ -46,22 +52,19 @@
       function animate(element, keyframes) {
         flight.push(element.animate(keyframes, timing));
       }
-      const headerBounds = header.getBoundingClientRect();
-      // If the header has scrolled away, let both marks emerge from the chosen CTA.
-      const headerOffscreen = headerBounds.bottom <= 0 || headerBounds.top >= innerHeight;
-      const origin = link !== header && headerOffscreen ? link.getBoundingClientRect() : null;
-      for (const pin of frame.querySelectorAll('.frame-pin')) {
-        const mark = pin.querySelector('.login-mark');
-        const source = header.querySelector(mark.matches(spectrum) ? '.mark-spectrum' : '.mark-ink');
-        const start = source.getBoundingClientRect();
+      const bounds = getIn.getBoundingClientRect();
+      const offscreen = bounds.bottom <= 0 || bounds.top >= innerHeight;
+      const origin = offscreen && link !== getIn ? link.getBoundingClientRect() : null;
+      placeMarks(true);
+      for (const {slot, mark, pin} of corners) {
+        const start = slot.getBoundingClientRect();
         const end = pin.getBoundingClientRect();
-        const sourceRect = origin || start;
-        const side = mark.matches(spectrum) ? 1 : -1;
-        const startX = sourceRect.left + sourceRect.width / 2 + (origin ? side * start.width : 0);
-        const startY = sourceRect.top + sourceRect.height / 2;
+        const side = pin.classList.contains('pin-right') ? 1 : -1;
+        const startX = origin ? origin.left + origin.width / 2 + side * start.width : start.left + start.width / 2;
+        const startY = origin ? origin.top + origin.height / 2 : start.top + start.height / 2;
         const x = startX - end.left - end.width / 2;
         const y = startY - end.top - end.height / 2;
-        const from = 'translate(' + x + 'px,' + y + 'px) scale(' + start.width / end.width + ')';
+        const from = 'translate(' + x + 'px,' + y + 'px) scale(' + start.height / end.height + ')';
         const corner = 'rotate(45deg)';
         animate(pin, [
           {transform:from,easing:'cubic-bezier(.38,.04,.18,1)'},
@@ -107,7 +110,6 @@
       for (const element of homeVisuals) {
         animate(element, [{opacity:1,easing:'ease-out'}, {opacity:0,offset:320/duration}, {opacity:0}]);
       }
-      syncCycle(frame.querySelector(spectrum), 'login-rainbow');
     }
 
     async function renderRoute() {

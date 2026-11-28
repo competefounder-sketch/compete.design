@@ -1,14 +1,4 @@
 :root {scrollbar-gutter:stable;}
-/* Both pages draw the same two brand marks in the same square coordinate system. */
-.login-mark {
-  display:block;
-  background:currentColor;
-  clip-path:polygon(6.4% 50%,56.4% 0,93.8% 0,43.8% 50%,93.8% 100%,56.4% 100%);
-}
-.login-mark.mark-spectrum {
-  clip-path:polygon(6.4% 0,43.8% 0,93.6% 50%,43.8% 100%,6.4% 100%,56.4% 50%);
-  background:repeating-linear-gradient(90deg,#fc4449 0%,#ff9839 8%,#fce64d 16%,#67dc54 24%,#32c7ef 32%,#6358fa 40%,#b348ee 46%,#fc4449 50%) 0 50% / 200% 100%;
-}
 .login-frame {
   --panel-base:linear-gradient(135deg,#dfdfdf 0%,#d0d0d0 49%,#c2c2c2 100%);
   --panel-border:#333b5452;
@@ -39,7 +29,6 @@
 }
 .login-open :is(.topbar,.shell,footer,.skip-link) {visibility:hidden;}
 .login-open .home-grid::before {mask-image:linear-gradient(180deg,#000,transparent 38%,transparent 62%,#000);}
-.login-transit .header-login .login-mark {visibility:hidden;}
 .login-transit .login-frame .flow-shell {pointer-events:none;}
 [data-theme="dark"] .login-frame {
   --panel-base:linear-gradient(135deg,#303030 0%,#222 49%,#292929 100%);
@@ -91,8 +80,9 @@
     #40bdf5,#6865f5,#ba62ec,#f166a5,#ff7750);
   filter:blur(24px);
 }
-.frame-pin {position:absolute; z-index:2; width:var(--corner-size); height:var(--corner-size);}
-.frame-pin .login-mark {width:100%; height:100%; transform:rotate(45deg);}
+.frame-pin {display:grid; place-items:center; position:absolute; z-index:2; width:var(--corner-size); height:var(--corner-size);}
+.frame-pin .hero-action-mark {width:87.4%; height:100%; overflow:visible; transform:rotate(45deg);}
+.frame-pin noscript .hero-action-mark {position:absolute; top:0; left:6.3%;}
 /* The visible elbow sits 19.1% inside its square. Place it exactly on the panel edge. */
 .pin-left {top:var(--corner-offset); left:var(--corner-offset);}
 .pin-right {bottom:var(--corner-offset); right:var(--corner-offset);}
@@ -161,9 +151,7 @@
 }
 @media (prefers-reduced-motion:no-preference) {
   .frame-spectrum::before {animation:panel-spectrum-turn 8s linear infinite;}
-  .login-mark.mark-spectrum {animation:login-rainbow 4.9s linear infinite;}
 }
-@keyframes login-rainbow {to {background-position:100% 50%;}}
 
 @keyframes panel-spectrum-turn {
   from {transform:rotate(0turn);}
