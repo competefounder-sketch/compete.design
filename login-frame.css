@@ -13,7 +13,7 @@
   --panel-base:linear-gradient(135deg,#dfdfdf 0%,#d0d0d0 49%,#c2c2c2 100%);
   --panel-border:#333b5452;
   --panel-shadow:0 14px 44px -16px #252f4945,0 3px 10px -5px #232b4140;
-  --panel-tint:.74;
+  --panel-tint:.47;
   --muted:#40424b;
   --corner-size:clamp(28px, 5vw, 40px);
   --corner-offset:calc(-.191 * var(--corner-size));
@@ -43,7 +43,7 @@
   --panel-base:linear-gradient(135deg,#303030 0%,#222 49%,#292929 100%);
   --panel-border:#bfc8e046;
   --panel-shadow:0 12px 44px -20px #7586c72e;
-  --panel-tint:.70;
+  --panel-tint:.43;
   --muted:#e1e2e8;
 }
 .frame-surface {
