@@ -273,41 +273,93 @@ if (story) {
     });
   }
 
-  const speed = document.getElementById('one-step-ahead');
-  const caption = speed.querySelector('.speed-caption');
-  const speedWave = gridWaves.create(speed.parentElement.querySelector('.local-grid'));
-  const speedArt = speed.querySelector('svg');
-
-  const layers = Array.from(speed.querySelectorAll('.speed-mark'), mark => {
-    const copies = [];
-    for (let i = 0; i < 4; i++) {
-      const copy = mark.cloneNode(true);
-      copy.removeAttribute('class');
-      copy.setAttribute('opacity', '0');
-      mark.before(copy);
-      copies.push(copy);
-    }
-    return [...copies, mark];
-  });
+  // Both locations sample the same 110-frame speed pass, including all eight trail copies.
   function position(frame, index) {
     const start = -210 - 22 * index;
     const end = 262 + 93 * index;
     return start + (end - start) * easeOut(phase(frame, 9 + 5 * index, 52 + 3 * index));
   }
-  playOnEntry(speed, 110, frame => {
-    layers.forEach((copies, index) => {
-      const leadingX = position(frame, index);
-      copies.forEach((copy, j) => {
-        const x = position(frame - (4 - j) * 2.5, index);
-        copy.setAttribute('transform', 'translate(' + x + ' 80) scale(.4)');
-        if (j < 4) copy.setAttribute('opacity', (.035 + j * .045) * Math.min(1, Math.abs(leadingX - x) / 16));
-      });
+
+  function createSpeedPass(art, wave) {
+    const caption = art.querySelector('.speed-caption');
+    const layers = Array.from(art.querySelectorAll('.speed-mark'), mark => {
+      const copies = [];
+      for (let i = 0; i < 4; i++) {
+        const copy = mark.cloneNode(true);
+        copy.removeAttribute('class');
+        copy.setAttribute('opacity', '0');
+        mark.before(copy);
+        copies.push(copy);
+      }
+      return [...copies, mark];
     });
-    gridWaves.draw(speedWave, speedArt, position(frame, 1) + 82, 127, phase(frame, 50, 110));
-    const reveal = smooth(phase(frame, 37, 62));
-    caption.setAttribute('opacity', reveal);
-    caption.setAttribute('transform', 'translate(0 ' + 10 * (1 - reveal) + ')');
-  });
+    return frame => {
+      layers.forEach((copies, index) => {
+        const leadingX = position(frame, index);
+        copies.forEach((copy, j) => {
+          const x = position(frame - (4 - j) * 2.5, index);
+          copy.setAttribute('transform', 'translate(' + x + ' 80) scale(.4)');
+          if (j < 4) copy.setAttribute('opacity', (.035 + j * .045) * Math.min(1, Math.abs(leadingX - x) / 16));
+        });
+      });
+      gridWaves.draw(wave, art, position(frame, 1) + 82, 127, phase(frame, 50, 110));
+      const reveal = smooth(phase(frame, 37, 62));
+      caption.setAttribute('opacity', reveal);
+      caption.setAttribute('transform', 'translate(0 ' + 10 * (1 - reveal) + ')');
+    };
+  }
+
+  const speed = document.getElementById('one-step-ahead');
+  const perkArt = speed.querySelector('svg');
+  const hero = document.querySelector('.hero-scenes');
+  const heroArt = hero.querySelector('.hero-speed-pass');
+  // Clone the original artwork before either player builds its trailing silhouettes.
+  for (const shape of perkArt.querySelectorAll('.speed-mark,.speed-caption')) {
+    heroArt.append(shape.cloneNode(true));
+  }
+  const drawPerkSpeed = createSpeedPass(perkArt, gridWaves.create(speed.parentElement.querySelector('.local-grid')));
+  playOnEntry(speed, 110, drawPerkSpeed);
+
+  const heroWave = gridWaves.create();
+  const drawHeroSpeed = createSpeedPass(heroArt, heroWave);
+  const root = document.documentElement;
+  let inView = false;
+  let request = 0;
+  let frameDrawn;
+  let clock;
+
+  function sampleHeroSpeed() {
+    const duration = clock.effect.getTiming().duration;
+    const elapsed = clock.currentTime % duration;
+    const frame = Math.max(0, Math.min(110, (elapsed - duration * .29) * .06));
+    if (frame !== frameDrawn) {
+      drawHeroSpeed(frame);
+      frameDrawn = frame;
+    }
+    request = requestAnimationFrame(sampleHeroSpeed);
+  }
+
+  function syncHeroSpeed() {
+    cancelAnimationFrame(request);
+    const paused = !inView || document.hidden || preference.matches ||
+      root.classList.contains('login-transit') || root.classList.contains('login-open');
+    hero.classList.toggle('out-of-view', paused);
+    if (paused) {
+      heroWave.style.opacity = 0;
+      frameDrawn = undefined;
+      return;
+    }
+    clock = heroArt.getAnimations().find(a => a.animationName === 'hero-show-speed');
+    if (clock) sampleHeroSpeed();
+  }
+  drawHeroSpeed(0);
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    syncHeroSpeed();
+  }).observe(hero);
+  new MutationObserver(syncHeroSpeed).observe(root, {attributes:true, attributeFilter:['class']});
+  document.addEventListener('visibilitychange', syncHeroSpeed);
+  preference.addEventListener('change', syncHeroSpeed);
 
   const invite = document.getElementById('invite-a-friend');
   const route = invite.querySelector('#invite-route');
@@ -394,12 +446,4 @@ if ('IntersectionObserver' in window) {
       gridWaves.join(closing.querySelector('svg'),211,12);
     }
   });
-}
-
-// Freeze the hero between visits so the next frame continues from the same pose.
-const heroScenes = document.querySelector('.hero-scenes');
-if (heroScenes && 'IntersectionObserver' in window) {
-  new IntersectionObserver(([entry]) => {
-    heroScenes.classList.toggle('out-of-view', !entry.isIntersecting);
-  }).observe(heroScenes);
 }

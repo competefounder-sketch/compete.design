@@ -1,4 +1,4 @@
-/* The same two marks carry each pose through the entire loop. */
+/* The surrounding poses meet the original speed animation at its resting position. */
 .hero-scenes {
   display:block; width:min(100%,34rem,76svh); height:auto; margin:0 auto clamp(12px,2.8vh,28px);
   fill:currentColor; pointer-events:none;
@@ -6,14 +6,15 @@
 .hero-scenes .hero-ink-mark {transform:translate(162px,156.5px) rotate(45deg) scale(.54);}
 .hero-scenes .hero-spectrum-mark {transform:translate(278px,111.5px) rotate(45deg) scale(.54);}
 .hero-scene-copy {text-anchor:middle; font-family:var(--font-compete); font-weight:700; font-size:23px;}
-.hero-ahead-copy,.hero-invite-copy {font-size:34px;}
-.hero-ahead-copy,.hero-invite-copy,.hero-speed-lines,.hero-invitation,.hero-messenger,.hero-receiver-pulse {opacity:0;}
+.hero-invite-copy {font-size:34px;}
+.hero-speed-pass .speed-caption {text-anchor:middle; font-weight:700;}
+.hero-invite-copy,.hero-speed-pass,.hero-invitation,.hero-messenger,.hero-receiver-pulse {opacity:0;}
 .hero-route-reveal {stroke-dasharray:1 1; stroke-dashoffset:1;}
 
 @media (prefers-reduced-motion:no-preference) {
   .hero-scenes {--scene-period:13.8s;}
-  .hero-scenes :is(.hero-ink-mark,.hero-spectrum-mark,.hero-winner-copy,.hero-ahead-copy,.hero-invite-copy,
-                  .hero-speed-lines,.hero-invitation,.hero-route-reveal,.hero-messenger,.hero-receiver-pulse) {
+  .hero-scenes :is(.hero-ink-mark,.hero-spectrum-mark,.hero-winner-copy,.hero-pair,.hero-invite-copy,
+                  .hero-speed-pass,.hero-invitation,.hero-route-reveal,.hero-messenger,.hero-receiver-pulse) {
     animation-duration:var(--scene-period); animation-iteration-count:infinite;
     animation-timing-function:cubic-bezier(.38,0,.22,1);
   }
@@ -21,9 +22,9 @@
   .hero-ink-mark {animation-name:hero-ink-poses;}
   .hero-spectrum-mark {animation-name:hero-color-poses;}
   .hero-winner-copy {animation-name:hero-winner-words;}
-  .hero-ahead-copy {animation-name:hero-ahead-words;}
+  .hero-pair {animation-name:hero-pair-handoff;}
   .hero-invite-copy {animation-name:hero-invite-words;}
-  .hero-speed-lines {animation-name:hero-dash;}
+  .hero-speed-pass {animation-name:hero-show-speed;}
   .hero-invitation {animation-name:hero-invite-lines;}
   .hero-route-reveal {animation-name:hero-trace;}
   .hero-messenger {animation-name:hero-send;}
@@ -33,25 +34,21 @@
   @keyframes hero-ink-poses {
     0%,100% {transform:translate(128px,134px) rotate(0deg) scale(.49);}
     8%,26% {transform:translate(162px,156.5px) rotate(45deg) scale(.54);}
-    34% {transform:translate(45px,109px) rotate(176deg) scale(.36); animation-timing-function:cubic-bezier(.12,.72,.20,1);}
-    41%,57% {transform:translate(174px,109px) rotate(180deg) scale(.4);}
+    30% {transform:translate(154px,156.5px) rotate(45deg) scale(.54);}
+    33%,57% {transform:translate(173px,109px) rotate(180deg) scale(.4);}
     66%,89% {transform:translate(63px,114px) rotate(0deg) scale(.34);}
   }
   @keyframes hero-color-poses {
     0%,100% {transform:translate(312px,134px) rotate(0deg) scale(.49);}
     8%,27% {transform:translate(278px,111.5px) rotate(45deg) scale(.54);}
-    35% {transform:translate(131px,109px) rotate(0deg) scale(.36); animation-timing-function:cubic-bezier(.12,.72,.20,1);}
-    42%,57% {transform:translate(266px,109px) rotate(0deg) scale(.4);}
+    30% {transform:translate(286px,111.5px) rotate(45deg) scale(.54);}
+    33%,57% {transform:translate(266px,109px) rotate(0deg) scale(.4);}
     66%,89% {transform:translate(377px,114px) rotate(0deg) scale(.34);}
   }
   @keyframes hero-winner-words {0%,5%,29%,100% {opacity:0;} 10%,25% {opacity:1;}}
-  @keyframes hero-ahead-words {0%,36%,60%,100% {opacity:0;} 41%,56% {opacity:1;}}
+  @keyframes hero-pair-handoff {0%,26%,57%,100% {opacity:1;} 29%,56% {opacity:0;}}
   @keyframes hero-invite-words {0%,62%,93%,100% {opacity:0;} 67%,89% {opacity:1;}}
-  @keyframes hero-dash {
-    0%,33%,42%,100% {opacity:0; transform:translateX(0);}
-    37% {opacity:.3; transform:translateX(-8px);}
-    41.99% {opacity:0; transform:translateX(32px);}
-  }
+  @keyframes hero-show-speed {0%,28%,57%,100% {opacity:0;} 29%,56% {opacity:1;}}
   @keyframes hero-invite-lines {0%,65%,93%,100% {opacity:0;} 68%,89% {opacity:1;}}
   @keyframes hero-trace {0%,68% {stroke-dashoffset:1;} 80%,100% {stroke-dashoffset:0;}}
   @keyframes hero-send {
