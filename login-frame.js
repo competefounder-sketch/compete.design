@@ -4,7 +4,9 @@
   const root = document.documentElement;
   const atLogin = () => location.hash === '#login';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  root.classList.toggle('login-open', atLogin());
+  const canAnimate = () => !reduced.matches && typeof Element.prototype.animate === 'function';
+  const drawOnLoad = atLogin() && canAnimate();
+  if (atLogin()) root.classList.add(drawOnLoad ? 'login-boot' : 'login-open');
 
   document.addEventListener('DOMContentLoaded', () => {
     const frame = document.getElementById('login');
@@ -16,7 +18,7 @@
     const homeTitle = document.title;
     const documentKey = performance.timeOrigin;
     let trigger = header;
-    let open = atLogin();
+    let open = atLogin() && !drawOnLoad;
     let backPending = false;
     let revision = 0;
     let flight = [];
@@ -28,7 +30,7 @@
 
     function settle(focus) {
       root.classList.toggle('login-open', open);
-      root.classList.remove('login-transit');
+      root.classList.remove('login-transit', 'login-direct', 'login-boot');
       for (const animation of flight) animation.cancel();
       flight = [];
       for (const element of homeContent) element.inert = open;
@@ -39,7 +41,7 @@
     }
 
     function startFlight(link) {
-      const duration = 740;
+      const duration = 1240;
       const timing = {duration, direction:open ? 'normal' : 'reverse', fill:'both'};
       function animate(element, keyframes) {
         flight.push(element.animate(keyframes, timing));
@@ -63,17 +65,39 @@
         const corner = 'rotate(45deg)';
         animate(pin, [
           {transform:from,easing:'cubic-bezier(.38,.04,.18,1)'},
-          {transform:'translate(0px,0px) scale(1)'}
+          {transform:'translate(0px,0px) scale(1)',offset:.52},
+          {transform:'none'}
         ]);
         animate(mark, [
           {transform:'rotate(0deg)',opacity:origin ? 0 : 1,easing:'cubic-bezier(.26,.65,.25,1)'},
           {transform:corner,opacity:1,offset:290/duration}, {transform:corner,opacity:1}
         ]);
       }
+      // Both elbows establish the corners, then four strokes close the perimeter.
+      const drawing = frame.querySelector('.frame-construction');
+      const grid = drawing.querySelector('.construction-grid');
+      // Match the fixed backdrop even when the browser reserves a scrollbar gutter.
+      const backdrop = document.querySelector('.home-grid').getBoundingClientRect();
+      const panel = drawing.getBoundingClientRect();
+      const dx = (backdrop.left + backdrop.right - panel.left - panel.right) / 2;
+      const dy = (backdrop.top + backdrop.bottom - panel.top - panel.bottom) / 2;
+      grid.style.backgroundPosition = `calc(50% + ${dx}px) calc(50% + ${dy}px)`;
+      animate(drawing.querySelector('.construction-guides'), [
+        {opacity:0,offset:.18}, {opacity:.54,offset:.42}, {opacity:.54,offset:.72}, {opacity:0}
+      ]);
+      animate(grid, [
+        {opacity:0,offset:.24}, {opacity:.15,offset:.50}, {opacity:.13,offset:.67}, {opacity:0,offset:.92}
+      ]);
+      animate(drawing.querySelector('.construction-edges'), [
+        {opacity:0,offset:.32}, {opacity:.72,offset:.48}, {opacity:.72,offset:.83}, {opacity:0}
+      ]);
+      // The parent's dash offset is inherited by all four normalized paths.
+      animate(drawing.querySelector('.construction-edges'), [
+        {strokeDashoffset:'1',offset:.34,easing:'cubic-bezier(.36,0,.22,1)'},
+        {strokeDashoffset:'0',offset:.83}, {strokeDashoffset:'0'}
+      ]);
       animate(frame.querySelector('.frame-surface'), [
-        {opacity:0, transform:'scale(.93)'},
-        {opacity:0, transform:'scale(.93)', offset:.28, easing:'cubic-bezier(.2,.65,.28,1)'},
-        {opacity:1, transform:'scale(1)'}
+        {opacity:0}, {opacity:0,offset:.60,easing:'ease-in-out'}, {opacity:1,offset:.94}, {opacity:1}
       ]);
       animate(form, [
         {opacity:0,transform:'translateY(5px)'},
@@ -91,10 +115,11 @@
       if (next === open) return;
       open = next;
       const id = ++revision;
-      if (!reduced.matches && typeof Element.prototype.animate === 'function') {
+      if (canAnimate()) {
         // Keep the same elements and reverse their current travel if history changes mid-flight.
         root.classList.add('login-transit');
-        root.classList.remove('login-open');
+        root.classList.remove('login-open', 'login-boot');
+        if (!open) root.classList.remove('login-direct');
         form.inert = true;
         for (const element of homeContent) element.inert = true;
         if (flight.length) {
@@ -163,6 +188,12 @@
         settle(true);
       }
     });
-    settle(open);
+    if (drawOnLoad && atLogin()) {
+      root.classList.add('login-direct');
+      renderRoute();
+    } else {
+      open = atLogin();
+      settle(open);
+    }
   });
 })();

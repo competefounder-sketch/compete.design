@@ -30,7 +30,9 @@
   color:var(--ink);
   pointer-events:none;
 }
-.login-open,.login-transit {overflow:hidden;}
+.login-open,.login-transit,.login-boot {overflow:hidden;}
+.login-boot body > :not(.background) {visibility:hidden;}
+.login-direct :is(.topbar,.shell,footer,.cursor-light,.glow,.skip-link,.grid-reactions) {visibility:hidden;}
 :is(.login-open,.login-transit) .login-frame {display:block;}
 :is(.login-open,.login-transit) :is(.topbar,.shell,footer,.cursor-light,.glow,.skip-link,.grid-reactions) {
   opacity:0; pointer-events:none;
@@ -51,6 +53,18 @@
   background:var(--panel-base); border:1px solid var(--panel-border);
   box-shadow:var(--panel-shadow); pointer-events:none;
 }
+/* Temporary drawing guides use the same pitch and centering as the page grid. */
+.frame-construction {display:none; position:absolute; inset:0; pointer-events:none;}
+.login-transit .frame-construction {display:block;}
+.construction-grid {
+  position:absolute; inset:0; opacity:0;
+  background:linear-gradient(90deg,currentColor 1px,transparent 1px) center / 42px 42px,
+             linear-gradient(currentColor 1px,transparent 1px) center / 42px 42px;
+}
+.frame-construction svg {display:block; width:100%; height:100%; overflow:visible; fill:none; stroke:currentColor;}
+.frame-construction path {vector-effect:non-scaling-stroke;}
+.construction-guides,.construction-edges {opacity:0;}
+.construction-edges {stroke-dasharray:1 1; stroke-dashoffset:1;}
 /* The falloff stays fixed behind the text while the colors circulate beneath it. */
 .frame-spectrum {
   position:absolute; inset:0; overflow:hidden; opacity:var(--panel-tint);
