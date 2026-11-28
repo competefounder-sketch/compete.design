@@ -11,10 +11,10 @@
 <script src="login-frame.js?v=7"></script>
 <script src="theme.js?v=2"></script>
 <link rel="stylesheet" href="compete.css?v=compete-lettering">
-<link rel="stylesheet" href="compete-landing.css?v=hero-orbit">
+<link rel="stylesheet" href="compete-landing.css?v=five-cells">
 <link rel="stylesheet" href="hero-scenes.css?v=3">
 <script defer src="join-glow.js"></script>
-<script defer src="compete-landing.js?v=5"></script>
+<script defer src="compete-landing.js?v=6"></script>
 <link rel="stylesheet" href="onboarding.css?v=compete-lettering">
 <link rel="stylesheet" href="login-frame.css?v=17">
 <noscript><style>
@@ -82,14 +82,14 @@ body:has(#login:target) > :is(.skip-link,.topbar,.shell,footer,.cursor-light,.gl
       <svg class="hero-action-mark" viewBox="0 0 205.5 235" aria-hidden="true" focusable="false"><use href="#interlock-chevron"/></svg>
       <span>ompete now</span>
       <svg class="hero-action-mark hero-action-end" viewBox="0 0 205 235" aria-hidden="true" focusable="false"><use href="#ahead-chevron" fill="url(#ahead-spectrum)"/></svg>
-      <svg class="hero-action-orbit" viewBox="0 0 220 56" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <defs><path id="hero-dot-route" pathLength="100" d="M30 4H190a24 24 0 0 1 0 48H30a24 24 0 0 1 0-48Z"/></defs>
-        <use href="#hero-dot-route" stroke="var(--spectrum-1)" style="--phase:0"/>
-        <use href="#hero-dot-route" stroke="var(--spectrum-2)" style="--phase:14"/>
-        <use href="#hero-dot-route" stroke="var(--spectrum-3)" style="--phase:32"/>
-        <use href="#hero-dot-route" stroke="var(--spectrum-4)" style="--phase:50"/>
-        <use href="#hero-dot-route" stroke="var(--spectrum-5)" style="--phase:69"/>
-        <use href="#hero-dot-route" stroke="var(--spectrum-6)" style="--phase:85"/>
+      <svg class="hero-action-grid" viewBox="0 0 210 42" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="cta-grid-spectrum" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="210" y2="16" href="#better-text-spectrum"/>
+        </defs>
+        <g stroke="url(#cta-grid-spectrum)">
+          <path class="hero-grid-dividers" d="M42 0v42 M84 0v42 M126 0v42 M168 0v42"/>
+          <path class="hero-grid-outline" pathLength="100" d="M0 42V0H210V42Z"/>
+        </g>
       </svg>
     </a>
   </div>

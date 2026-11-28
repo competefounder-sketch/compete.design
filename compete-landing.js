@@ -1,5 +1,38 @@
 'use strict';
 
+// Keep the highlighted five cells and the background on the same intersections.
+(() => {
+  const backdrop = document.querySelector('.home-grid');
+  const row = document.querySelector('.hero-action-grid');
+  let pending = 0;
+
+  function align() {
+    pending = 0;
+    const box = row.getBoundingClientRect();
+    const area = backdrop.getBoundingClientRect();
+    if (box.bottom < area.top || box.top > area.bottom) {
+      backdrop.style.removeProperty('--hero-grid-origin');
+      return;
+    }
+    // The background line occupies the first pixel of each tile.
+    const x = (box.left - area.left - .5) % box.height;
+    const y = (box.top - area.top - .5) % box.height;
+    backdrop.style.setProperty('--hero-grid-origin', x + 'px ' + y + 'px');
+  }
+
+  function queueAlignment() {
+    if (!pending) pending = requestAnimationFrame(align);
+  }
+
+  window.addEventListener('scroll', queueAlignment, {passive:true});
+  window.addEventListener('resize', queueAlignment);
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(queueAlignment);
+    for (const element of document.querySelectorAll('.hero-core,.topbar,.home-grid')) observer.observe(element);
+  }
+  align();
+})();
+
 const gridWaves = (() => {
   const overlay = document.querySelector('.grid-reactions');
   const dots = document.querySelector('.glow');
