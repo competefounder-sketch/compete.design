@@ -11,7 +11,7 @@
 <script src="login-frame.js?v=7"></script>
 <script src="theme.js?v=2"></script>
 <link rel="stylesheet" href="compete.css?v=compete-lettering">
-<link rel="stylesheet" href="compete-landing.css?v=hero-now">
+<link rel="stylesheet" href="compete-landing.css?v=hero-brackets">
 <link rel="stylesheet" href="hero-scenes.css?v=3">
 <script defer src="join-glow.js"></script>
 <script defer src="compete-landing.js?v=5"></script>
@@ -78,7 +78,11 @@ body:has(#login:target) > :is(.skip-link,.topbar,.shell,footer,.cursor-light,.gl
       </g>
     </svg>
     <h1 class="hero-title">The ultimate <span class="hero-free">free</span> platform for competitors.</h1>
-    <a class="action hero-action" href="#login">Compete now.</a>
+    <a class="hero-action" href="#login" aria-label="Compete now">
+      <svg viewBox="0 0 205.5 235" aria-hidden="true" focusable="false"><use href="#interlock-chevron"/></svg>
+      <span>ompete now</span>
+      <svg class="hero-action-end" viewBox="0 0 205 235" aria-hidden="true" focusable="false"><use href="#ahead-chevron" fill="url(#ahead-spectrum)"/></svg>
+    </a>
   </div>
 </section>
 <section id="story" class="chapter approach" aria-label="You. Better.">
