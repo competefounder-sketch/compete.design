@@ -104,11 +104,23 @@ nav a:hover { text-decoration:underline; text-underline-offset:4px; }
 .hero-core { width:min(100%,850px); text-align:center; }
 .footer-claim svg { fill:url(#better-text-spectrum); }
 .hero-title {
-  display:flex; flex-wrap:wrap; align-items:center; justify-content:center; column-gap:.24em;
-  margin:0 auto; font-size:clamp(1.45rem,3vw,2.45rem); line-height:1.06;
+  margin:0 auto; font:700 clamp(1.45rem,3vw,2.45rem)/1.13 var(--font-compete);
+  text-wrap:balance;
 }
-.hero-title svg {display:block; flex:none; max-width:100%; height:auto; fill:currentColor;}
-.hero-description {margin:8px auto 0; max-width:45ch; text-align:center; text-wrap:balance; font-size:clamp(1rem,1.6vw,1.18rem); line-height:1.45; color:var(--muted);}
+@supports (background-clip:text) or (-webkit-background-clip:text) {
+  .hero-free {
+    display:inline-block; color:transparent;
+    background-image:linear-gradient(90deg,var(--spectrum-1),var(--spectrum-2),var(--spectrum-3),var(--spectrum-4),var(--spectrum-5),var(--spectrum-6));
+    -webkit-background-clip:text; background-clip:text;
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .hero-free {filter:hue-rotate(var(--compete-hue));}
+}
+@media (forced-colors:active) {
+  .hero-free {color:CanvasText; background:none; filter:none;}
+}
+.hero-action {margin-top:clamp(16px,2.5vh,24px);}
 .chapter { position:relative; }
 .section-heading { display:flex; align-items:center; gap:18px; margin:0; color:var(--ink); font-size:.91rem; line-height:1.35; font-weight:600; }
 .section-heading::after { content:""; height:1px; background:var(--rule); flex:1; }
@@ -238,9 +250,6 @@ footer { position:relative; background:var(--paper); }
 .final-cta .cta-dots {position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none;}
 body:has(.glow:not([hidden]), .cta-dots:not([hidden])) .grid-reactions {visibility:hidden;}
 @media(prefers-reduced-motion:no-preference){.cta-dots {filter:hue-rotate(var(--compete-hue));}}
-@media (min-width:721px) {
-  .hero-description {max-width:54ch;}
-}
 
 @media (max-width:580px) {
   .topbar nav {gap:clamp(5px,2.5vw,14px);}
