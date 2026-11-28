@@ -5,27 +5,20 @@
 @media(prefers-reduced-motion:reduce){.cursor-light{display:none}}
 
 .brand-lockup{position:relative;width:min(100%,628px);margin-inline:auto}
+/* The p descender and the last e define this space in the wordmark artwork. */
 .home-claim {
-  margin:clamp(1rem,3vw,1.5rem) 0 0;
-  text-align:center;
-  font-size:clamp(1.0625rem,3.7vw,1.625rem);
-  line-height:1.25;
-  position:relative;
+  position:absolute; left:50.7%; bottom:1.07%; width:43.05%;
+  margin:0; line-height:1;
 }
-.home-claim svg {
-  display:block; width:13.390em; max-width:100%; height:auto; margin-inline:auto;
-}
+.home-claim svg {display:block; width:100%; height:auto;}
 .claim-text {
   position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap;
 }
 @media(prefers-reduced-motion:no-preference) {
   .home-claim svg { filter:hue-rotate(var(--compete-hue)); }
 }
-/* Align the lettering with the square at x=1416 in the logo viewBox. */
-.login-cta{position:absolute;left:95.224%;top:calc(76.429% + 2px);width:8.8%;height:19%;display:flex;align-items:center;justify-content:flex-start;padding:1px 0;color:var(--ink);text-decoration:none}
-.login-cta svg{display:block;width:auto;max-width:94%;height:85%}
-.login-cta::after{content:"";position:absolute;right:0;top:0;width:100%;min-width:44px;min-height:44px;height:100%}
-.login-cta:focus-visible{outline:2px dashed currentColor;outline-offset:3px}
+.login-cta {position:absolute; inset:0; z-index:1; min-height:44px; cursor:pointer;}
+.login-cta:focus-visible {outline:2px dashed var(--ink); outline-offset:6px;}
 .square-particles{pointer-events:none}
 .square-particles circle{opacity:0}
 @media(prefers-reduced-motion:no-preference){
@@ -106,7 +99,6 @@ nav a:hover { text-decoration:underline; text-underline-offset:4px; }
 }
 .hero-core { width:min(100%,850px); text-align:center; }
 .brand-lockup { width:min(94%,690px); }
-.home-claim { margin:clamp(19px,3.2vw,36px) auto 0; font-size:clamp(1.25rem,3.2vw,2.35rem); }
 .home-claim svg { fill:url(#better-text-spectrum); }
 .hero-description { margin:14px auto 0; max-width:38ch; text-align:center; text-wrap:balance; font-size:clamp(1rem,1.7vw,1.21rem); line-height:1.45; color:var(--muted); }
 .scroll-cue { position:absolute; left:50%; bottom:clamp(27px,6svh,62px); transform:translateX(-50%); display:flex; align-items:center; gap:9px; margin:0; white-space:nowrap; font-size:.875rem; font-weight:600; }
@@ -233,9 +225,8 @@ footer { position:relative; background:var(--paper); }
 .final-cta .cta-dots {position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none;}
 body:has(.glow:not([hidden]), .cta-dots:not([hidden])) .grid-reactions {visibility:hidden;}
 @media(prefers-reduced-motion:no-preference){.cta-dots {filter:hue-rotate(var(--compete-hue));}}
-@media (max-width:600px) {
-  .login-cta {width:38px;height:18px;}
-  .login-cta svg {width:100%;height:auto;max-width:100%;}
+@media (max-width:480px) {
+  .hero-core .brand-lockup {width:100%;}
 }
 @media (min-width:721px) {
   .hero-description {max-width:54ch;}
