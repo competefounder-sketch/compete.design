@@ -5,15 +5,12 @@
 }
 .hero-scenes .hero-ink-mark {transform:translate(162px,156.5px) rotate(45deg) scale(.54);}
 .hero-scenes .hero-spectrum-mark {transform:translate(278px,111.5px) rotate(45deg) scale(.54);}
-.hero-scene-copy {text-anchor:middle; font-family:var(--font-compete); font-weight:700; font-size:23px;}
-.hero-invite-copy {font-size:34px;}
-.hero-speed-pass .speed-caption {text-anchor:middle; font-weight:700;}
-.hero-invite-copy,.hero-speed-pass,.hero-invitation,.hero-messenger,.hero-receiver-pulse {opacity:0;}
+.hero-speed-pass,.hero-invitation,.hero-messenger,.hero-receiver-pulse {opacity:0;}
 .hero-route-reveal {stroke-dasharray:1 1; stroke-dashoffset:1;}
 
 @media (prefers-reduced-motion:no-preference) {
   .hero-scenes {--scene-period:13.8s;}
-  .hero-scenes :is(.hero-ink-mark,.hero-spectrum-mark,.hero-winner-copy,.hero-pair,.hero-invite-copy,
+  .hero-scenes :is(.hero-ink-mark,.hero-spectrum-mark,.hero-pair,
                   .hero-speed-pass,.hero-invitation,.hero-route-reveal,.hero-messenger,.hero-receiver-pulse) {
     animation-duration:var(--scene-period); animation-iteration-count:infinite;
     animation-timing-function:cubic-bezier(.38,0,.22,1);
@@ -21,15 +18,12 @@
   .hero-scenes.out-of-view *, :is(.login-open,.login-transit) .hero-scenes * {animation-play-state:paused;}
   .hero-ink-mark {animation-name:hero-ink-poses;}
   .hero-spectrum-mark {animation-name:hero-color-poses;}
-  .hero-winner-copy {animation-name:hero-winner-words;}
   .hero-pair {animation-name:hero-pair-handoff;}
-  .hero-invite-copy {animation-name:hero-invite-words;}
   .hero-speed-pass {animation-name:hero-show-speed;}
   .hero-invitation {animation-name:hero-invite-lines;}
   .hero-route-reveal {animation-name:hero-trace;}
   .hero-messenger {animation-name:hero-send;}
   .hero-receiver-pulse {animation-name:hero-receive;}
-  .hero-scene-copy [fill] {filter:hue-rotate(var(--compete-hue));}
 
   @keyframes hero-ink-poses {
     0%,100% {transform:translate(128px,134px) rotate(0deg) scale(.49);}
@@ -45,9 +39,7 @@
     33%,57% {transform:translate(266px,109px) rotate(0deg) scale(.4);}
     66%,89% {transform:translate(377px,114px) rotate(0deg) scale(.34);}
   }
-  @keyframes hero-winner-words {0%,5%,29%,100% {opacity:0;} 10%,25% {opacity:1;}}
   @keyframes hero-pair-handoff {0%,26%,57%,100% {opacity:1;} 29%,56% {opacity:0;}}
-  @keyframes hero-invite-words {0%,62%,93%,100% {opacity:0;} 67%,89% {opacity:1;}}
   @keyframes hero-show-speed {0%,28%,57%,100% {opacity:0;} 29%,56% {opacity:1;}}
   @keyframes hero-invite-lines {0%,65%,93%,100% {opacity:0;} 68%,89% {opacity:1;}}
   @keyframes hero-trace {0%,68% {stroke-dashoffset:1;} 80%,100% {stroke-dashoffset:0;}}

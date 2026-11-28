@@ -303,9 +303,11 @@ if (story) {
         });
       });
       gridWaves.draw(wave, art, position(frame, 1) + 82, 127, phase(frame, 50, 110));
-      const reveal = smooth(phase(frame, 37, 62));
-      caption.setAttribute('opacity', reveal);
-      caption.setAttribute('transform', 'translate(0 ' + 10 * (1 - reveal) + ')');
+      if (caption) {
+        const reveal = smooth(phase(frame, 37, 62));
+        caption.setAttribute('opacity', reveal);
+        caption.setAttribute('transform', 'translate(0 ' + 10 * (1 - reveal) + ')');
+      }
     };
   }
 
@@ -314,7 +316,7 @@ if (story) {
   const hero = document.querySelector('.hero-scenes');
   const heroArt = hero.querySelector('.hero-speed-pass');
   // Clone the original artwork before either player builds its trailing silhouettes.
-  for (const shape of perkArt.querySelectorAll('.speed-mark,.speed-caption')) {
+  for (const shape of perkArt.querySelectorAll('.speed-mark')) {
     heroArt.append(shape.cloneNode(true));
   }
   const drawPerkSpeed = createSpeedPass(perkArt, gridWaves.create(speed.parentElement.querySelector('.local-grid')));

@@ -12,9 +12,9 @@
 <script src="theme.js?v=2"></script>
 <link rel="stylesheet" href="compete.css?v=compete-lettering">
 <link rel="stylesheet" href="compete-landing.css?v=footer-claim">
-<link rel="stylesheet" href="hero-scenes.css?v=2">
+<link rel="stylesheet" href="hero-scenes.css?v=3">
 <script defer src="join-glow.js"></script>
-<script defer src="compete-landing.js?v=4"></script>
+<script defer src="compete-landing.js?v=5"></script>
 <link rel="stylesheet" href="onboarding.css?v=compete-lettering">
 <link rel="stylesheet" href="login-frame.css?v=16">
 <noscript><style>
@@ -59,7 +59,7 @@ body:has(#login:target) > :is(.skip-link,.topbar,.shell,footer,.cursor-light,.gl
 <main id="main" class="shell">
 <section id="home" class="hero" aria-label="Compete">
   <div class="hero-core">
-    <svg class="hero-scenes" viewBox="0 0 440 270" role="img" aria-label="Even a casual, can be a winner. One step ahead. Invite a friend." focusable="false">
+    <svg class="hero-scenes" viewBox="0 0 440 270" aria-hidden="true" focusable="false">
       <defs>
         <path id="hero-invite-path" pathLength="1" d="M99 114 C163 27 283 201 341 114"/>
         <mask id="hero-invite-reveal" maskUnits="userSpaceOnUse" x="90" y="45" width="260" height="140">
@@ -75,13 +75,6 @@ body:has(#login:target) > :is(.skip-link,.topbar,.shell,footer,.cursor-light,.gl
       <g class="hero-pair">
         <g class="hero-ink-mark"><use href="#interlock-chevron" transform="translate(-102.75 -117.5)"/></g>
         <g class="hero-spectrum-mark"><use href="#ahead-chevron" fill="url(#ahead-spectrum)" transform="translate(-102.5 -117.5)"/></g>
-      </g>
-      <g class="hero-scene-copy">
-        <g class="hero-winner-copy">
-          <text x="165" y="109">Even a casual,</text>
-          <text x="278" y="176" fill="url(#better-text-spectrum)">can be a winner.</text>
-        </g>
-        <text class="hero-invite-copy" x="220" y="203">Invite a friend</text>
       </g>
     </svg>
   <h1 class="hero-title"><span class="sr">The ultimate platform for competitors.</span>
