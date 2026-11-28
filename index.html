@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#e9ebe3">
-<meta name="description" content="COMPETE">
+<meta name="description" content="They haven’t played you yet.">
 <title>COMPETE</title>
 <link rel="stylesheet" href="compete.css?v=color-motion">
 <style>
@@ -15,6 +15,14 @@
 @media(prefers-reduced-motion:reduce){.cursor-light{display:none}}
 
 .brand-lockup{position:relative;width:min(100%,628px);margin-inline:auto}
+.home-claim {
+  margin:clamp(1rem,3vw,1.5rem) 0 0;
+  text-align:center;
+  font-size:clamp(1.0625rem,3.7vw,1.625rem);
+  line-height:1.25;
+  font-weight:600;
+  letter-spacing:-.03em;
+}
 /* Align the lettering with the square at x=1416 in the logo viewBox. */
 .login-cta{position:absolute;left:95.224%;top:calc(76.429% + 2px);width:8.8%;height:19%;display:flex;align-items:center;justify-content:flex-start;padding:1px 0;color:var(--ink);text-decoration:none}
 .login-cta svg{display:block;width:auto;max-width:94%;height:85%}
@@ -252,6 +260,7 @@
 </svg>
 <a class="login-cta" href="login.html" aria-label="Login"><svg viewBox="68 -780 2512 1030" aria-hidden="true"><defs><linearGradient id="login-spectrum" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="#c8294b"/><stop offset="20%" stop-color="#b75117"/><stop offset="40%" stop-color="#846a02"/><stop offset="60%" stop-color="#218348"/><stop offset="80%" stop-color="#167bad"/><stop offset="100%" stop-color="#6e41bc"/></linearGradient></defs><path fill="url(#login-spectrum)" d="M68 0H431V-131H205V-739H68ZM763 -567C602 -567 470 -436 470 -277C470 -117 602 13 764 13C925 13 1059 -117 1059 -273C1059 -438 930 -567 763 -567ZM764 -445C853 -445 925 -370 925 -277C925 -184 853 -109 765 -109C675 -109 604 -184 604 -279C604 -370 676 -445 764 -445ZM1564 -554V-484C1522 -540 1463 -567 1383 -567C1226 -567 1110 -445 1110 -281C1110 -110 1224 13 1382 13C1460 13 1512 -12 1564 -73C1559 46 1508 104 1409 104C1347 104 1309 88 1270 45H1119C1164 156 1268 221 1404 221C1504 221 1583 186 1635 120C1674 69 1691 1 1691 -105V-554ZM1398 -445C1493 -445 1558 -377 1558 -275C1558 -175 1496 -109 1400 -109C1305 -109 1244 -174 1244 -275C1244 -377 1305 -445 1398 -445ZM1794 0H1927V-554H1794ZM1794 -614H1927V-739H1794ZM2034 0H2167V-261C2167 -335 2172 -367 2189 -394C2210 -427 2244 -445 2287 -445C2322 -445 2349 -433 2367 -410C2385 -386 2393 -345 2393 -271V0H2526V-297C2526 -396 2516 -444 2486 -487C2450 -539 2390 -567 2313 -567C2249 -567 2206 -549 2157 -501V-554H2034Z"/></svg></a>
 </div>
+<p class="home-claim" lang="en">They haven’t played you yet.</p>
 <p class="scroll-hint" lang="en">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg>
 <span>Scroll down for more</span>
