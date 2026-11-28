@@ -10,12 +10,12 @@
   background:repeating-linear-gradient(90deg,#fc4449 0%,#ff9839 8%,#fce64d 16%,#67dc54 24%,#32c7ef 32%,#6358fa 40%,#b348ee 46%,#fc4449 50%) 0 50% / 200% 100%;
 }
 .login-frame {
-  --panel-base:linear-gradient(135deg,#e0e0e5 0%,#d0d4d9 49%,#bcc6ce 100%);
+  --panel-base:linear-gradient(135deg,#dfdfdf 0%,#d0d0d0 49%,#c2c2c2 100%);
   --panel-border:#333b5452;
   --panel-shadow:0 14px 44px -16px #252f4945,0 3px 10px -5px #232b4140;
   --panel-tint:.53;
   --muted:#40424b;
-  --pulse-strength:.54;
+  --pulse-strength:.16;
   --corner-size:clamp(28px, 5vw, 40px);
   --corner-offset:calc(-.191 * var(--corner-size));
   display:none;
@@ -41,12 +41,12 @@
 .login-transit .header-login .login-mark {visibility:hidden;}
 .login-transit .login-frame .flow-shell {pointer-events:none;}
 [data-theme="dark"] .login-frame {
-  --panel-base:linear-gradient(135deg,#262634 0%,#191b23 49%,#1f2530 100%);
+  --panel-base:linear-gradient(135deg,#303030 0%,#222 49%,#292929 100%);
   --panel-border:#bfc8e046;
   --panel-shadow:0 12px 44px -20px #7586c72e;
   --panel-tint:.50;
   --muted:#e1e2e8;
-  --pulse-strength:.72;
+  --pulse-strength:.22;
 }
 .frame-surface {
   position:absolute; inset:0; overflow:hidden;
@@ -60,6 +60,18 @@
     #0002 0%,#0003 45%,#0008 84%,#000c 108%,#000 138%);
   -webkit-mask-image:var(--spectrum-mask);
   mask-image:var(--spectrum-mask);
+}
+/* Start the dissolve when the corners settle. Pausing holds the current tint on Back. */
+:is(.login-transit,.login-open) .frame-spectrum {
+  animation:panel-color-in 1.9s cubic-bezier(.4,0,.25,1) .24s both;
+}
+.login-transit .frame-spectrum {animation-play-state:paused;}
+@keyframes panel-color-in {
+  from {opacity:0;}
+  to {opacity:var(--panel-tint);}
+}
+@media (prefers-reduced-motion:reduce) {
+  .login-open .frame-spectrum {animation-duration:.35s; animation-delay:0s;}
 }
 .frame-spectrum::before {
   content:""; position:absolute; inset:-65%;
@@ -92,8 +104,8 @@
   .login-open .frame-surface::after {
     content:""; position:absolute; width:200%; height:200%; right:-100%; bottom:-100%;
     background:radial-gradient(ellipse closest-side,
-      transparent 43%,#9474ff24 50%,#74d6ff58 55%,#99e4db6e 58%,#ffcf9080 60%,#fa94d63d 63%,transparent 70%);
-    opacity:0; animation:panel-arrival .85s cubic-bezier(.18,.5,.24,1);
+      transparent 30%,#b4b9eb22 44%,#a8dfed48 53%,#eddbcb54 59%,#e7b9d32e 66%,transparent 82%);
+    opacity:0; animation:panel-arrival 1.8s cubic-bezier(.32,0,.3,1) .38s;
   }
   .login-mark.mark-spectrum {animation:login-rainbow 4.9s linear infinite;}
 }
@@ -105,6 +117,6 @@
 }
 @keyframes panel-arrival {
   0% {transform:scale(.05); opacity:0;}
-  18% {opacity:var(--pulse-strength);}
+  42% {opacity:var(--pulse-strength);}
   100% {transform:scale(2.6); opacity:0;}
 }
