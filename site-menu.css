@@ -1,15 +1,15 @@
 .site-menu {
-  --menu-width:min(21rem, calc(100vw - var(--inset) * 2));
   position:relative;
-  width:48px;
+  width:min(21rem, 100%);
+  margin-inline:auto;
   height:48px;
   font-family:var(--font-compete);
 }
 .menu-stage {
   position:absolute;
   top:0;
-  right:0;
-  width:var(--menu-width);
+  left:0;
+  width:100%;
   padding:48px clamp(19px, 5vw, 30px) 40px;
   pointer-events:none;
 }
@@ -18,7 +18,8 @@
   position:absolute;
   z-index:2;
   top:0;
-  right:0;
+  left:50%;
+  transform:translateX(-50%);
   width:48px;
   height:48px;
   padding:0;

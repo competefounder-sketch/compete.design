@@ -24,23 +24,22 @@
     const fold = ease(progress / .37);
     const travel = ease((progress - .19) / .65);
     const edges = ease((progress - .43) / .46);
-    const cx = mix(-24, -width / 2, travel);
     const wing = mix(9, 20, travel);
     const thickness = mix(4, 8, travel);
     const top = mix(10, 4, travel);
     const bottom = mix(35, height - 4, travel);
-    const leftWing = cx - wing, rightWing = cx + wing;
+    const leftWing = -wing, rightWing = wing;
     const upper = top + wing, lower = bottom - wing;
-    const left = mix(leftWing, 1 - width, travel);
-    const right = mix(rightWing, -1, travel);
+    const right = mix(rightWing, width / 2 - 1, travel);
+    const left = -right;
     const middle = (top + bottom) / 2;
 
     // The first two original bars share the apex. The third bends at its own midpoint.
     const chevrons = [
-      [[leftWing,upper], [cx,top], [cx,top+thickness], [leftWing,upper+thickness]],
-      [[cx,top], [rightWing,upper], [rightWing,upper+thickness], [cx,top+thickness]],
-      [[leftWing,lower-thickness], [cx,bottom-thickness], [rightWing,lower-thickness],
-       [rightWing,lower], [cx,bottom], [leftWing,lower]]
+      [[leftWing,upper], [0,top], [0,top+thickness], [leftWing,upper+thickness]],
+      [[0,top], [rightWing,upper], [rightWing,upper+thickness], [0,top+thickness]],
+      [[leftWing,lower-thickness], [0,bottom-thickness], [rightWing,lower-thickness],
+       [rightWing,lower], [0,bottom], [leftWing,lower]]
     ];
     marks.forEach((mark, i) => {
       mark.setAttribute('points', bars[i].map(([x,y], j) =>
@@ -53,12 +52,11 @@
         'H' + (leftSide ? left : right) + 'V' + middle);
     });
     rails[0].parentNode.style.strokeDashoffset = 1 - edges;
-    paper.setAttribute('d', 'M'+cx+' '+top+'L'+rightWing+' '+upper+'H'+right+'V'+lower+
-      'H'+rightWing+'L'+cx+' '+bottom+'L'+leftWing+' '+lower+'H'+left+'V'+upper+'H'+leftWing+'Z');
+    paper.setAttribute('d', 'M0 '+top+'L'+rightWing+' '+upper+'H'+right+'V'+lower+
+      'H'+rightWing+'L0 '+bottom+'L'+leftWing+' '+lower+'H'+left+'V'+upper+'H'+leftWing+'Z');
     paper.style.opacity = ease((progress - .28) / .50);
     links.style.opacity = ease((progress - .68) / .26);
     links.style.visibility = progress > .68 ? 'visible' : 'hidden';
-    toggle.style.transform = 'translateX(' + (cx + 24) + 'px)';
   }
 
   function measure() {
