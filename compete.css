@@ -1,4 +1,22 @@
+/* Shared COMPETE type. All pages and controls inherit this family. */
+@font-face {
+  font-family:"URW Gothic";
+  src:url("URWGothic-Book.otf") format("opentype");
+  font-style:normal;
+  font-weight:100 500;
+  font-display:block;
+}
+@font-face {
+  font-family:"URW Gothic";
+  src:url("URWGothic-Demi.otf") format("opentype");
+  font-style:normal;
+  font-weight:600 900;
+  font-display:block;
+}
 :root {
+  --font-compete:"URW Gothic",sans-serif;
+  font-family:var(--font-compete);
+  font-synthesis:none;
   color-scheme:light;
   --paper:#e9ebe3;
   --ink:#161815;
@@ -38,7 +56,7 @@
 .theme-toggle {
   appearance:none; display:inline-flex; align-items:center; justify-content:center;
   gap:7px; min-width:44px; min-height:44px; padding:0 7px; margin:0;
-  color:var(--ink); background:transparent; border:0; font:600 .875rem/1 Arial,Helvetica,sans-serif; cursor:pointer;
+  color:var(--ink); background:transparent; border:0; font-weight:600; font-size:.875rem; line-height:1; cursor:pointer;
 }
 .theme-toggle[hidden] {display:none;}
 .theme-toggle:focus-visible {outline:2px solid var(--ink); outline-offset:1px;}
@@ -49,7 +67,8 @@
 .login-page>.theme-toggle {position:absolute; z-index:4; top:max(18px,env(safe-area-inset-top)); right:max(22px,env(safe-area-inset-right));}
 
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea,option {font-family:inherit;}
+body{margin:0;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
 .shell{position:relative}
 .landing{position:relative;display:grid;align-content:center;width:min(calc(100% - 3rem),1100px);min-height:100svh;margin:auto;padding:24px 0 76px}
 .stage{display:grid;place-items:center;min-height:clamp(104px,23vw,215px)}
