@@ -1,200 +1,42 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#e9ebe3">
-<meta name="description" content="They haven’t played you yet.">
-<title>COMPETE</title>
+<meta name="description" content="Find tournaments for your game, online or near you. Learn, compete and track your progress with Compete.">
+<title>COMPETE — They haven’t played you yet.</title>
 <link rel="stylesheet" href="compete.css?v=color-motion">
-<style>
-.cursor-light{position:fixed;inset:0;z-index:2;overflow:hidden;pointer-events:none}
-.cursor-light i,.cursor-light b{position:absolute;top:0;left:0;opacity:0}
-.cursor-light i{width:4px;height:4px;border-radius:50%}
-.cursor-light b{width:30px;height:30px;margin:-15px;border-radius:50%;background:conic-gradient(#f34561,#ff973c,#e7c839,#51ca76,#27a8eb,#8958ed,#f34561);filter:blur(6px);transition:opacity .25s}
-@media(prefers-reduced-motion:reduce){.cursor-light{display:none}}
-
-.brand-lockup{position:relative;width:min(100%,628px);margin-inline:auto}
-.home-claim {
-  margin:clamp(1rem,3vw,1.5rem) 0 0;
-  text-align:center;
-  font-size:clamp(1.0625rem,3.7vw,1.625rem);
-  line-height:1.25;
-  position:relative;
-}
-.home-claim svg {
-  display:block; width:13.390em; max-width:100%; height:auto; margin-inline:auto;
-}
-.claim-text {
-  position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap;
-}
-@media(prefers-reduced-motion:no-preference) {
-  .home-claim svg { filter:hue-rotate(var(--compete-hue)); }
-}
-/* Align the lettering with the square at x=1416 in the logo viewBox. */
-.login-cta{position:absolute;left:95.224%;top:calc(76.429% + 2px);width:8.8%;height:19%;display:flex;align-items:center;justify-content:flex-start;padding:1px 0;color:var(--ink);text-decoration:none}
-.login-cta svg{display:block;width:auto;max-width:94%;height:85%}
-.login-cta::after{content:"";position:absolute;right:0;top:0;width:100%;min-width:44px;min-height:44px;height:100%}
-.login-cta:focus-visible{outline:2px dashed currentColor;outline-offset:3px}
-.square-particles{pointer-events:none}
-.square-particles circle{opacity:0}
-@media(prefers-reduced-motion:no-preference){
-  .square-particles circle{animation:square-particle-rise var(--life) linear var(--delay) infinite}
-}
-@keyframes square-particle-rise{
-  0%{opacity:0;transform:translate(0,0)}
-  10%{opacity:.84}
-  55%{opacity:.7}
-  100%{opacity:0;transform:translate(var(--x),var(--y))}
-}
-.story{grid-template-columns:minmax(0,1fr) minmax(0,2.9fr) minmax(0,1fr);column-gap:clamp(4px,1vw,16px);padding-inline:clamp(8px,3vw,50px)}
-.story .story-copy{position:relative;width:100%;padding-inline:5px}
-.story-copy h2{width:min(100%,clamp(160px,46vw,520px));margin-inline:auto!important}
-.story-half{align-self:stretch;align-content:stretch;grid-template-rows:1fr}
-.story-half .story-mark{height:100%;min-height:clamp(230px,40svh,420px)}
-.story{grid-template-rows:minmax(min-content,max-content)}
-
-.story[data-waiting] .story-copy{opacity:1}
-@media(max-width:600px){.story{grid-template-columns:minmax(12px,1fr) minmax(0,4.8fr) minmax(12px,1fr)}}
-.story-sparks{position:absolute;inset:0;pointer-events:none;overflow:visible}
-.story-sparks i{position:absolute;border-radius:50%;opacity:0}
-@media(prefers-reduced-motion:no-preference){
-.story-sparks i{animation:short-drift var(--life) linear var(--phase) infinite}
-.story[data-waiting] .story-sparks{visibility:hidden}
-.story[data-waiting] .story-sparks i{animation-play-state:paused}
-}
-@keyframes short-drift{0%{opacity:0;transform:translate(-50%,-50%)}18%{opacity:.76}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy)))}}
-.story-copy h2{position:relative;isolation:isolate}
-.story-copy h2 .story-sparks{z-index:0}
-.story-copy h2 svg{position:relative;z-index:1;pointer-events:none;overflow:visible}
-.winner-letter-sparks circle,.winner-piece-sparks circle{opacity:0}
-@media(prefers-reduced-motion:no-preference){
-.interlock.is-visible circle{animation:winner-drift var(--life) linear var(--phase) infinite}
-}
-@keyframes winner-drift{0%{opacity:0;transform:none}18%{opacity:.76}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
-.feature-scene{min-height:100svh;display:grid;align-content:center;justify-items:center;padding:48px 24px;text-align:center}
-.feature-chevron{display:block;grid-row:2;width:min(50vw,32svh,300px);height:auto;margin:0 auto;transform:rotate(90deg)}
-.feature-scene ul{grid-row:1;margin-bottom:0;display:grid;gap:16px;list-style:none;padding:0;margin:0;font-size:clamp(19px,4.5vw,32px);font-weight:600;letter-spacing:-.035em}
-@media(prefers-reduced-motion:no-preference){
-.feature-scene.is-ready .feature-chevron{transform:rotate(0);transition:transform .78s cubic-bezier(.45,0,.18,1)}
-.feature-scene.is-ready li{opacity:0;transform:translateY(var(--rise)) scale(.65);transition:transform .65s cubic-bezier(.16,1,.3,1),opacity .44s}
-.feature-scene.is-ready.is-open .feature-chevron{transform:rotate(90deg)}
-.feature-scene.is-ready.is-open li{opacity:1;transform:none;transition-delay:var(--delay)}
-}
-.feature-scene ul{display:flex;align-items:flex-end;justify-content:center;width:min(100%,620px);gap:clamp(10px,4vw,48px);margin-bottom:18px}
-.feature-scene li{flex:1;min-width:0;display:grid;justify-items:center;gap:12px;font-size:clamp(16px,4.3vw,28px)}
-.feature-gem{width:clamp(62px,18vw,106px);aspect-ratio:1;display:grid;place-items:center;position:relative}
-.feature-gem::before{content:"";position:absolute;inset:15%;transform:rotate(45deg);background:linear-gradient(135deg,#ffb751,#e6da76,#61dcbb,#8795fa)}
-.feature-scene li:nth-child(2) .feature-gem::before{background:linear-gradient(135deg,#e49cf8,#8897ff,#76dced,#8ee38d)}
-.feature-scene li:nth-child(3) .feature-gem::before{background:linear-gradient(135deg,#86dcff,#c0a3ff,#f99cbd,#ffcf73)}
-.feature-gem svg{position:relative;width:47%;height:47%;fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.feature-context{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-@media(prefers-reduced-motion:no-preference){
-.feature-scene.is-ready li{transform:translate(var(--from-x,0px),var(--rise)) scale(.45)}
-.feature-scene.is-ready.is-open li{transform:none}
-.feature-scene.is-open .feature-gem{animation:feature-hover 3.6s ease-in-out infinite alternate}
-.feature-scene li:nth-child(2) .feature-gem{animation-delay:-1.3s}
-.feature-scene li:nth-child(3) .feature-gem{animation-delay:-2.4s}
-}
-@keyframes feature-hover{from{transform:translateY(2px) rotate(-2deg)}to{transform:translateY(-4px) rotate(2deg)}}
-
-.together-scene{min-height:100svh;display:grid;align-content:center;justify-items:center;gap:clamp(20px,4vw,40px);padding:48px 16px;overflow:clip;text-align:center}
-.together-marks{width:min(56vw,360px);height:auto;overflow:visible;fill:var(--ink)}
-.together-scene h2{margin:0;font-size:clamp(30px,7vw,72px);line-height:1.15;letter-spacing:-.045em}
-@media (prefers-reduced-motion:no-preference){
-  .together-scene[data-ready] .invite-left{transform:translateX(108px)}
-  .together-scene[data-ready] .invite-right,.together-scene[data-ready] h2{opacity:0}
-  .together-scene.revealed .invite-left{animation:invite-space 1.55s both}
-  .together-scene.revealed .invite-right{animation:invite-arrive 1.15s .4s both}
-  .together-scene.revealed h2{animation:invite-caption .35s 1.45s both}
-}
-@keyframes invite-space{
-  0%,10%{transform:translateX(108px)}
-  40%,72%{transform:translateX(-42px)}
-  100%{transform:translateX(0)}
-}
-@keyframes invite-arrive{
-  0%{opacity:0;transform:translateX(64vw)}
-  43%,62%{opacity:1;transform:translateX(42px)}
-  100%{opacity:1;transform:translateX(0)}
-}
-@keyframes invite-caption{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-
-.house-scene{min-height:100svh;display:grid;place-items:center;overflow:clip}
-.house-marks{width:min(72vw,460px);height:auto;overflow:visible;fill:var(--ink)}
-.house-left{transform-origin:0px 117.5px;transform:rotate(45deg)}
-.house-right{transform-origin:205px 118px;transform:rotate(-45deg)}
-@media(prefers-reduced-motion:no-preference){
-  .house-scene[data-ready] .house-pair{transform:translateY(-70px)}
-  .house-scene[data-ready] .house-left,.house-scene[data-ready] .house-right{transform:rotate(0deg)}
-  .house-scene.revealed .house-left{animation:house-left .65s cubic-bezier(.35,0,.2,1) both}
-  .house-scene.revealed .house-right{animation:house-right .65s cubic-bezier(.35,0,.2,1) both}
-  .house-scene.revealed .house-pair{animation:house-drop .65s .48s cubic-bezier(.35,0,.2,1) both}
-}
-@keyframes house-left{from{transform:rotate(0deg)}to{transform:rotate(45deg)}}
-@keyframes house-right{from{transform:rotate(0deg)}to{transform:rotate(-45deg)}}
-@keyframes house-drop{from{transform:translateY(-70px)}to{transform:translateY(0)}}
-.house-copy{fill:var(--ink);font-family:inherit;font-size:18px;font-weight:700;letter-spacing:-.04em;text-anchor:middle}
-@media(prefers-reduced-motion:no-preference){
-  .house-scene[data-ready] .house-copy{opacity:0}
-  .house-scene.revealed .house-copy{animation:house-copy-in .32s 1.13s both}
-}
-@keyframes house-copy-in{from{opacity:0}to{opacity:1}}
-
-.motion-study {
-  min-height:100svh;
-  display:grid;
-  grid-template-columns:minmax(0,1fr);
-  place-items:center;
-  overflow:hidden;
-  overflow:clip;
-}
-.motion-study svg {
-  display:block;
-  width:min(125vw,900px);
-  height:auto;
-  fill:var(--ink);
-}
-.motion-study text {
-  font-family:inherit;
-  font-weight:700;
-  letter-spacing:-.045em;
-  text-anchor:middle;
-}
-@media(prefers-reduced-motion:no-preference){
-  #one-step-ahead .speed-caption { filter:hue-rotate(var(--compete-hue)) }
-}
-
-.home-grid { overflow:hidden; }
-.home-grid::before {
-  mask-image:linear-gradient(180deg,#000,#0005 38%,#0005 62%,#000);
-}
-.grid-reactions { display:none; }
-.home-grid:has(+ .glow:not([hidden])) .grid-reactions { visibility:hidden; }
-@media (prefers-reduced-motion:no-preference) {
-  .grid-reactions {
-    display:block; position:absolute; inset:0;
-    mask:linear-gradient(90deg,#000 1px,transparent 1px) center/42px 42px repeat,
-         linear-gradient(#000 1px,transparent 1px) center/42px 42px repeat;
-  }
-  .grid-echo {
-    position:absolute; left:0; top:0; opacity:0;
-    width:clamp(260px,80vw,520px); aspect-ratio:1;
-    background:radial-gradient(closest-side,transparent 54%,#cb66a9 66%,#7f5ed8 75%,#31aec4 84%,transparent);
-  }
-}
-</style>
+<link rel="stylesheet" href="compete-landing.css?v=1">
+<script defer src="join-glow.js"></script>
+<script defer src="compete-landing.js?v=1"></script>
 </head>
-<body>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="background home-grid" aria-hidden="true">
   <div class="grid-reactions"></div>
   <i class="cross tl"></i><i class="cross tr"></i><i class="cross bl"></i><i class="cross br"></i>
 </div>
 <canvas class="glow" aria-hidden="true" hidden></canvas>
 <div class="cursor-light" aria-hidden="true"><b></b></div>
-<main class="shell" aria-label="COMPETE">
-<div class="landing home-hero">
-<div class="brand-lockup">
+
+<svg class="definitions" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="better-text-spectrum" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="#c8294b"/><stop offset="20%" stop-color="#b75117"/><stop offset="40%" stop-color="#846a02"/><stop offset="60%" stop-color="#218348"/><stop offset="80%" stop-color="#167bad"/><stop offset="100%" stop-color="#6e41bc"/></linearGradient><linearGradient class="animated-spectrum" id="ahead-spectrum" x1="0%" y1="100%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="#fc4449"/>
+<stop offset="20%" stop-color="#ff9839"/>
+<stop offset="37%" stop-color="#fce64d"/>
+<stop offset="53%" stop-color="#67dc54"/>
+<stop offset="70%" stop-color="#32c7ef"/>
+<stop offset="84%" stop-color="#6358fa"/>
+<stop offset="100%" stop-color="#b348ee"/>
+</linearGradient><path id="ahead-chevron" d="M0 0h88l117 118-117 117H0l118-117Z"/><path id="interlock-chevron" d="M0 117.5 117.5 0h88L88 117.5l117.5 117.5h-88Z"/>
+<linearGradient id="panel-spectrum"><stop stop-color="#ffa390"/><stop offset=".24" stop-color="#f8cd77"/><stop offset=".46" stop-color="#a3e685"/><stop offset=".66" stop-color="#69d9da"/><stop offset=".82" stop-color="#96acff"/><stop offset="1" stop-color="#db9dea"/></linearGradient>
+</defs></svg>
+<header class="topbar page-width"><a class="brand-home" href="#top" aria-label="Compete home"><svg class="monogram" viewBox="0 0 422 235" aria-hidden="true" focusable="false"><use href="#interlock-chevron"/><use href="#ahead-chevron" x="217" fill="url(#rainbow)"/></svg></a><nav aria-label="Main navigation"><a href="#story">Approach</a><a href="#features">Perks</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav></header>
+<main id="main" class="shell">
+<section id="home" class="hero" aria-label="Compete">
+  <div class="hero-core">
+  <div class="brand-lockup">
 <svg class="logo" viewBox="120 146 1361 280" role="img" aria-label="Logo COMPETE">
 <defs>
 <linearGradient class="animated-spectrum" id="rainbow" x1="0%" y1="100%" x2="100%" y2="0%">
@@ -229,105 +71,55 @@
 </svg>
 <a class="login-cta" href="login.html" aria-label="Login"><svg viewBox="68 -780 2512 1030" aria-hidden="true"><defs><linearGradient id="login-spectrum" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="#c8294b"/><stop offset="20%" stop-color="#b75117"/><stop offset="40%" stop-color="#846a02"/><stop offset="60%" stop-color="#218348"/><stop offset="80%" stop-color="#167bad"/><stop offset="100%" stop-color="#6e41bc"/></linearGradient></defs><path fill="url(#login-spectrum)" d="M68 0H431V-131H205V-739H68ZM763 -567C602 -567 470 -436 470 -277C470 -117 602 13 764 13C925 13 1059 -117 1059 -273C1059 -438 930 -567 763 -567ZM764 -445C853 -445 925 -370 925 -277C925 -184 853 -109 765 -109C675 -109 604 -184 604 -279C604 -370 676 -445 764 -445ZM1564 -554V-484C1522 -540 1463 -567 1383 -567C1226 -567 1110 -445 1110 -281C1110 -110 1224 13 1382 13C1460 13 1512 -12 1564 -73C1559 46 1508 104 1409 104C1347 104 1309 88 1270 45H1119C1164 156 1268 221 1404 221C1504 221 1583 186 1635 120C1674 69 1691 1 1691 -105V-554ZM1398 -445C1493 -445 1558 -377 1558 -275C1558 -175 1496 -109 1400 -109C1305 -109 1244 -174 1244 -275C1244 -377 1305 -445 1398 -445ZM1794 0H1927V-554H1794ZM1794 -614H1927V-739H1794ZM2034 0H2167V-261C2167 -335 2172 -367 2189 -394C2210 -427 2244 -445 2287 -445C2322 -445 2349 -433 2367 -410C2385 -386 2393 -345 2393 -271V0H2526V-297C2526 -396 2516 -444 2486 -487C2450 -539 2390 -567 2313 -567C2249 -567 2206 -549 2157 -501V-554H2034Z"/></svg></a>
 </div>
-<p class="home-claim" lang="en">
+
+  <h1 class="home-claim" lang="en">
   <span class="claim-text">They haven’t played you yet.</span>
   <!-- URW Gothic Demi outlines, matching You. Better. on every device. -->
-  <svg aria-hidden="true" focusable="false" viewBox="0 -800 13390 1060">
-    <path fill="url(#better-text-spectrum)" d="M144 0H281V-608H418V-739H7V-608H144ZM457 0H590V-281C590 -336 595 -367 609 -392C629 -426 663 -445 707 -445C785 -445 815 -400 815 -283V0H948V-313C948 -394 938 -439 911 -480C874 -537 810 -568 731 -568C673 -568 630 -552 590 -516V-739H457ZM1588 -218C1592 -238 1593 -250 1593 -270C1593 -441 1472 -567 1307 -567C1144 -567 1015 -438 1015 -275C1015 -113 1146 13 1315 13C1406 13 1477 -20 1535 -87C1556 -113 1570 -136 1579 -164H1434C1400 -124 1367 -109 1312 -109C1233 -109 1175 -151 1159 -218ZM1155 -335C1176 -407 1230 -445 1309 -445C1391 -445 1445 -406 1462 -335ZM1682 185H1825L2145 -554H1991L1858 -195L1735 -554H1583L1786 -52ZM2455 0H2588V-281C2588 -336 2593 -367 2607 -392C2627 -426 2661 -445 2705 -445C2783 -445 2813 -400 2813 -283V0H2946V-313C2946 -394 2936 -439 2909 -480C2872 -537 2808 -568 2729 -568C2671 -568 2628 -552 2588 -516V-739H2455ZM3598 -554H3476V-480C3430 -541 3375 -567 3295 -567C3131 -567 3013 -444 3013 -275C3013 -108 3130 13 3292 13C3370 13 3423 -11 3476 -72V0H3598ZM3309 -445C3404 -445 3472 -374 3472 -273C3472 -233 3456 -187 3432 -159C3405 -126 3362 -109 3311 -109C3214 -109 3147 -175 3147 -272C3147 -373 3214 -445 3309 -445ZM3849 0H3955L4178 -554H4028L3902 -187L3774 -554H3626ZM4741 -218C4745 -238 4746 -250 4746 -270C4746 -441 4625 -567 4460 -567C4297 -567 4168 -438 4168 -275C4168 -113 4299 13 4468 13C4559 13 4630 -20 4688 -87C4709 -113 4723 -136 4732 -164H4587C4553 -124 4520 -109 4465 -109C4386 -109 4328 -151 4312 -218ZM4308 -335C4329 -407 4383 -445 4462 -445C4544 -445 4598 -406 4615 -335ZM4814 0H4947V-261C4947 -335 4952 -367 4969 -394C4990 -427 5024 -445 5067 -445C5102 -445 5129 -433 5147 -410C5165 -386 5173 -345 5173 -271V0H5306V-297C5306 -396 5296 -444 5266 -487C5230 -539 5170 -567 5093 -567C5029 -567 4986 -549 4937 -501V-554H4814ZM5401 -611H5459C5460 -604 5460 -597 5460 -593C5460 -558 5443 -541 5401 -533V-466C5480 -463 5539 -523 5534 -599V-739H5401ZM5676 0H5809V-433H5889V-554H5809V-739H5676V-554H5611V-433H5676ZM6200 185H6333V-52C6384 -7 6435 13 6503 13C6663 13 6780 -111 6780 -279C6780 -446 6664 -567 6505 -567C6429 -567 6365 -540 6322 -489V-554H6200ZM6487 -445C6577 -445 6646 -372 6646 -276C6646 -182 6577 -109 6489 -109C6395 -109 6325 -181 6325 -278C6325 -373 6395 -445 6487 -445ZM6842 0H6975V-739H6842ZM7625 -554H7503V-480C7457 -541 7402 -567 7322 -567C7158 -567 7040 -444 7040 -275C7040 -108 7157 13 7319 13C7397 13 7450 -11 7503 -72V0H7625ZM7336 -445C7431 -445 7499 -374 7499 -273C7499 -233 7483 -187 7459 -159C7432 -126 7389 -109 7338 -109C7241 -109 7174 -175 7174 -272C7174 -373 7241 -445 7336 -445ZM7756 185H7899L8219 -554H8065L7932 -195L7809 -554H7657L7860 -52ZM8780 -218C8784 -238 8785 -250 8785 -270C8785 -441 8664 -567 8499 -567C8336 -567 8207 -438 8207 -275C8207 -113 8338 13 8507 13C8598 13 8669 -20 8727 -87C8748 -113 8762 -136 8771 -164H8626C8592 -124 8559 -109 8504 -109C8425 -109 8367 -151 8351 -218ZM8347 -335C8368 -407 8422 -445 8501 -445C8583 -445 8637 -406 8654 -335ZM9412 -739H9279V-505C9240 -548 9176 -574 9107 -574C8951 -574 8829 -444 8829 -278C8829 -113 8949 13 9107 13C9182 13 9236 -12 9290 -72V0H9412ZM9125 -452C9218 -452 9289 -378 9289 -280C9289 -184 9218 -109 9128 -109C9035 -109 8963 -185 8963 -284C8963 -379 9034 -452 9125 -452ZM9808 185H9951L10271 -554H10117L9984 -195L9861 -554H9709L9912 -52ZM10552 -567C10391 -567 10259 -436 10259 -277C10259 -117 10391 13 10553 13C10714 13 10848 -117 10848 -273C10848 -438 10719 -567 10552 -567ZM10553 -445C10642 -445 10714 -370 10714 -277C10714 -184 10642 -109 10554 -109C10464 -109 10393 -184 10393 -279C10393 -370 10465 -445 10553 -445ZM11398 -554H11265V-293C11265 -219 11260 -184 11244 -160C11225 -127 11188 -109 11143 -109C11109 -109 11083 -120 11065 -144C11046 -168 11038 -208 11038 -283V-554H10905V-257C10905 -163 10916 -114 10947 -69C10984 -16 11043 13 11116 13C11183 13 11224 -4 11275 -53V0H11398ZM11800 185H11943L12263 -554H12109L11976 -195L11853 -554H11701L11904 -52ZM12824 -218C12828 -238 12829 -250 12829 -270C12829 -441 12708 -567 12543 -567C12380 -567 12251 -438 12251 -275C12251 -113 12382 13 12551 13C12642 13 12713 -20 12771 -87C12792 -113 12806 -136 12815 -164H12670C12636 -124 12603 -109 12548 -109C12469 -109 12411 -151 12395 -218ZM12391 -335C12412 -407 12466 -445 12545 -445C12627 -445 12681 -406 12698 -335ZM12914 0H13047V-433H13127V-554H13047V-739H12914V-554H12849V-433H12914ZM13182 0H13315V-128H13182Z"/>
+  <svg fill="url(#better-text-spectrum)" aria-hidden="true" focusable="false" viewBox="0 -800 13390 1060">
+    <path id="claim-outline" d="M144 0H281V-608H418V-739H7V-608H144ZM457 0H590V-281C590 -336 595 -367 609 -392C629 -426 663 -445 707 -445C785 -445 815 -400 815 -283V0H948V-313C948 -394 938 -439 911 -480C874 -537 810 -568 731 -568C673 -568 630 -552 590 -516V-739H457ZM1588 -218C1592 -238 1593 -250 1593 -270C1593 -441 1472 -567 1307 -567C1144 -567 1015 -438 1015 -275C1015 -113 1146 13 1315 13C1406 13 1477 -20 1535 -87C1556 -113 1570 -136 1579 -164H1434C1400 -124 1367 -109 1312 -109C1233 -109 1175 -151 1159 -218ZM1155 -335C1176 -407 1230 -445 1309 -445C1391 -445 1445 -406 1462 -335ZM1682 185H1825L2145 -554H1991L1858 -195L1735 -554H1583L1786 -52ZM2455 0H2588V-281C2588 -336 2593 -367 2607 -392C2627 -426 2661 -445 2705 -445C2783 -445 2813 -400 2813 -283V0H2946V-313C2946 -394 2936 -439 2909 -480C2872 -537 2808 -568 2729 -568C2671 -568 2628 -552 2588 -516V-739H2455ZM3598 -554H3476V-480C3430 -541 3375 -567 3295 -567C3131 -567 3013 -444 3013 -275C3013 -108 3130 13 3292 13C3370 13 3423 -11 3476 -72V0H3598ZM3309 -445C3404 -445 3472 -374 3472 -273C3472 -233 3456 -187 3432 -159C3405 -126 3362 -109 3311 -109C3214 -109 3147 -175 3147 -272C3147 -373 3214 -445 3309 -445ZM3849 0H3955L4178 -554H4028L3902 -187L3774 -554H3626ZM4741 -218C4745 -238 4746 -250 4746 -270C4746 -441 4625 -567 4460 -567C4297 -567 4168 -438 4168 -275C4168 -113 4299 13 4468 13C4559 13 4630 -20 4688 -87C4709 -113 4723 -136 4732 -164H4587C4553 -124 4520 -109 4465 -109C4386 -109 4328 -151 4312 -218ZM4308 -335C4329 -407 4383 -445 4462 -445C4544 -445 4598 -406 4615 -335ZM4814 0H4947V-261C4947 -335 4952 -367 4969 -394C4990 -427 5024 -445 5067 -445C5102 -445 5129 -433 5147 -410C5165 -386 5173 -345 5173 -271V0H5306V-297C5306 -396 5296 -444 5266 -487C5230 -539 5170 -567 5093 -567C5029 -567 4986 -549 4937 -501V-554H4814ZM5401 -611H5459C5460 -604 5460 -597 5460 -593C5460 -558 5443 -541 5401 -533V-466C5480 -463 5539 -523 5534 -599V-739H5401ZM5676 0H5809V-433H5889V-554H5809V-739H5676V-554H5611V-433H5676ZM6200 185H6333V-52C6384 -7 6435 13 6503 13C6663 13 6780 -111 6780 -279C6780 -446 6664 -567 6505 -567C6429 -567 6365 -540 6322 -489V-554H6200ZM6487 -445C6577 -445 6646 -372 6646 -276C6646 -182 6577 -109 6489 -109C6395 -109 6325 -181 6325 -278C6325 -373 6395 -445 6487 -445ZM6842 0H6975V-739H6842ZM7625 -554H7503V-480C7457 -541 7402 -567 7322 -567C7158 -567 7040 -444 7040 -275C7040 -108 7157 13 7319 13C7397 13 7450 -11 7503 -72V0H7625ZM7336 -445C7431 -445 7499 -374 7499 -273C7499 -233 7483 -187 7459 -159C7432 -126 7389 -109 7338 -109C7241 -109 7174 -175 7174 -272C7174 -373 7241 -445 7336 -445ZM7756 185H7899L8219 -554H8065L7932 -195L7809 -554H7657L7860 -52ZM8780 -218C8784 -238 8785 -250 8785 -270C8785 -441 8664 -567 8499 -567C8336 -567 8207 -438 8207 -275C8207 -113 8338 13 8507 13C8598 13 8669 -20 8727 -87C8748 -113 8762 -136 8771 -164H8626C8592 -124 8559 -109 8504 -109C8425 -109 8367 -151 8351 -218ZM8347 -335C8368 -407 8422 -445 8501 -445C8583 -445 8637 -406 8654 -335ZM9412 -739H9279V-505C9240 -548 9176 -574 9107 -574C8951 -574 8829 -444 8829 -278C8829 -113 8949 13 9107 13C9182 13 9236 -12 9290 -72V0H9412ZM9125 -452C9218 -452 9289 -378 9289 -280C9289 -184 9218 -109 9128 -109C9035 -109 8963 -185 8963 -284C8963 -379 9034 -452 9125 -452ZM9808 185H9951L10271 -554H10117L9984 -195L9861 -554H9709L9912 -52ZM10552 -567C10391 -567 10259 -436 10259 -277C10259 -117 10391 13 10553 13C10714 13 10848 -117 10848 -273C10848 -438 10719 -567 10552 -567ZM10553 -445C10642 -445 10714 -370 10714 -277C10714 -184 10642 -109 10554 -109C10464 -109 10393 -184 10393 -279C10393 -370 10465 -445 10553 -445ZM11398 -554H11265V-293C11265 -219 11260 -184 11244 -160C11225 -127 11188 -109 11143 -109C11109 -109 11083 -120 11065 -144C11046 -168 11038 -208 11038 -283V-554H10905V-257C10905 -163 10916 -114 10947 -69C10984 -16 11043 13 11116 13C11183 13 11224 -4 11275 -53V0H11398ZM11800 185H11943L12263 -554H12109L11976 -195L11853 -554H11701L11904 -52ZM12824 -218C12828 -238 12829 -250 12829 -270C12829 -441 12708 -567 12543 -567C12380 -567 12251 -438 12251 -275C12251 -113 12382 13 12551 13C12642 13 12713 -20 12771 -87C12792 -113 12806 -136 12815 -164H12670C12636 -124 12603 -109 12548 -109C12469 -109 12411 -151 12395 -218ZM12391 -335C12412 -407 12466 -445 12545 -445C12627 -445 12681 -406 12698 -335ZM12914 0H13047V-433H13127V-554H13047V-739H12914V-554H12849V-433H12914ZM13182 0H13315V-128H13182Z"/>
   </svg>
-</p>
-<p class="scroll-hint" lang="en">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg>
-<span>Scroll down for more</span>
-</p>
-</div>
-<section id="story" class="story" aria-label="You. Better." data-waiting>
+</h1>
+  <p class="hero-description">Find tournaments for your game, online or near you.</p>
+  </div>
+  <p class="scroll-cue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg>Scroll down for more</p>
+</section>
+<section id="story" class="chapter approach" aria-label="You. Better.">
+  <div class="page-width"><div class="section-heading"><span>The approach</span></div>
+  <div class="story story-stage">
 <div class="story-half">
 <svg class="story-mark" viewBox="0 0 205 235" preserveAspectRatio="none" aria-hidden="true"><path d="M0 118 117 0h88L87 118l118 117h-88Z"/></svg>
 </div>
 <div class="story-copy" lang="en">
-<h2 style="margin:0" aria-label="You. Better.">
+<h2 aria-label="You. Better.">
 <svg viewBox="-12 -785 5350 870" aria-hidden="true">
-<defs><path id="better-outer-outline" d="M2430.0 0H2627.0C2709.0 0 2769.0 -13 2814.0 -41C2875.0 -78 2910.0 -144 2910.0 -220C2910.0 -267 2897.0 -311 2874.0 -341C2853.0 -369 2832.0 -383 2784.0 -403C2844.0 -434 2866.0 -472 2866.0 -542C2866.0 -611 2836.0 -669 2782.0 -703C2738.0 -731 2692.0 -739 2582.0 -739H2430.0ZM3545.0 -218C3549.0 -238 3550.0 -250 3550.0 -270C3550.0 -441 3429.0 -567 3264.0 -567C3101.0 -567 2972.0 -438 2972.0 -275C2972.0 -113 3103.0 13 3272.0 13C3363.0 13 3434.0 -20 3492.0 -87C3513.0 -113 3527.0 -136 3536.0 -164H3391.0C3357.0 -124 3324.0 -109 3269.0 -109C3190.0 -109 3132.0 -151 3116.0 -218ZM3653.0 0H3786.0V-433H3866.0V-554H3786.0V-739H3653.0V-554H3588.0V-433H3653.0ZM3966.0 0H4099.0V-433H4179.0V-554H4099.0V-739H3966.0V-554H3901.0V-433H3966.0ZM4784.0 -218C4788.0 -238 4789.0 -250 4789.0 -270C4789.0 -441 4668.0 -567 4503.0 -567C4340.0 -567 4211.0 -438 4211.0 -275C4211.0 -113 4342.0 13 4511.0 13C4602.0 13 4673.0 -20 4731.0 -87C4752.0 -113 4766.0 -136 4775.0 -164H4630.0C4596.0 -124 4563.0 -109 4508.0 -109C4429.0 -109 4371.0 -151 4355.0 -218ZM4875.0 0H5008.0V-308C5005.0 -390 5047.0 -436 5127.0 -439V-567H5117.0C5060.0 -567 5032.0 -551 4997.0 -500V-554H4875.0ZM5182.0 0H5315.0V-128H5182.0Z"/><linearGradient id="better-text-spectrum" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="#c8294b"/><stop offset="20%" stop-color="#b75117"/><stop offset="40%" stop-color="#846a02"/><stop offset="60%" stop-color="#218348"/><stop offset="80%" stop-color="#167bad"/><stop offset="100%" stop-color="#6e41bc"/></linearGradient></defs>
+<defs><path id="better-outer-outline" d="M2430.0 0H2627.0C2709.0 0 2769.0 -13 2814.0 -41C2875.0 -78 2910.0 -144 2910.0 -220C2910.0 -267 2897.0 -311 2874.0 -341C2853.0 -369 2832.0 -383 2784.0 -403C2844.0 -434 2866.0 -472 2866.0 -542C2866.0 -611 2836.0 -669 2782.0 -703C2738.0 -731 2692.0 -739 2582.0 -739H2430.0ZM3545.0 -218C3549.0 -238 3550.0 -250 3550.0 -270C3550.0 -441 3429.0 -567 3264.0 -567C3101.0 -567 2972.0 -438 2972.0 -275C2972.0 -113 3103.0 13 3272.0 13C3363.0 13 3434.0 -20 3492.0 -87C3513.0 -113 3527.0 -136 3536.0 -164H3391.0C3357.0 -124 3324.0 -109 3269.0 -109C3190.0 -109 3132.0 -151 3116.0 -218ZM3653.0 0H3786.0V-433H3866.0V-554H3786.0V-739H3653.0V-554H3588.0V-433H3653.0ZM3966.0 0H4099.0V-433H4179.0V-554H4099.0V-739H3966.0V-554H3901.0V-433H3966.0ZM4784.0 -218C4788.0 -238 4789.0 -250 4789.0 -270C4789.0 -441 4668.0 -567 4503.0 -567C4340.0 -567 4211.0 -438 4211.0 -275C4211.0 -113 4342.0 13 4511.0 13C4602.0 13 4673.0 -20 4731.0 -87C4752.0 -113 4766.0 -136 4775.0 -164H4630.0C4596.0 -124 4563.0 -109 4508.0 -109C4429.0 -109 4371.0 -151 4355.0 -218ZM4875.0 0H5008.0V-308C5005.0 -390 5047.0 -436 5127.0 -439V-567H5117.0C5060.0 -567 5032.0 -551 4997.0 -500V-554H4875.0ZM5182.0 0H5315.0V-128H5182.0Z"/></defs>
 <path fill="currentColor" d="M246.0 0H383.0V-273L626.0 -739H478.0L314.0 -399L151.0 -739H3.0L246.0 -273ZM879.0 -567C718.0 -567 586.0 -436 586.0 -277C586.0 -117 718.0 13 880.0 13C1041.0 13 1175.0 -117 1175.0 -273C1175.0 -438 1046.0 -567 879.0 -567ZM880.0 -445C969.0 -445 1041.0 -370 1041.0 -277C1041.0 -184 969.0 -109 881.0 -109C791.0 -109 720.0 -184 720.0 -279C720.0 -370 792.0 -445 880.0 -445ZM1743.0 -554H1610.0V-293C1610.0 -219 1605.0 -184 1589.0 -160C1570.0 -127 1533.0 -109 1488.0 -109C1454.0 -109 1428.0 -120 1410.0 -144C1391.0 -168 1383.0 -208 1383.0 -283V-554H1250.0V-257C1250.0 -163 1261.0 -114 1292.0 -69C1329.0 -16 1388.0 13 1461.0 13C1528.0 13 1569.0 -4 1620.0 -53V0H1743.0ZM1874.0 0H2007.0V-128H1874.0Z"/>
 <path fill="url(#better-text-spectrum)" d="M2430.0 0H2627.0C2709.0 0 2769.0 -13 2814.0 -41C2875.0 -78 2910.0 -144 2910.0 -220C2910.0 -267 2897.0 -311 2874.0 -341C2853.0 -369 2832.0 -383 2784.0 -403C2844.0 -434 2866.0 -472 2866.0 -542C2866.0 -611 2836.0 -669 2782.0 -703C2738.0 -731 2692.0 -739 2582.0 -739H2430.0ZM2567.0 -131V-320H2632.0C2727.0 -320 2772.0 -289 2772.0 -224C2772.0 -159 2731.0 -131 2635.0 -131ZM2567.0 -454V-605H2623.0C2695.0 -605 2729.0 -581 2729.0 -530C2729.0 -477 2694.0 -454 2611.0 -454ZM3545.0 -218C3549.0 -238 3550.0 -250 3550.0 -270C3550.0 -441 3429.0 -567 3264.0 -567C3101.0 -567 2972.0 -438 2972.0 -275C2972.0 -113 3103.0 13 3272.0 13C3363.0 13 3434.0 -20 3492.0 -87C3513.0 -113 3527.0 -136 3536.0 -164H3391.0C3357.0 -124 3324.0 -109 3269.0 -109C3190.0 -109 3132.0 -151 3116.0 -218ZM3112.0 -335C3133.0 -407 3187.0 -445 3266.0 -445C3348.0 -445 3402.0 -406 3419.0 -335ZM3653.0 0H3786.0V-433H3866.0V-554H3786.0V-739H3653.0V-554H3588.0V-433H3653.0ZM3966.0 0H4099.0V-433H4179.0V-554H4099.0V-739H3966.0V-554H3901.0V-433H3966.0ZM4784.0 -218C4788.0 -238 4789.0 -250 4789.0 -270C4789.0 -441 4668.0 -567 4503.0 -567C4340.0 -567 4211.0 -438 4211.0 -275C4211.0 -113 4342.0 13 4511.0 13C4602.0 13 4673.0 -20 4731.0 -87C4752.0 -113 4766.0 -136 4775.0 -164H4630.0C4596.0 -124 4563.0 -109 4508.0 -109C4429.0 -109 4371.0 -151 4355.0 -218ZM4351.0 -335C4372.0 -407 4426.0 -445 4505.0 -445C4587.0 -445 4641.0 -406 4658.0 -335ZM4875.0 0H5008.0V-308C5005.0 -390 5047.0 -436 5127.0 -439V-567H5117.0C5060.0 -567 5032.0 -551 4997.0 -500V-554H4875.0ZM5182.0 0H5315.0V-128H5182.0Z"/>
 </svg>
 </h2>
 </div>
 <div class="story-half story-half--rainbow">
-<svg class="story-mark" viewBox="0 0 205 235" preserveAspectRatio="none" aria-hidden="true"><defs class="story-spectrum"></defs><path fill="url(#story-rainbow)" d="M0 0h88l117 118-117 117H0l118-117Z"/></svg>
+<svg class="story-mark" viewBox="0 0 205 235" preserveAspectRatio="none" aria-hidden="true"><path fill="url(#rainbow)" d="M0 0h88l117 118-117 117H0l118-117Z"/></svg>
 </div>
+</div>
+  <div class="approach-copy">
+    <div><h3>What you bring</h3><p>You know your game. You’ve put in the hours. Now you want to see where you stand.</p></div>
+    <div><h3>What Compete adds</h3><p>Find a guide for the part of your game that needs work. See when the next tournament starts and put what you’ve learned to the test.</p></div>
+  </div></div>
 </section>
-<section id="winner" class="interlock" lang="en" aria-label="Even a casual, can be a winner.">
-<svg class="interlock-mark" viewBox="0 0 570 500" aria-hidden="true">
-<defs class="interlock-spectrum"><linearGradient id="winner-text-spectrum" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="#c8294b"/><stop offset="20%" stop-color="#b75117"/><stop offset="40%" stop-color="#846a02"/><stop offset="60%" stop-color="#218348"/><stop offset="80%" stop-color="#167bad"/><stop offset="100%" stop-color="#6e41bc"/></linearGradient><path id="interlock-chevron" d="M0 117.5 117.5 0h88L88 117.5l117.5 117.5h-88Z"/></defs>
-<g class="interlock-left" transform="translate(105 222) rotate(45) translate(0 -117.5)">
-<use href="#interlock-chevron" fill="currentColor"/>
-</g>
-<g class="interlock-right" transform="translate(465 284.2253967444162) rotate(45) translate(-205.5 -117.5)">
-<g transform="translate(205.5 0) scale(-1 1)"><g class="winner-piece-sparks"></g><use href="#interlock-chevron" fill="url(#interlock-rainbow)"/></g>
-</g>
-<g class="interlock-copy">
-<text x="185" y="207">Even a casual,</text>
-<defs><path id="winner-outline" d="M290.198 319.234Q287.315 319.234 285.745 317.518Q284.174 315.801 284.174 312.73Q284.174 309.59 285.756 307.838Q287.338 306.086 290.245 306.086Q292.483 306.086 293.948 307.211Q295.413 308.336 295.788 310.316L292.471 310.48Q292.33 309.508 291.768 308.928Q291.205 308.348 290.174 308.348Q287.631 308.348 287.631 312.602Q287.631 316.984 290.221 316.984Q291.159 316.984 291.791 316.393Q292.424 315.801 292.577 314.629L295.881 314.781Q295.705 316.082 294.95 317.102Q294.194 318.121 292.963 318.678Q291.733 319.234 290.198 319.234ZM300.74 319.234Q298.9 319.234 297.869 318.232Q296.838 317.23 296.838 315.414Q296.838 313.445 298.121 312.414Q299.404 311.383 301.841 311.359L304.572 311.312V310.668Q304.572 309.426 304.138 308.822Q303.705 308.219 302.72 308.219Q301.806 308.219 301.379 308.635Q300.951 309.051 300.845 310.012L297.412 309.848Q297.728 307.996 299.105 307.041Q300.482 306.086 302.861 306.086Q305.263 306.086 306.564 307.27Q307.865 308.453 307.865 310.633V315.25Q307.865 316.316 308.105 316.721Q308.345 317.125 308.908 317.125Q309.283 317.125 309.634 317.055V318.836Q309.341 318.906 309.107 318.965Q308.873 319.023 308.638 319.059Q308.404 319.094 308.14 319.117Q307.877 319.141 307.525 319.141Q306.283 319.141 305.691 318.531Q305.099 317.922 304.982 316.738H304.912Q303.529 319.234 300.74 319.234ZM318.923 319V311.887Q318.923 308.547 316.661 308.547Q315.466 308.547 314.733 309.572Q314.001 310.598 314.001 312.203V319H310.708V309.156Q310.708 308.137 310.679 307.486Q310.649 306.836 310.614 306.32H313.755Q313.79 306.543 313.848 307.51Q313.907 308.477 313.907 308.84H313.954Q314.622 307.387 315.63 306.73Q316.638 306.074 318.032 306.074Q320.048 306.074 321.126 307.316Q322.204 308.559 322.204 310.949V319ZM343.136 312.613Q343.136 315.754 341.876 317.494Q340.616 319.234 338.273 319.234Q336.925 319.234 335.941 318.648Q334.956 318.062 334.429 316.961H334.405Q334.405 317.371 334.353 318.086Q334.3 318.801 334.241 319H331.042Q331.136 317.91 331.136 316.105V301.609H334.429V306.461L334.382 308.523H334.429Q335.542 306.086 338.484 306.086Q340.734 306.086 341.935 307.791Q343.136 309.496 343.136 312.613ZM350.538 319.234Q347.678 319.234 346.143 317.541Q344.608 315.848 344.608 312.602Q344.608 309.461 346.166 307.773Q347.725 306.086 350.584 306.086Q353.315 306.086 354.756 307.896Q356.198 309.707 356.198 313.199V313.293H348.065Q348.065 315.145 348.75 316.088Q349.436 317.031 350.702 317.031Q352.448 317.031 352.905 315.52L356.01 315.789Q354.663 319.234 350.538 319.234ZM367.391 319.234Q365.552 319.234 364.52 318.232Q363.489 317.23 363.489 315.414Q363.489 313.445 364.772 312.414Q366.055 311.383 368.493 311.359L371.223 311.312V310.668Q371.223 309.426 370.79 308.822Q370.356 308.219 369.372 308.219Q368.458 308.219 368.03 308.635Q367.602 309.051 367.497 310.012L364.063 309.848Q364.38 307.996 365.757 307.041Q367.134 306.086 369.513 306.086Q371.915 306.086 373.216 307.27Q374.516 308.453 374.516 310.633V315.25Q374.516 316.316 374.757 316.721Q374.997 317.125 375.559 317.125Q375.934 317.125 376.286 317.055V318.836Q375.993 318.906 375.759 318.965Q375.524 319.023 375.29 319.059Q375.055 319.094 374.792 319.117Q374.528 319.141 374.177 319.141Q372.934 319.141 372.343 318.531Q371.751 317.922 371.634 316.738H371.563Q370.18 319.234 367.391 319.234ZM397.288 319H393.808L391.792 311.266Q391.652 310.738 391.241 308.664L390.632 311.289L388.593 319H385.113L381.831 306.32H384.925L387.011 316.012L387.175 315.145L387.468 313.773L389.46 306.32H392.988L394.933 313.773Q395.097 314.383 395.413 316.012L395.741 314.465L397.57 306.32H400.616ZM401.795 304.035V301.609H405.088V304.035ZM401.795 319V306.32H405.088V319ZM416.228 319V311.887Q416.228 308.547 413.966 308.547Q412.771 308.547 412.039 309.572Q411.306 310.598 411.306 312.203V319H408.013V309.156Q408.013 308.137 407.984 307.486Q407.955 306.836 407.92 306.32H411.06Q411.095 306.543 411.154 307.51Q411.213 308.477 411.213 308.84H411.259Q411.927 307.387 412.935 306.73Q413.943 306.074 415.338 306.074Q417.353 306.074 418.431 307.316Q419.509 308.559 419.509 310.949V319ZM430.438 319V311.887Q430.438 308.547 428.177 308.547Q426.981 308.547 426.249 309.572Q425.516 310.598 425.516 312.203V319H422.223V309.156Q422.223 308.137 422.194 307.486Q422.165 306.836 422.13 306.32H425.27Q425.305 306.543 425.364 307.51Q425.423 308.477 425.423 308.84H425.47Q426.138 307.387 427.145 306.73Q428.153 306.074 429.548 306.074Q431.563 306.074 432.641 307.316Q433.72 308.559 433.72 310.949V319ZM441.625 319.234Q438.766 319.234 437.23 317.541Q435.695 315.848 435.695 312.602Q435.695 309.461 437.254 307.773Q438.813 306.086 441.672 306.086Q444.402 306.086 445.844 307.896Q447.285 309.707 447.285 313.199V313.293H439.152Q439.152 315.145 439.838 316.088Q440.523 317.031 441.789 317.031Q443.535 317.031 443.992 315.52L447.098 315.789Q445.75 319.234 441.625 319.234ZM449.331 319V309.297Q449.331 308.254 449.302 307.557Q449.273 306.859 449.238 306.32H452.378Q452.413 306.531 452.472 307.604Q452.53 308.676 452.53 309.027H452.577Q453.058 307.691 453.433 307.146Q453.808 306.602 454.323 306.338Q454.839 306.074 455.613 306.074Q456.245 306.074 456.632 306.25V309.004Q455.835 308.828 455.226 308.828Q453.995 308.828 453.31 309.824Q452.624 310.82 452.624 312.777V319ZM458.174 319V315.426H461.561V319Z"/></defs><g class="winner-letter-sparks"></g><path fill="url(#winner-text-spectrum)" d="M290.198 319.234Q287.315 319.234 285.745 317.518Q284.174 315.801 284.174 312.73Q284.174 309.59 285.756 307.838Q287.338 306.086 290.245 306.086Q292.483 306.086 293.948 307.211Q295.413 308.336 295.788 310.316L292.471 310.48Q292.33 309.508 291.768 308.928Q291.205 308.348 290.174 308.348Q287.631 308.348 287.631 312.602Q287.631 316.984 290.221 316.984Q291.159 316.984 291.791 316.393Q292.424 315.801 292.577 314.629L295.881 314.781Q295.705 316.082 294.95 317.102Q294.194 318.121 292.963 318.678Q291.733 319.234 290.198 319.234ZM300.74 319.234Q298.9 319.234 297.869 318.232Q296.838 317.23 296.838 315.414Q296.838 313.445 298.121 312.414Q299.404 311.383 301.841 311.359L304.572 311.312V310.668Q304.572 309.426 304.138 308.822Q303.705 308.219 302.72 308.219Q301.806 308.219 301.379 308.635Q300.951 309.051 300.845 310.012L297.412 309.848Q297.728 307.996 299.105 307.041Q300.482 306.086 302.861 306.086Q305.263 306.086 306.564 307.27Q307.865 308.453 307.865 310.633V315.25Q307.865 316.316 308.105 316.721Q308.345 317.125 308.908 317.125Q309.283 317.125 309.634 317.055V318.836Q309.341 318.906 309.107 318.965Q308.873 319.023 308.638 319.059Q308.404 319.094 308.14 319.117Q307.877 319.141 307.525 319.141Q306.283 319.141 305.691 318.531Q305.099 317.922 304.982 316.738H304.912Q303.529 319.234 300.74 319.234ZM304.572 313.129 302.884 313.152Q301.736 313.199 301.255 313.404Q300.775 313.609 300.523 314.031Q300.271 314.453 300.271 315.156Q300.271 316.059 300.687 316.498Q301.103 316.938 301.795 316.938Q302.568 316.938 303.207 316.516Q303.845 316.094 304.209 315.35Q304.572 314.605 304.572 313.773ZM318.923 319V311.887Q318.923 308.547 316.661 308.547Q315.466 308.547 314.733 309.572Q314.001 310.598 314.001 312.203V319H310.708V309.156Q310.708 308.137 310.679 307.486Q310.649 306.836 310.614 306.32H313.755Q313.79 306.543 313.848 307.51Q313.907 308.477 313.907 308.84H313.954Q314.622 307.387 315.63 306.73Q316.638 306.074 318.032 306.074Q320.048 306.074 321.126 307.316Q322.204 308.559 322.204 310.949V319ZM343.136 312.613Q343.136 315.754 341.876 317.494Q340.616 319.234 338.273 319.234Q336.925 319.234 335.941 318.648Q334.956 318.062 334.429 316.961H334.405Q334.405 317.371 334.353 318.086Q334.3 318.801 334.241 319H331.042Q331.136 317.91 331.136 316.105V301.609H334.429V306.461L334.382 308.523H334.429Q335.542 306.086 338.484 306.086Q340.734 306.086 341.935 307.791Q343.136 309.496 343.136 312.613ZM339.702 312.613Q339.702 310.457 339.07 309.414Q338.437 308.371 337.113 308.371Q335.777 308.371 335.079 309.49Q334.382 310.609 334.382 312.719Q334.382 314.734 335.068 315.859Q335.753 316.984 337.089 316.984Q339.702 316.984 339.702 312.613ZM350.538 319.234Q347.678 319.234 346.143 317.541Q344.608 315.848 344.608 312.602Q344.608 309.461 346.166 307.773Q347.725 306.086 350.584 306.086Q353.315 306.086 354.756 307.896Q356.198 309.707 356.198 313.199V313.293H348.065Q348.065 315.145 348.75 316.088Q349.436 317.031 350.702 317.031Q352.448 317.031 352.905 315.52L356.01 315.789Q354.663 319.234 350.538 319.234ZM350.538 308.16Q349.377 308.16 348.75 308.969Q348.123 309.777 348.088 311.23H353.01Q352.916 309.695 352.272 308.928Q351.627 308.16 350.538 308.16ZM367.391 319.234Q365.552 319.234 364.52 318.232Q363.489 317.23 363.489 315.414Q363.489 313.445 364.772 312.414Q366.055 311.383 368.493 311.359L371.223 311.312V310.668Q371.223 309.426 370.79 308.822Q370.356 308.219 369.372 308.219Q368.458 308.219 368.03 308.635Q367.602 309.051 367.497 310.012L364.063 309.848Q364.38 307.996 365.757 307.041Q367.134 306.086 369.513 306.086Q371.915 306.086 373.216 307.27Q374.516 308.453 374.516 310.633V315.25Q374.516 316.316 374.757 316.721Q374.997 317.125 375.559 317.125Q375.934 317.125 376.286 317.055V318.836Q375.993 318.906 375.759 318.965Q375.524 319.023 375.29 319.059Q375.055 319.094 374.792 319.117Q374.528 319.141 374.177 319.141Q372.934 319.141 372.343 318.531Q371.751 317.922 371.634 316.738H371.563Q370.18 319.234 367.391 319.234ZM371.223 313.129 369.536 313.152Q368.388 313.199 367.907 313.404Q367.427 313.609 367.175 314.031Q366.923 314.453 366.923 315.156Q366.923 316.059 367.339 316.498Q367.755 316.938 368.446 316.938Q369.22 316.938 369.858 316.516Q370.497 316.094 370.86 315.35Q371.223 314.605 371.223 313.773ZM397.288 319H393.808L391.792 311.266Q391.652 310.738 391.241 308.664L390.632 311.289L388.593 319H385.113L381.831 306.32H384.925L387.011 316.012L387.175 315.145L387.468 313.773L389.46 306.32H392.988L394.933 313.773Q395.097 314.383 395.413 316.012L395.741 314.465L397.57 306.32H400.616ZM401.795 304.035V301.609H405.088V304.035ZM401.795 319V306.32H405.088V319ZM416.228 319V311.887Q416.228 308.547 413.966 308.547Q412.771 308.547 412.039 309.572Q411.306 310.598 411.306 312.203V319H408.013V309.156Q408.013 308.137 407.984 307.486Q407.955 306.836 407.92 306.32H411.06Q411.095 306.543 411.154 307.51Q411.213 308.477 411.213 308.84H411.259Q411.927 307.387 412.935 306.73Q413.943 306.074 415.338 306.074Q417.353 306.074 418.431 307.316Q419.509 308.559 419.509 310.949V319ZM430.438 319V311.887Q430.438 308.547 428.177 308.547Q426.981 308.547 426.249 309.572Q425.516 310.598 425.516 312.203V319H422.223V309.156Q422.223 308.137 422.194 307.486Q422.165 306.836 422.13 306.32H425.27Q425.305 306.543 425.364 307.51Q425.423 308.477 425.423 308.84H425.47Q426.138 307.387 427.145 306.73Q428.153 306.074 429.548 306.074Q431.563 306.074 432.641 307.316Q433.72 308.559 433.72 310.949V319ZM441.625 319.234Q438.766 319.234 437.23 317.541Q435.695 315.848 435.695 312.602Q435.695 309.461 437.254 307.773Q438.813 306.086 441.672 306.086Q444.402 306.086 445.844 307.896Q447.285 309.707 447.285 313.199V313.293H439.152Q439.152 315.145 439.838 316.088Q440.523 317.031 441.789 317.031Q443.535 317.031 443.992 315.52L447.098 315.789Q445.75 319.234 441.625 319.234ZM441.625 308.16Q440.465 308.16 439.838 308.969Q439.211 309.777 439.176 311.23H444.098Q444.004 309.695 443.359 308.928Q442.715 308.16 441.625 308.16ZM449.331 319V309.297Q449.331 308.254 449.302 307.557Q449.273 306.859 449.238 306.32H452.378Q452.413 306.531 452.472 307.604Q452.53 308.676 452.53 309.027H452.577Q453.058 307.691 453.433 307.146Q453.808 306.602 454.323 306.338Q454.839 306.074 455.613 306.074Q456.245 306.074 456.632 306.25V309.004Q455.835 308.828 455.226 308.828Q453.995 308.828 453.31 309.824Q452.624 310.82 452.624 312.777V319ZM458.174 319V315.426H461.561V319Z"/>
-</g>
-</svg>
-</section>
-<section id="features" class="feature-scene" aria-label="Compete features" lang="en">
-<svg class="feature-chevron" viewBox="0 0 205 235" aria-hidden="true"><defs><linearGradient class="animated-spectrum" id="feature-spectrum" x1="0%" y1="100%" x2="100%" y2="0%">
-<stop offset="0%" stop-color="#fc4449"/>
-<stop offset="20%" stop-color="#ff9839"/>
-<stop offset="37%" stop-color="#fce64d"/>
-<stop offset="53%" stop-color="#67dc54"/>
-<stop offset="70%" stop-color="#32c7ef"/>
-<stop offset="84%" stop-color="#6358fa"/>
-<stop offset="100%" stop-color="#b348ee"/>
-</linearGradient></defs><path fill="url(#feature-spectrum)" d="M0 0h88l117 118-117 117H0l118-117Z"/></svg>
-<ul><li><span class="feature-gem" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5v2a4 4 0 0 0 4 4m7-6h3v2a4 4 0 0 1-4 4m-3 1v5m-4 2h8"/></svg></span><span>Discover</span><span class="feature-context"> tournaments</span></li><li><span class="feature-gem" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7h8c2 0 3 1 4 5l1 4c.4 2-1.2 3-2.8 1.6L15 15H9l-3.2 2.6C4.2 19 2.6 18 3 16l1-4c1-4 2-5 4-5zM6.5 11h4m-2-2v4"/><circle cx="16" cy="10.5" r=".8"/><circle cx="18" cy="12.5" r=".8"/></svg></span><span>Explore</span><span class="feature-context"> games</span></li><li><span class="feature-gem" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5"/></svg></span><span>Invite</span><span class="feature-context"> a friend</span></li></ul>
-</section>
-<div id="ahead">
-<section id="one-step-ahead" class="motion-study" lang="en" aria-label="One step ahead.">
-  <svg viewBox="0 0 700 350" role="img" aria-label="One step ahead.">
-    <defs><linearGradient class="animated-spectrum" id="ahead-spectrum" x1="0%" y1="100%" x2="100%" y2="0%">
-<stop offset="0%" stop-color="#fc4449"/>
-<stop offset="20%" stop-color="#ff9839"/>
-<stop offset="37%" stop-color="#fce64d"/>
-<stop offset="53%" stop-color="#67dc54"/>
-<stop offset="70%" stop-color="#32c7ef"/>
-<stop offset="84%" stop-color="#6358fa"/>
-<stop offset="100%" stop-color="#b348ee"/>
-</linearGradient><path id="ahead-chevron" d="M0 0h88l117 118-117 117H0l118-117Z"/></defs>
+<section id="features" class="chapter perks" aria-labelledby="perks-title">
+  <div class="page-width"><h2 id="perks-title" class="section-heading"><span>The perks</span></h2>
+  <div class="perk-layout">
+    <div class="demo-window" id="ahead"><div class="demo-pane" id="one-step-ahead"><svg viewBox="80 30 540 290" role="img" aria-label="One step ahead.">
+    
     <g class="speed-mark" transform="translate(262 80) scale(.4)"><use href="#ahead-chevron"/></g>
     <g class="speed-mark" transform="translate(355 80) scale(.4)" fill="url(#ahead-spectrum)"><use href="#ahead-chevron"/></g>
-    <text class="speed-caption" x="350" y="257" font-size="48">One step <tspan fill="url(#better-text-spectrum)">ahead.</tspan></text>
-  </svg>
-</section>
-</div>
-<section id="together" class="together-scene" lang="en" aria-labelledby="together-heading">
-<svg class="together-marks" viewBox="0 0 422 235" aria-hidden="true">
-  <g class="invite-left"><use href="#interlock-chevron"/></g>
-  <g class="invite-right"><use href="#ahead-chevron" x="217" fill="url(#ahead-spectrum)"/></g>
-</svg>
-<h2 id="together-heading">Better together.</h2>
-</section>
-<section id="house" class="house-scene" aria-label="Free. now and forever." lang="en">
-<svg class="house-marks" viewBox="-18 86 380 230" aria-hidden="true">
-  <defs>
-    <linearGradient id="forever-spectrum" href="#better-text-spectrum" gradientUnits="userSpaceOnUse" x1="164" x2="240" y1="255" y2="255" spreadMethod="reflect">
-      <animateTransform attributeName="gradientTransform" type="translate" values="0 0;-152 0" dur="6s" repeatCount="indefinite"/>
-    </linearGradient>
-    <clipPath id="house-left-half"><rect x="-120" y="-180" width="285" height="620"/></clipPath>
-    <clipPath id="house-right-half"><rect x="170" y="-180" width="290" height="620"/></clipPath>
-  </defs>
-  <g class="house-pair">
-    <g clip-path="url(#house-left-half)"><g class="house-left"><use href="#interlock-chevron"/></g></g>
-    <g clip-path="url(#house-right-half)"><g transform="translate(131 0)"><g class="house-right"><use href="#ahead-chevron" fill="url(#ahead-spectrum)"/></g></g></g>
-  </g>
-  <text class="house-copy" x="168" y="237"><tspan x="168" font-size="54">Free.</tspan><tspan x="168" dy="28" font-size="22">now and <tspan fill="url(#forever-spectrum)">forever</tspan>.</tspan></text>
-</svg>
-</section>
-<section id="invite-a-friend" class="motion-study" lang="en" aria-label="Invite a friend">
-  <svg viewBox="0 0 700 350" role="img" aria-label="Invite a friend">
+    <text class="speed-caption" x="350" y="257" font-size="48">One step <tspan fill="url(#panel-spectrum)">ahead.</tspan></text>
+  </svg></div>
+<div class="demo-pane" id="learn" hidden><svg viewBox="80 30 540 290" role="img" aria-label="Study the play"><g fill="none" stroke="#737b72" stroke-width="2" stroke-dasharray="4 8"><path d="M231 169L291 109L353 169L430 95"/></g><g class="play-piece"><use href="#interlock-chevron" transform="translate(203 141) scale(.22)"/></g><g class="play-piece"><use href="#ahead-chevron" transform="translate(275 86) scale(.2)" fill="url(#rainbow)"/></g><g class="play-piece"><use href="#interlock-chevron" transform="translate(331 145) scale(.2)"/></g><g class="play-piece"><use href="#ahead-chevron" transform="translate(413 66) scale(.23)" fill="url(#rainbow)"/></g><text x="350" y="257" font-size="39">Study the play.</text></svg></div>
+<div class="demo-pane" id="rank" hidden><svg viewBox="80 30 540 290" role="img" aria-label="Three chevrons climbing"><g class="rank-piece"><use href="#ahead-chevron" transform="translate(254 160) rotate(-90) scale(.24)"/></g><g class="rank-piece"><use href="#ahead-chevron" transform="translate(325 141) rotate(-90) scale(.28)"/></g><g class="rank-piece"><use href="#ahead-chevron" transform="translate(401 118) rotate(-90) scale(.33)" fill="url(#rainbow)"/></g><text x="350" y="257" font-size="39">Move up.</text></svg></div>
+<div class="demo-pane" id="invite-a-friend" hidden>
+  <svg viewBox="80 30 540 290" role="img" aria-label="Invite a friend">
     <defs>
       <path id="invite-route" d="M219 165C288 75 415 253 481 165"/>
       <mask id="invite-route-reveal" maskUnits="userSpaceOnUse" x="200" y="75" width="300" height="180">
@@ -341,299 +133,48 @@
     <circle class="invite-pulse" cx="495" cy="165" r="5" fill="none" stroke="#926bbc" stroke-width="2" opacity="0"/>
     <text x="350" y="268" font-size="37">Invite a friend</text>
   </svg>
+</div><div class="local-grid grid-reactions" aria-hidden="true"></div></div>
+    <div class="perk-options"><details name="perk" data-preview="one-step-ahead" open><summary><span>Find your next tournament.</span><i aria-hidden="true"></i></summary><p>Find events by game, date, and location. See when they start and how to enter.</p></details>
+<details name="perk" data-preview="learn"><summary><span>Sharpen your skills.</span><i aria-hidden="true"></i></summary><p>Find guides and tutorials for your game. Pick one thing to practice, then try it in a match.</p></details>
+<details name="perk" data-preview="rank"><summary><span>Rank up.</span><i aria-hidden="true"></i></summary><p>Build your Compete rank and track your progress over time.</p></details>
+<details name="perk" data-preview="invite-a-friend"><summary><span>Share your journey.</span><i aria-hidden="true"></i></summary><p>Share your progress with friends. When you find a tournament, invite them to play alongside you.</p></details></div>
+  </div></div>
+</section>
+<section id="pricing" class="chapter pricing" aria-labelledby="price-title">
+  <div class="page-width"><div class="section-heading"><span>Pricing</span></div>
+  <div class="price-layout"><div class="price-intro"><h2 id="price-title"><span class="sr">There is no pricing.</span><svg class="display-type" viewBox="0 -790 8588 1010" aria-hidden="true" focusable="false" style="--type-width:8.588em"><path d="M144 0H281V-608H418V-739H7V-608H144ZM453 0H586V-281C586 -336 591 -367 605 -392C625 -426 659 -445 703 -445C781 -445 811 -400 811 -283V0H944V-313C944 -394 934 -439 907 -480C870 -537 806 -568 727 -568C669 -568 626 -552 586 -516V-739H453ZM1580 -218C1584 -238 1585 -250 1585 -270C1585 -441 1464 -567 1299 -567C1136 -567 1007 -438 1007 -275C1007 -113 1138 13 1307 13C1398 13 1469 -20 1527 -87C1548 -113 1562 -136 1571 -164H1426C1392 -124 1359 -109 1304 -109C1225 -109 1167 -151 1151 -218ZM1147 -335C1168 -407 1222 -445 1301 -445C1383 -445 1437 -406 1454 -335ZM1649 0H1782V-308C1779 -390 1821 -436 1901 -439V-567H1891C1834 -567 1806 -551 1771 -500V-554H1649ZM2477 -218C2481 -238 2482 -250 2482 -270C2482 -441 2361 -567 2196 -567C2033 -567 1904 -438 1904 -275C1904 -113 2035 13 2204 13C2295 13 2366 -20 2424 -87C2445 -113 2459 -136 2468 -164H2323C2289 -124 2256 -109 2201 -109C2122 -109 2064 -151 2048 -218ZM2044 -335C2065 -407 2119 -445 2198 -445C2280 -445 2334 -406 2351 -335ZM2804 0H2937V-554H2804ZM2804 -614H2937V-739H2804ZM2987 -176C2993 -122 3002 -93 3024 -64C3060 -16 3123 13 3190 13C3301 13 3388 -70 3388 -176C3388 -260 3346 -304 3234 -338C3179 -355 3179 -355 3166 -361C3150 -369 3140 -382 3140 -399C3140 -425 3162 -445 3191 -445C3219 -445 3237 -430 3243 -401H3373C3371 -448 3360 -476 3333 -506C3298 -545 3246 -567 3191 -567C3087 -567 3007 -493 3007 -398C3007 -317 3050 -271 3161 -234C3211 -217 3216 -215 3230 -206C3246 -196 3255 -181 3255 -163C3255 -132 3230 -109 3195 -109C3156 -109 3134 -129 3121 -176ZM3698 0H3831V-261C3831 -335 3836 -367 3853 -394C3874 -427 3908 -445 3951 -445C3986 -445 4013 -433 4031 -410C4049 -386 4057 -345 4057 -271V0H4190V-297C4190 -396 4180 -444 4150 -487C4114 -539 4054 -567 3977 -567C3913 -567 3870 -549 3821 -501V-554H3698ZM4545 -567C4384 -567 4252 -436 4252 -277C4252 -117 4384 13 4546 13C4707 13 4841 -117 4841 -273C4841 -438 4712 -567 4545 -567ZM4546 -445C4635 -445 4707 -370 4707 -277C4707 -184 4635 -109 4547 -109C4457 -109 4386 -184 4386 -279C4386 -370 4458 -445 4546 -445ZM5152 185H5285V-52C5336 -7 5387 13 5455 13C5615 13 5732 -111 5732 -279C5732 -446 5616 -567 5457 -567C5381 -567 5317 -540 5274 -489V-554H5152ZM5439 -445C5529 -445 5598 -372 5598 -276C5598 -182 5529 -109 5441 -109C5347 -109 5277 -181 5277 -278C5277 -373 5347 -445 5439 -445ZM5790 0H5923V-308C5920 -390 5962 -436 6042 -439V-567H6032C5975 -567 5947 -551 5912 -500V-554H5790ZM6085 0H6218V-554H6085ZM6085 -614H6218V-739H6085ZM6700 -182C6667 -131 6629 -109 6574 -109C6482 -109 6413 -181 6413 -278C6413 -376 6478 -445 6571 -445C6631 -445 6673 -420 6700 -369H6850C6831 -425 6813 -454 6775 -489C6721 -539 6648 -567 6571 -567C6407 -567 6279 -440 6279 -277C6279 -116 6411 13 6575 13C6705 13 6804 -58 6850 -182ZM6921 0H7054V-554H6921ZM6921 -614H7054V-739H6921ZM7139 0H7272V-261C7272 -335 7277 -367 7294 -394C7315 -427 7349 -445 7392 -445C7427 -445 7454 -433 7472 -410C7490 -386 7498 -345 7498 -271V0H7631V-297C7631 -396 7621 -444 7591 -487C7555 -539 7495 -567 7418 -567C7354 -567 7311 -549 7262 -501V-554H7139ZM8147 -554V-484C8105 -540 8046 -567 7966 -567C7809 -567 7693 -445 7693 -281C7693 -110 7807 13 7965 13C8043 13 8095 -12 8147 -73C8142 46 8091 104 7992 104C7930 104 7892 88 7853 45H7702C7747 156 7851 221 7987 221C8087 221 8166 186 8218 120C8257 69 8274 1 8274 -105V-554ZM7981 -445C8076 -445 8141 -377 8141 -275C8141 -175 8079 -109 7983 -109C7888 -109 7827 -174 7827 -275C7827 -377 7888 -445 7981 -445ZM8380 0H8513V-128H8380Z"/></svg></h2>
+  <p>A free account gives you access to all four perks.</p></div>
+  <div id="house" class="house-scene" role="img" aria-label="It's Free.">
+<svg class="house-marks" viewBox="-18 86 380 230" aria-hidden="true">
+  <defs>
+    <clipPath id="house-left-half"><rect x="-120" y="-180" width="285" height="620"/></clipPath>
+    <clipPath id="house-right-half"><rect x="170" y="-180" width="290" height="620"/></clipPath>
+  </defs>
+  <g class="house-pair">
+    <g clip-path="url(#house-left-half)"><g class="house-left"><use href="#interlock-chevron"/></g></g>
+    <g clip-path="url(#house-right-half)"><g transform="translate(131 0)"><g class="house-right"><use href="#ahead-chevron" fill="url(#ahead-spectrum)"/></g></g></g>
+  </g>
+  <g class="house-copy" transform="translate(168 211)"><text y="0" font-size="22">It’s</text><text class="price-free" y="58" font-size="64" fill="url(#better-text-spectrum)">Free.</text></g>
+</svg>
+</div></div></div>
+</section>
+<section id="faq" class="chapter faq" aria-labelledby="faq-title">
+  <div class="page-width faq-layout"><h2 id="faq-title"><span class="sr">FAQ.</span><svg class="display-type" viewBox="0 -790 2183 1010" aria-hidden="true" focusable="false" style="--type-width:2.183em"><path d="M68 0H205V-303H433V-434H205V-608H444V-739H68ZM414 0H565L647 -191H910L989 0H1140L830 -739H722ZM697 -322 776 -546 855 -322ZM1913 -110C1900 -108 1894 -107 1885 -107C1861 -107 1843 -112 1811 -129C1871 -191 1900 -268 1900 -366C1900 -587 1733 -752 1508 -752C1287 -752 1115 -585 1115 -370C1115 -156 1292 13 1516 13C1590 13 1668 -9 1720 -45C1783 -1 1831 15 1896 15C1899 15 1905 15 1913 14ZM1604 -138C1573 -123 1553 -119 1516 -119C1422 -119 1353 -153 1296 -227C1327 -233 1342 -235 1367 -235C1448 -235 1518 -207 1604 -138ZM1702 -204C1612 -293 1486 -347 1369 -347C1324 -347 1289 -343 1254 -334C1252 -351 1252 -358 1252 -368C1252 -512 1361 -620 1507 -620C1653 -620 1762 -511 1762 -364C1762 -297 1742 -245 1702 -204ZM1975 0H2108V-128H1975Z"/></svg></h2><div class="faq-items"><details name="faq"><summary><span>Can I play in my first tournament?</span><i aria-hidden="true"></i></summary><p>Yes. Start with a game you know, then check the event’s entry requirements. Some tournaments are open to everyone, while others have rank or team requirements.</p></details>
+<details name="faq"><summary><span>Can I find tournaments near me?</span><i aria-hidden="true"></i></summary><p>Look for events by location to find a local tournament, or choose an online event you can play from home.</p></details>
+<details name="faq"><summary><span>Does Compete run the tournaments?</span><i aria-hidden="true"></i></summary><p>Compete brings tournaments together in one place. Each organizer sets the rules, the schedule, and how to enter.</p></details>
+<details name="faq"><summary><span>Do I need an account?</span><i aria-hidden="true"></i></summary><p>Yes. A free account lets you use Compete and keep track of your progress.</p></details></div></div>
+</section>
+<section id="get-started" class="final-cta" aria-labelledby="cta-title">
+  <div class="closing-emblem" id="together"><svg class="monogram" viewBox="0 0 422 235" aria-hidden="true" focusable="false"><use href="#interlock-chevron"/><use href="#ahead-chevron" x="217" fill="url(#rainbow)"/></svg></div>
+  <h2 id="cta-title" class="closing-claim"><span class="sr">They haven’t played you yet.</span><svg viewBox="0 -800 13390 1060" aria-hidden="true"><use href="#claim-outline" fill="url(#panel-spectrum)"/></svg></h2>
+  <a class="action" href="login.html">Find my next tournament</a>
+  <canvas class="cta-dots" aria-hidden="true" hidden></canvas>
+  <div class="local-grid grid-reactions" aria-hidden="true"></div>
 </section>
 </main>
-<script src="join-glow.js"></script>
-<script>
-const gridWaves = (() => {
-  const overlay = document.querySelector('.grid-reactions');
-  const dots = document.querySelector('.glow');
-  const releaseGlow = createJoinGlow(dots);
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const smooth = t => t * t * (3 - 2 * t);
-  let nextJoinEffect = 'grid';
-
-  function create() {
-    const wave = document.createElement('i');
-    wave.className = 'grid-echo';
-    overlay.append(wave);
-    return wave;
-  }
-
-  // Same one-second envelope as the wave at the end of the invitation.
-  function draw(wave, anchor, x, y, progress) {
-    if (progress <= 0 || progress >= 1 || reduced.matches) {
-      wave.style.opacity = 0;
-      return;
-    }
-    const matrix = anchor.getScreenCTM();
-    if (!matrix) return;
-    const point = new DOMPoint(x, y).matrixTransform(matrix);
-    const scale = 1 - .92 * (1 - progress) ** 3;
-    wave.style.transform = 'translate(' + point.x + 'px,' + point.y + 'px) translate(-50%,-50%) scale(' + scale + ')';
-    wave.style.opacity = .95 * smooth(Math.min(1, progress * 10)) * (1 - smooth(progress));
-  }
-
-  function emit(anchor, x, y) {
-    if (reduced.matches) return;
-    dots.hidden = true;
-    const wave = create();
-    const scene = anchor.closest('section');
-    const start = performance.now();
-    function tick(now) {
-      const progress = (now - start) / 1000;
-      const box = scene.getBoundingClientRect();
-      if (progress >= 1 || reduced.matches || box.bottom <= 0 || box.top >= innerHeight) {
-        wave.remove();
-        return;
-      }
-      draw(wave, anchor, x, y, progress);
-      requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }
-
-  function join(anchor, x, y) {
-    if (reduced.matches) return;
-    const scene = anchor.closest('section');
-    const box = scene.getBoundingClientRect();
-    if (box.bottom <= 0 || box.top >= innerHeight) return;
-    if (nextJoinEffect === 'grid') {
-      nextJoinEffect = 'dots';
-      emit(anchor, x, y);
-      return;
-    }
-    nextJoinEffect = 'grid';
-    releaseGlow(() => {
-      const bounds = scene.getBoundingClientRect();
-      if (dots.hidden || bounds.bottom <= 0 || bounds.top >= innerHeight) return null;
-      const matrix = anchor.getScreenCTM();
-      return matrix ? new DOMPoint(x, y).matrixTransform(matrix) : null;
-    });
-  }
-
-  return {create, draw, emit, join};
-})();
-</script>
-<script src="compete.js?v=join-particles" defer></script>
-<script>
-(() => {
-  const layer = document.querySelector('.cursor-light');
-  const halo = layer.querySelector('b');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const colors = ['#f34561','#ff973c','#e7c839','#51ca76','#27a8eb','#8958ed'];
-  let last = null;
-  let color = 0;
-  function dot(x, y) {
-    if (layer.childElementCount >= 20) layer.children[1].remove();
-    const point = document.createElement('i');
-    point.style.backgroundColor = colors[color++ % colors.length];
-    point.style.left = (x - 2) + 'px';
-    point.style.top = (y - 2) + 'px';
-    layer.append(point);
-    const fade = point.animate([
-      {opacity:.60, transform:'scale(1)'},
-      {opacity:0, transform:'translateY(-3px) scale(.45)'}
-    ], {duration:650, easing:'ease-out'});
-    fade.onfinish = () => point.remove();
-  }
-  function follow(event) {
-    if (!event.isPrimary || reduced.matches) return;
-    const x = event.clientX, y = event.clientY;
-    halo.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-    halo.style.opacity = '.16';
-    if (!last) { dot(x,y); last = {x,y}; return; }
-    const dx = x - last.x, dy = y - last.y;
-    const distance = Math.hypot(dx,dy);
-    if (distance < 9) return;
-    const steps = Math.min(5,Math.floor(distance / 9));
-    for (let n = 1; n <= steps; n++) dot(last.x + dx*n/steps, last.y + dy*n/steps);
-    last = {x,y};
-  }
-  function clear() { halo.style.opacity = '0'; last = null; }
-  window.addEventListener('pointermove', follow, {passive:true});
-  window.addEventListener('pointerdown', follow, {passive:true});
-  window.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') clear(); });
-  window.addEventListener('pointercancel', clear);
-  document.documentElement.addEventListener('pointerleave', clear);
-  window.addEventListener('blur', clear);
-  reduced.addEventListener('change', clear);
-})();
-</script>
-<script>
-document.querySelector('.login-cta').addEventListener('click', event => {
-  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  const rect = document.querySelector('.brand-lockup .logo').getBoundingClientRect();
-  try {
-    sessionStorage.setItem('compete-login-entry', JSON.stringify({x:rect.x, y:rect.y, width:rect.width, time:Date.now()}));
-  } catch {}
-});
-</script>
-<script>
-(() => {
-  const scene = document.querySelector('#features');
-  const mark = scene.querySelector('svg');
-  const items = [...scene.querySelectorAll('li')];
-  function measure() {
-    const box = mark.getBoundingClientRect();
-    const tip = box.top - scene.getBoundingClientRect().top + box.height / 2 + mark.clientWidth * .075;
-    items.forEach((item, index) => {
-      item.style.setProperty('--from-x', (scene.clientWidth/2 - item.offsetLeft - item.offsetWidth/2) + 'px');
-      item.style.setProperty('--rise', (tip - item.offsetTop - item.offsetHeight / 2) + 'px');
-      item.style.setProperty('--delay', (.76 + index * .24) + 's');
-    });
-  }
-  scene.style.position = 'relative';
-  measure();
-  new ResizeObserver(measure).observe(scene);
-  mark.addEventListener('transitionend', event => {
-    if (event.target === mark && event.propertyName === 'transform' && scene.classList.contains('is-open')) {
-      gridWaves.emit(mark, 205, 118);
-    }
-  });
-  scene.classList.add('is-ready');
-  const observer = new IntersectionObserver(([entry]) => {
-    if (entry.intersectionRatio >= .30) scene.classList.add('is-open');
-    else if (!entry.isIntersecting) scene.classList.remove('is-open');
-  }, {threshold:[0,.30]});
-  observer.observe(scene);
-})();
-</script>
-<script>
-(() => {
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.intersectionRatio >= .3) entry.target.classList.add('revealed');
-      else if (entry.intersectionRatio <= .01) entry.target.classList.remove('revealed');
-    }
-  }, {threshold:[0,.01,.3]});
-  // Emit where the two marks meet as they settle.
-  const impacts = [
-    ['#together', '.invite-right', 'invite-arrive', 'svg', 211, 12],
-    ['#house', '.house-right', 'house-right', '.house-pair', 168, 118]
-  ];
-  for (const [id, selector, animation, anchor, x, y] of impacts) {
-    const scene = document.querySelector(id);
-    const art = scene.querySelector(anchor);
-    scene.querySelector(selector).addEventListener('animationend', event => {
-      if (event.animationName === animation && scene.classList.contains('revealed')) {
-        gridWaves.join(art, x, y);
-      }
-    });
-    scene.dataset.ready = '';
-    observer.observe(scene);
-  }
-})();
-</script>
-<script>
-(() => {
-  if (!('IntersectionObserver' in window)) return;
-
-  const preference = matchMedia('(prefers-reduced-motion: reduce)');
-  const phase = (frame, from, to) => Math.max(0, Math.min(1, (frame - from) / (to - from)));
-  const smooth = t => t * t * (3 - 2 * t);
-  const easeOut = t => 1 - (1 - t) ** 3;
-
-  // Use the motion lab's 60 fps time scale, independent of display refresh rate.
-  function playOnEntry(section, lastFrame, draw) {
-    let request = 0;
-    let entered = false;
-    function showStill() {
-      cancelAnimationFrame(request);
-      draw(lastFrame);
-    }
-    function play() {
-      cancelAnimationFrame(request);
-      const start = performance.now();
-      draw(0);
-      function tick(now) {
-        const frame = Math.min(lastFrame, (now - start) * 0.06);
-        draw(frame);
-        if (frame < lastFrame) request = requestAnimationFrame(tick);
-      }
-      request = requestAnimationFrame(tick);
-    }
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.intersectionRatio >= 0.3 && !entered) {
-          entered = true;
-          if (!preference.matches) play();
-        } else if (!entry.isIntersecting) {
-          entered = false;
-          cancelAnimationFrame(request);
-          draw(preference.matches ? lastFrame : 0);
-        }
-      }
-    }, {threshold:[0, 0.3]});
-    draw(preference.matches ? lastFrame : 0);
-    observer.observe(section);
-    preference.addEventListener('change', () => {
-      if (preference.matches) showStill();
-      else if (entered) play();
-      else draw(0);
-    });
-  }
-
-  const speed = document.getElementById('one-step-ahead');
-  const caption = speed.querySelector('.speed-caption');
-  const speedWave = gridWaves.create();
-  const speedArt = speed.querySelector('svg');
-
-  const layers = Array.from(speed.querySelectorAll('.speed-mark'), mark => {
-    const copies = [];
-    for (let i = 0; i < 4; i++) {
-      const copy = mark.cloneNode(true);
-      copy.removeAttribute('class');
-      copy.setAttribute('opacity', '0');
-      mark.before(copy);
-      copies.push(copy);
-    }
-    return [...copies, mark];
-  });
-  function position(frame, index) {
-    const start = -210 - 22 * index;
-    const end = 262 + 93 * index;
-    return start + (end - start) * easeOut(phase(frame, 9 + 5 * index, 52 + 3 * index));
-  }
-  playOnEntry(speed, 110, frame => {
-    layers.forEach((copies, index) => {
-      const leadingX = position(frame, index);
-      copies.forEach((copy, j) => {
-        const x = position(frame - (4 - j) * 2.5, index);
-        copy.setAttribute('transform', 'translate(' + x + ' 80) scale(.4)');
-        if (j < 4) copy.setAttribute('opacity', (.035 + j * .045) * Math.min(1, Math.abs(leadingX - x) / 16));
-      });
-    });
-    gridWaves.draw(speedWave, speedArt, position(frame, 1) + 82, 127, phase(frame, 50, 110));
-    const reveal = smooth(phase(frame, 37, 62));
-    caption.setAttribute('opacity', reveal);
-    caption.setAttribute('transform', 'translate(0 ' + 10 * (1 - reveal) + ')');
-  });
-
-  const invite = document.getElementById('invite-a-friend');
-  const route = invite.querySelector('#invite-route');
-  const length = route.getTotalLength();
-  const reveal = invite.querySelector('mask use');
-  const dot = invite.querySelector('.invite-dot');
-  const receiver = invite.querySelector('.invite-destination');
-  const ring = invite.querySelector('.invite-pulse');
-  reveal.setAttribute('stroke-dasharray', length + ' ' + length);
-  const echo = gridWaves.create();
-  const inviteArt = invite.querySelector('svg');
-  playOnEntry(invite, 126, frame => {
-    const progress = smooth(phase(frame, 12, 66));
-    const point = route.getPointAtLength(length * progress);
-    reveal.setAttribute('stroke-dashoffset', length * (1 - progress));
-    dot.setAttribute('cx', point.x);
-    dot.setAttribute('cy', point.y);
-    dot.setAttribute('opacity', frame >= 12 && frame < 66 ? 1 : 0);
-    receiver.setAttribute('opacity', .3 + .7 * smooth(phase(frame, 65, 73)));
-    const pulse = phase(frame, 66, 89);
-    ring.setAttribute('r', 5 + 42 * easeOut(pulse));
-    ring.setAttribute('opacity', frame >= 66 ? .65 * (1 - pulse) : 0);
-    gridWaves.draw(echo, inviteArt, 495, 165, phase(frame, 66, 126));
-  });
-})();
-</script>
-</body>
-</html>
+<footer><div class="page-width footer-row">
+  <a class="footer-brand" href="#top" aria-label="Compete, back to top"><svg viewBox="120 146 1361 280" aria-hidden="true" focusable="false"><use href="#left"/><image href="wordmark.png" x="329" y="146" width="1067" height="279"/><use href="#rainbow-dot"/></svg></a>
+  <nav aria-label="Footer navigation"><a href="#features">Perks</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="login.html">Login</a></nav>
+  <small>© 2026 Compete</small>
+</div></footer>
+</body></html>

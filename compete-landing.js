@@ -1,0 +1,405 @@
+'use strict';
+
+const gridWaves = (() => {
+  const overlay = document.querySelector('.grid-reactions');
+  const dots = document.querySelector('.glow');
+  const releaseGlow = createJoinGlow(dots);
+  const closingDots = document.querySelector('.cta-dots');
+  const releaseClosingGlow = createJoinGlow(closingDots);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const smooth = t => t * t * (3 - 2 * t);
+  let nextJoinEffect = 'grid';
+
+  function create(container = overlay) {
+    const wave = document.createElement('i');
+    wave.className = 'grid-echo';
+    container.append(wave);
+    return wave;
+  }
+
+  // Same one-second envelope as the wave at the end of the invitation.
+  function draw(wave, anchor, x, y, progress) {
+    if (progress <= 0 || progress >= 1 || reduced.matches) {
+      wave.style.opacity = 0;
+      return;
+    }
+    const matrix = anchor.getScreenCTM();
+    if (!matrix) return;
+    const point = new DOMPoint(x, y).matrixTransform(matrix);
+    const bounds = wave.parentElement.getBoundingClientRect();
+    point.x -= bounds.left;
+    point.y -= bounds.top;
+    const scale = 1 - .92 * (1 - progress) ** 3;
+    wave.style.transform = 'translate(' + point.x + 'px,' + point.y + 'px) translate(-50%,-50%) scale(' + scale + ')';
+    wave.style.opacity = .95 * smooth(Math.min(1, progress * 10)) * (1 - smooth(progress));
+  }
+
+  function emit(anchor, x, y) {
+    if (reduced.matches) return;
+    dots.hidden = closingDots.hidden = true;
+    const scene = anchor.closest('section');
+    const wave = create(scene.querySelector('.local-grid') || overlay);
+    const start = performance.now();
+    function tick(now) {
+      const progress = (now - start) / 1000;
+      const box = scene.getBoundingClientRect();
+      if (progress >= 1 || reduced.matches || box.bottom <= 0 || box.top >= innerHeight) {
+        wave.remove();
+        return;
+      }
+      draw(wave, anchor, x, y, progress);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function join(anchor, x, y) {
+    if (reduced.matches) return;
+    const scene = anchor.closest('section');
+    const box = scene.getBoundingClientRect();
+    if (box.bottom <= 0 || box.top >= innerHeight) return;
+    if (nextJoinEffect === 'grid') {
+      nextJoinEffect = 'dots';
+      emit(anchor, x, y);
+      return;
+    }
+    nextJoinEffect = 'grid';
+    const useLocal = scene.contains(closingDots);
+    const canvas = useLocal ? closingDots : dots;
+    (useLocal ? dots : closingDots).hidden = true;
+    const release = useLocal ? releaseClosingGlow : releaseGlow;
+    release(() => {
+      const bounds = scene.getBoundingClientRect();
+      if (canvas.hidden || bounds.bottom <= 0 || bounds.top >= innerHeight) return null;
+      const matrix = anchor.getScreenCTM();
+      if (!matrix) return null;
+      const point = new DOMPoint(x, y).matrixTransform(matrix);
+      const surface = canvas.getBoundingClientRect();
+      return {x:point.x - surface.left, y:point.y - surface.top};
+    });
+  }
+
+  return {create, draw, emit, join};
+})();
+
+(() => {
+  const layer = document.querySelector('.cursor-light');
+  const halo = layer.querySelector('b');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const colors = ['#f34561','#ff973c','#e7c839','#51ca76','#27a8eb','#8958ed'];
+  let last = null;
+  let color = 0;
+  function dot(x, y) {
+    if (layer.childElementCount >= 20) layer.children[1].remove();
+    const point = document.createElement('i');
+    point.style.backgroundColor = colors[color++ % colors.length];
+    point.style.left = (x - 2) + 'px';
+    point.style.top = (y - 2) + 'px';
+    layer.append(point);
+    const fade = point.animate([
+      {opacity:.60, transform:'scale(1)'},
+      {opacity:0, transform:'translateY(-3px) scale(.45)'}
+    ], {duration:650, easing:'ease-out'});
+    fade.onfinish = () => point.remove();
+  }
+  function follow(event) {
+    if (!event.isPrimary || reduced.matches) return;
+    const x = event.clientX, y = event.clientY;
+    halo.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    halo.style.opacity = '.16';
+    if (!last) { dot(x,y); last = {x,y}; return; }
+    const dx = x - last.x, dy = y - last.y;
+    const distance = Math.hypot(dx,dy);
+    if (distance < 9) return;
+    const steps = Math.min(5,Math.floor(distance / 9));
+    for (let n = 1; n <= steps; n++) dot(last.x + dx*n/steps, last.y + dy*n/steps);
+    last = {x,y};
+  }
+  function clear() { halo.style.opacity = '0'; last = null; }
+  window.addEventListener('pointermove', follow, {passive:true});
+  window.addEventListener('pointerdown', follow, {passive:true});
+  window.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') clear(); });
+  window.addEventListener('pointercancel', clear);
+  document.documentElement.addEventListener('pointerleave', clear);
+  window.addEventListener('blur', clear);
+  reduced.addEventListener('change', clear);
+})();
+
+document.querySelector('.login-cta').addEventListener('click', event => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const rect = document.querySelector('.brand-lockup .logo').getBoundingClientRect();
+  try {
+    sessionStorage.setItem('compete-login-entry', JSON.stringify({x:rect.x, y:rect.y, width:rect.width, time:Date.now()}));
+  } catch {}
+});
+
+if ('IntersectionObserver' in window && 'ResizeObserver' in window) {
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+
+const story = document.querySelector('.story');
+if (story) {
+  function addSparks(host, path, count, outward = false) {
+    const svg = path.ownerSVGElement;
+    const layer = document.createElement('span');
+    layer.className = 'story-sparks';
+    layer.setAttribute('aria-hidden', 'true');
+    host.append(layer);
+    const palette = ['#f34561','#ff973c','#dfb92e','#51ca76','#27a8eb','#8958ed'];
+    const length = path.getTotalLength();
+    const origins = [];
+    for (let i = 0; i < count; i++) {
+      const spark = document.createElement('i');
+      const distance = length*(i+.5)/count;
+      const origin = path.getPointAtLength(distance);
+      let angle = i * 2.399963;
+      if (outward) {
+        const before = path.getPointAtLength(distance-1);
+        const after = path.getPointAtLength(distance+1);
+        angle = Math.atan2(after.y-before.y, after.x-before.x) + Math.PI/2;
+        const probe = new DOMPoint(origin.x+2*Math.cos(angle), origin.y+2*Math.sin(angle));
+        if (path.isPointInFill(probe)) angle += Math.PI;
+      }
+      const reach = outward ? 2 + (i % 3) * .5 : 6 + (i * 7 % 10);
+      const life = 2.7 + (i % 7) * .19;
+      const size = outward ? 1 + (i % 3) * .25 : 1.5 + (i % 4) * .38;
+      Object.assign(spark.style, {width:size+'px',height:size+'px',background:palette[i%palette.length]});
+      spark.style.setProperty('--dx',Math.cos(angle)*reach+'px');
+      spark.style.setProperty('--dy',Math.sin(angle)*reach+'px');
+      spark.style.setProperty('--life',life+'s');
+      spark.style.setProperty('--phase',-life*((i*.618034)%1)+'s');
+      origins.push(origin);
+      layer.append(spark);
+    }
+    function place() {
+      const view = svg.viewBox.baseVal;
+      // SVGs are centered horizontally in their hosts; the heading SVG fills its host.
+      const w = svg.clientWidth, h = svg.clientHeight;
+      const left = (host.clientWidth-w)/2;
+      origins.forEach((point,i)=>{
+        const spark = layer.children[i];
+        spark.style.left = left+(point.x-view.x)*w/view.width+'px';
+        spark.style.top = (point.y-view.y)*h/view.height+'px';
+      });
+    }
+    new ResizeObserver(place).observe(svg);
+    place();
+  }
+  addSparks(story.querySelector('.story-half--rainbow'),story.querySelector('.story-half--rainbow .story-mark path'),90);
+  addSparks(story.querySelector('h2'),story.querySelector('#better-outer-outline'),54,true);
+
+  const storyMarks = [...story.querySelectorAll('.story-mark')];
+  const storyHeading = story.querySelector('.story-copy h2');
+  let storyAnimations = [];
+  let storyEntered = false;
+
+  function animateStory() {
+    story.removeAttribute('data-waiting');
+    if (motion.matches) return;
+
+    storyAnimations = storyMarks.map((mark, index) => {
+      const side = index === 0 ? -1 : 1;
+      return mark.animate([
+        {transform: 'translate3d(' + side * 30 + 'vw,0,-210px) rotateY(' + side * 180 + 'deg)', opacity: 0},
+        {opacity: 1, offset: .34},
+        {transform: 'translate3d(0,0,0) rotateY(0deg)', opacity: 1}
+      ], {duration: 980, delay: 110, easing: 'cubic-bezier(.16,1,.30,1)', fill: 'backwards'});
+    });
+    const titleReveal = storyHeading.animate([
+      {opacity: 0, transform: 'translateY(12px)'},
+      {opacity: 1, transform: 'translateY(0)'}
+    ], {duration: 460, delay: 455, easing: 'ease-out', fill: 'backwards'});
+    storyAnimations.push(titleReveal);
+    titleReveal.onfinish = () => {
+      if (storyEntered) gridWaves.emit(storyHeading.querySelector('svg'), 3850, -315);
+    };
+  }
+
+  story.setAttribute('data-waiting', '');
+  const storyObserver = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio >= .36 && !storyEntered) {
+      storyEntered = true;
+      animateStory();
+    } else if (entry.intersectionRatio <= .12 && storyEntered) {
+      storyEntered = false;
+      story.setAttribute('data-waiting', '');
+      storyAnimations.forEach(animation => animation.cancel());
+      storyAnimations = [];
+    }
+  }, {threshold: [.12, .36]});
+
+  storyObserver.observe(story);
+}
+
+}
+
+(() => {
+  if (!('IntersectionObserver' in window)) return;
+
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  const phase = (frame, from, to) => Math.max(0, Math.min(1, (frame - from) / (to - from)));
+  const smooth = t => t * t * (3 - 2 * t);
+  const easeOut = t => 1 - (1 - t) ** 3;
+
+  // Use the motion lab's 60 fps time scale, independent of display refresh rate.
+  function playOnEntry(section, lastFrame, draw) {
+    let request = 0;
+    let entered = false;
+    function showStill() {
+      cancelAnimationFrame(request);
+      draw(lastFrame);
+    }
+    function play() {
+      cancelAnimationFrame(request);
+      const start = performance.now();
+      draw(0);
+      function tick(now) {
+        const frame = Math.min(lastFrame, (now - start) * 0.06);
+        draw(frame);
+        if (frame < lastFrame) request = requestAnimationFrame(tick);
+      }
+      request = requestAnimationFrame(tick);
+    }
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio >= 0.3 && !entered) {
+          entered = true;
+          if (preference.matches) showStill();
+          else play();
+        } else if (entry.intersectionRatio <= .01) {
+          entered = false;
+          cancelAnimationFrame(request);
+          draw(preference.matches ? lastFrame : 0);
+        }
+      }
+    }, {threshold:[0, .01, 0.3]});
+    draw(preference.matches ? lastFrame : 0);
+    observer.observe(section);
+    preference.addEventListener('change', () => {
+      if (preference.matches) showStill();
+      else if (entered) play();
+      else draw(0);
+    });
+  }
+
+  const speed = document.getElementById('one-step-ahead');
+  const caption = speed.querySelector('.speed-caption');
+  const speedWave = gridWaves.create(speed.parentElement.querySelector('.local-grid'));
+  const speedArt = speed.querySelector('svg');
+
+  const layers = Array.from(speed.querySelectorAll('.speed-mark'), mark => {
+    const copies = [];
+    for (let i = 0; i < 4; i++) {
+      const copy = mark.cloneNode(true);
+      copy.removeAttribute('class');
+      copy.setAttribute('opacity', '0');
+      mark.before(copy);
+      copies.push(copy);
+    }
+    return [...copies, mark];
+  });
+  function position(frame, index) {
+    const start = -210 - 22 * index;
+    const end = 262 + 93 * index;
+    return start + (end - start) * easeOut(phase(frame, 9 + 5 * index, 52 + 3 * index));
+  }
+  playOnEntry(speed, 110, frame => {
+    layers.forEach((copies, index) => {
+      const leadingX = position(frame, index);
+      copies.forEach((copy, j) => {
+        const x = position(frame - (4 - j) * 2.5, index);
+        copy.setAttribute('transform', 'translate(' + x + ' 80) scale(.4)');
+        if (j < 4) copy.setAttribute('opacity', (.035 + j * .045) * Math.min(1, Math.abs(leadingX - x) / 16));
+      });
+    });
+    gridWaves.draw(speedWave, speedArt, position(frame, 1) + 82, 127, phase(frame, 50, 110));
+    const reveal = smooth(phase(frame, 37, 62));
+    caption.setAttribute('opacity', reveal);
+    caption.setAttribute('transform', 'translate(0 ' + 10 * (1 - reveal) + ')');
+  });
+
+  const invite = document.getElementById('invite-a-friend');
+  const route = invite.querySelector('#invite-route');
+  let length = 0;
+  const reveal = invite.querySelector('mask use');
+  const dot = invite.querySelector('.invite-dot');
+  const receiver = invite.querySelector('.invite-destination');
+  const ring = invite.querySelector('.invite-pulse');
+  const echo = gridWaves.create(invite.parentElement.querySelector('.local-grid'));
+  const inviteArt = invite.querySelector('svg');
+  playOnEntry(invite, 126, frame => {
+    if (invite.hidden) return;
+    if (!length) {
+      length = route.getTotalLength();
+      reveal.setAttribute('stroke-dasharray', length + ' ' + length);
+    }
+    const progress = smooth(phase(frame, 12, 66));
+    const point = route.getPointAtLength(length * progress);
+    reveal.setAttribute('stroke-dashoffset', length * (1 - progress));
+    dot.setAttribute('cx', point.x);
+    dot.setAttribute('cy', point.y);
+    dot.setAttribute('opacity', frame >= 12 && frame < 66 ? 1 : 0);
+    receiver.setAttribute('opacity', .3 + .7 * smooth(phase(frame, 65, 73)));
+    const pulse = phase(frame, 66, 89);
+    ring.setAttribute('r', 5 + 42 * easeOut(pulse));
+    ring.setAttribute('opacity', frame >= 66 ? .65 * (1 - pulse) : 0);
+    gridWaves.draw(echo, inviteArt, 495, 165, phase(frame, 66, 126));
+  });
+})();
+
+// Keep the perk explanation and its illustration together, including on direct links.
+const perkList = document.querySelector('.perk-options');
+const perkRows = [...perkList.querySelectorAll('details')];
+const panes = [...document.querySelectorAll('.demo-pane')];
+function showPerk(row) {
+  for (const pane of panes) pane.hidden = pane.id !== row.dataset.preview;
+  for (const other of perkRows) {
+    if (other !== row) other.open = false;
+  }
+}
+for (const row of perkRows) {
+  row.addEventListener('toggle', () => {
+    if (row.open) showPerk(row);
+  });
+}
+function visitPerk() {
+  const id = location.hash.slice(1);
+  const row = perkRows.find(item => item.dataset.preview === id);
+  if (!row) return;
+  row.open = true;
+  showPerk(row);
+  document.getElementById(id).scrollIntoView({block:'center',behavior:'instant'});
+}
+visitPerk();
+window.addEventListener('hashchange', visitPerk);
+
+if ('IntersectionObserver' in window) {
+  const house = document.getElementById('house');
+  const closing = document.getElementById('together');
+  house.dataset.ready = '';
+  const copy = document.querySelector('.approach-copy');
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.target === copy) {
+        if (entry.isIntersecting) {
+          copy.classList.add('seen');
+          observer.unobserve(copy);
+        }
+      } else if (entry.intersectionRatio >= .35) {
+        entry.target.classList.add('revealed');
+      } else if (entry.intersectionRatio <= .01) {
+        entry.target.classList.remove('revealed');
+      }
+    }
+  }, {threshold:[0,.01,.35]});
+  [house,closing,copy].forEach(el=>observer.observe(el));
+  house.querySelector('.house-right').addEventListener('animationend', event => {
+    if (event.animationName === 'house-right' && house.classList.contains('revealed')) {
+      gridWaves.join(house.querySelector('.house-pair'),168,118);
+    }
+  });
+  closing.addEventListener('animationend',event=>{
+    if (event.animationName === 'close-right' && closing.classList.contains('revealed')) {
+      gridWaves.join(closing.querySelector('svg'),211,12);
+    }
+  });
+}
