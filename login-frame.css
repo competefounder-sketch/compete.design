@@ -131,14 +131,30 @@
   display:grid; grid-template-columns:1fr; align-items:stretch; min-width:0; min-height:52px; padding:0; border:0; background:transparent;
   font:700 clamp(1.05rem,3vw,1.25rem)/1.1 var(--font-compete);
 }
-.login-frame .method:nth-child(2) {--lift:5px; --drift:-2px; --phase:-2.8s; --period:6.4s;}
-.login-frame .method:nth-child(3) {--lift:4px; --drift:2px; --phase:-4s; --period:6.2s;}
-.login-frame .method:nth-child(4) {--lift:-5px; --drift:-2px; --phase:-.4s; --period:5.6s;}
+.provider-apple {--button-fill:#000; --button-label:#fff;}
+.provider-google {
+  --button-fill:#fff; --button-label:#1f1f1f; --button-border:#747775;
+}
+.login-frame .provider-google {--lift:5px; --drift:-2px; --phase:-2.8s; --period:6.4s;}
+.login-frame .provider-discord {
+  --button-fill:#5865f2; --button-label:#fff;
+  --lift:4px; --drift:2px; --phase:-4s; --period:6.2s;
+}
+.login-frame .provider-twitch {
+  --button-fill:#9146ff; --button-label:#fff;
+  --lift:-5px; --drift:-2px; --phase:-.4s; --period:5.6s;
+}
+[data-theme="dark"] .provider-apple {--button-fill:#fff; --button-label:#000;}
+[data-theme="dark"] .provider-google {
+  --button-fill:#131314; --button-label:#e3e3e3; --button-border:#8e918f;
+}
 .login-frame .method span {
-  display:grid; place-items:center; padding:8px; border:1px solid var(--field-rule);
-  background:color-mix(in srgb,var(--paper) 88%,transparent);
+  display:flex; align-items:center; justify-content:center; gap:6px; padding:8px 5px;
+  color:var(--button-label); background:var(--button-fill);
+  border:1px solid var(--button-border,var(--button-fill));
   box-shadow:0 4px 8px -5px rgb(0 0 0 / 35%);
 }
+.provider-google img {width:1em; height:auto; flex:none;}
 @media (prefers-reduced-motion:no-preference) {
   .login-frame .method span {
     animation:provider-float var(--period) ease-in-out var(--phase) infinite alternate;
@@ -146,10 +162,10 @@
   @keyframes provider-float {from {transform:translate(0,0);} to {transform:translate(var(--drift),var(--lift));}}
 }
 .login-frame .method:focus-visible span,.login-frame .method:active span {
-  animation-play-state:paused; border-color:var(--ink); background:var(--paper);
+  animation-play-state:paused; border-color:currentColor;
 }
 @media (hover:hover) {
-  .login-frame .method:hover span {animation-play-state:paused; border-color:var(--ink); background:var(--paper);}
+  .login-frame .method:hover span {animation-play-state:paused; border-color:currentColor;}
 }
 @media (prefers-reduced-motion:no-preference) {
   .frame-spectrum::before {animation:panel-spectrum-turn 8s linear infinite;}
