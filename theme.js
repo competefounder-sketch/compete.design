@@ -19,7 +19,7 @@
   function apply(value) {
     theme = value;
     root.dataset.theme = value;
-    themeMeta.content = value === 'dark' ? '#101113' : '#e9ebe3';
+    themeMeta.content = value === 'dark' ? '#08090a' : '#e9ebe3';
     for (const button of document.querySelectorAll('.theme-toggle')) {
       const label = value === 'dark' ? 'Light mode' : 'Dark mode';
       button.querySelector('.theme-label').textContent = label;

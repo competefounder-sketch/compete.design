@@ -37,12 +37,12 @@
 }
 :root[data-theme="dark"] {
   color-scheme:dark;
-  --paper:#101113;
+  --paper:#08090a;
   --ink:#f5f5f5;
   --line:#ffffff30;
   --rule:#ffffff42;
-  --grid:#ffffff24;
-  --landing-grid-center:#000a;
+  --grid:#ffffff1a;
+  --landing-grid-center:rgb(0 0 0 / 56%);
   --muted:#b6b6b6;
   --field-rule:#ffffff77;
   --hover:#ffffff12;
