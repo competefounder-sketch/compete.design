@@ -138,22 +138,10 @@ nav a:hover { text-decoration:underline; text-underline-offset:4px; }
 }
 .hero-mark-slot {display:block; width:.72em; aspect-ratio:205.5/235;}
 .hero-action-mark {display:block; width:100%; height:100%; fill:currentColor;}
-.hero-action > span {position:relative; z-index:1;}
-.hero-action-grid {
-  position:absolute; left:0; top:50%; transform:translateY(-50%); width:100%; height:var(--landing-cell);
-  overflow:visible; pointer-events:none; fill:none; stroke-width:1.5;
-}
-.hero-grid-dividers {opacity:.22; stroke-width:1;}
-.hero-grid-outline {opacity:.8; stroke-dasharray:1.5 1;}
 @media (prefers-reduced-motion:no-preference) {
-  .hero-action-grid {filter:hue-rotate(var(--compete-hue));}
-  .hero-grid-outline {animation:hero-grid-march 1s linear infinite;}
-  .hero-action:is(:hover,:focus-visible) .hero-grid-outline {opacity:1;}
   .hero-mark-right {animation:hero-action-nudge 1.8s ease-in-out infinite alternate;}
   :is(.login-open,.login-transit) .hero-mark-right {animation-play-state:paused;}
 }
-/* One dash plus one gap per cycle keeps the pattern continuous at the corners. */
-@keyframes hero-grid-march {from {stroke-dashoffset:0;} to {stroke-dashoffset:-2.5;}}
 @keyframes hero-action-nudge {from {transform:translateX(0);} to {transform:translateX(.28em);}}
 .chapter { position:relative; }
 .section-heading { display:flex; align-items:center; gap:18px; margin:0; color:var(--ink); font-size:.91rem; line-height:1.35; font-weight:600; }

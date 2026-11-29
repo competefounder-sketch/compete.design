@@ -1,22 +1,24 @@
 'use strict';
 
-// Keep the highlighted cells and the background on the same intersections.
+// Keep the background grid aligned with the hero action as the page scrolls.
 (() => {
   const backdrop = document.querySelector('.home-grid');
-  const row = document.querySelector('.hero-action-grid');
+  const action = document.querySelector('.hero-action');
   let pending = 0;
 
   function align() {
     pending = 0;
-    const box = row.getBoundingClientRect();
+    const box = action.getBoundingClientRect();
+    const cell = parseFloat(getComputedStyle(backdrop).getPropertyValue('--landing-cell'));
+    const top = box.top + (box.height - cell) / 2;
     const area = backdrop.getBoundingClientRect();
-    if (box.bottom < area.top || box.top > area.bottom) {
+    if (top + cell < area.top || top > area.bottom) {
       backdrop.style.removeProperty('--hero-grid-origin');
       return;
     }
     // The background line occupies the first pixel of each tile.
-    const x = (box.left - area.left - .5) % box.height;
-    const y = (box.top - area.top - .5) % box.height;
+    const x = (box.left - area.left - .5) % cell;
+    const y = (top - area.top - .5) % cell;
     backdrop.style.setProperty('--hero-grid-origin', x + 'px ' + y + 'px');
   }
 
