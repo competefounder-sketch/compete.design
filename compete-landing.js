@@ -379,20 +379,21 @@ if (story) {
   }));
   const drawRoute = routePlayer(hero.querySelector('#hero-invite-path'), hero.querySelector('mask use'), messenger);
   const heroWave = gridWaves.create();
-  const arrival = 5400;
-  const cycle = 8800;
+  const departure = 140;
+  const arrival = 2740;
+  const cycle = 4700;
   let elapsed = 0;
   let lastTick;
   let request = 0;
   let inView = false;
 
   function drawJourney(time) {
-    const progress = smooth(phase(time, 200, arrival));
-    const pulse = phase(time, arrival, arrival + 850);
-    const visible = 1 - smooth(phase(time, cycle - 500, cycle));
+    const progress = smooth(phase(time, departure, arrival));
+    const pulse = phase(time, arrival, arrival + 650);
+    const visible = 1 - smooth(phase(time, cycle - 320, cycle));
     drawRoute(progress);
     for (const stop of stops) stop.element.classList.toggle('reached', progress >= stop.distance);
-    messenger.setAttribute('opacity', smooth(phase(time, 0, 200)) * (1 - smooth(phase(time, arrival, arrival + 140))));
+    messenger.setAttribute('opacity', smooth(phase(time, 0, departure)) * (1 - smooth(phase(time, arrival, arrival + 140))));
     receiverMark.setAttribute('opacity', .66 + .34 * smooth(phase(time, arrival - 150, arrival + 200)) * visible);
     pulseRing.setAttribute('r', 5 + 27 * easeOut(pulse));
     pulseRing.setAttribute('opacity', time >= arrival ? .64 * (1 - pulse) : 0);

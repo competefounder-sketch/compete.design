@@ -8,16 +8,20 @@
 }
 .hero-route {fill:none; stroke:currentColor; stroke-width:2.5; stroke-dasharray:.15 8; stroke-linecap:round;}
 .hero-stop {text-anchor:middle; font-family:var(--font-compete);}
-.stop-place {font-size:24px; font-weight:700;}
-.stop-stat {font-size:18px; font-weight:400; fill:var(--muted);}
+.stop-place {font-size:14px; font-weight:700;}
+.stop-stat {font-size:12px; font-weight:400; fill:var(--muted);}
 .stop-stem {fill:none; stroke:currentColor; stroke-width:1; opacity:.36;}
 .stop-pin {fill:url(#ahead-spectrum); stroke:var(--paper); stroke-width:1.5;}
 @media (prefers-reduced-motion:no-preference) {
   .hero-scenes.is-playing .hero-stop {opacity:0;}
-  .hero-scenes.is-playing .hero-stop.reached {opacity:1; transition:opacity .3s ease-out;}
+  .hero-scenes.is-playing .hero-stop.reached {opacity:1; transition:opacity .16s ease-out;}
 }
 @media (max-width:480px) {
   .hero-scenes {width:calc(100% + 16px); margin-inline:-8px;}
+}
+@media (max-width:360px) {
+  .stop-place {font-size:16px;}
+  .stop-stat {font-size:14px;}
 }
 @media (max-height:550px) {
   #home.hero {min-height:calc(100svh - 68px); padding-block:20px;}
