@@ -12,11 +12,11 @@
 <script src="theme.js?v=2"></script>
 <link rel="stylesheet" href="compete.css?v=compete-lettering">
 <link rel="stylesheet" href="compete-landing.css?v=unframed">
-<link rel="stylesheet" href="hero-scenes.css?v=3">
+<link rel="stylesheet" href="hero-scenes.css?v=invite-stops">
 <link rel="stylesheet" href="site-menu.css?v=center">
 <script defer src="site-menu.js?v=center"></script>
 <script defer src="join-glow.js"></script>
-<script defer src="compete-landing.js?v=7"></script>
+<script defer src="compete-landing.js?v=invite-stops"></script>
 <link rel="stylesheet" href="onboarding.css?v=compete-lettering">
 <link rel="stylesheet" href="login-frame.css?v=18">
 <noscript><style>
@@ -92,23 +92,41 @@ body:has(#login:target) > :is(.skip-link,.topbar,.shell,footer,.cursor-light,.gl
 <main id="main" class="shell">
 <section id="home" class="hero" aria-label="Compete">
   <div class="hero-core">
-    <svg class="hero-scenes" viewBox="0 0 440 270" aria-hidden="true" focusable="false">
+    <svg class="hero-scenes" viewBox="12 10 416 204" role="img" aria-labelledby="hero-journey-title" aria-describedby="hero-journey-desc">
+      <title id="hero-journey-title">Invite a friend</title>
+      <desc id="hero-journey-desc">Example tournament journey: 5th place with 81% accuracy, 3rd place with 88% accuracy, and 1st place with 94% accuracy.</desc>
       <defs>
-        <path id="hero-invite-path" pathLength="1" d="M99 114 C163 27 283 201 341 114"/>
+        <path id="hero-invite-path" d="M99 114 C163 27 283 201 341 114"/>
         <mask id="hero-invite-reveal" maskUnits="userSpaceOnUse" x="90" y="45" width="260" height="140">
-          <use class="hero-route-reveal" href="#hero-invite-path" fill="none" stroke="white" stroke-width="10"/>
+          <use href="#hero-invite-path" fill="none" stroke="white" stroke-width="10"/>
         </mask>
       </defs>
-      <g class="hero-invitation" fill="none" stroke-linecap="round">
-        <use href="#hero-invite-path" stroke="currentColor" opacity=".42" stroke-width="2.5" stroke-dasharray=".003 .031" mask="url(#hero-invite-reveal)"/>
-        <use class="hero-messenger" href="#hero-invite-path" stroke="url(#ahead-spectrum)" stroke-width="9" stroke-dasharray=".0001 2"/>
-        <circle class="hero-receiver-pulse" cx="341" cy="114" r="6" stroke="url(#ahead-spectrum)" stroke-width="2"/>
+      <use href="#hero-invite-path" class="hero-route" opacity=".18"/>
+      <g class="hero-journey">
+        <use href="#hero-invite-path" class="hero-route" opacity=".7" mask="url(#hero-invite-reveal)"/>
+        <g class="hero-stop" data-stop=".22" transform="translate(149.66 88.98)">
+          <path class="stop-stem" d="M0 -6V-17"/>
+          <circle class="stop-pin" r="4"/>
+          <text class="stop-place" y="-45">5th place</text>
+          <text class="stop-stat" y="-23">81% accuracy</text>
+        </g>
+        <g class="hero-stop" data-stop=".50" transform="translate(220.48 113.15)">
+          <path class="stop-stem" d="M0 6V30"/>
+          <circle class="stop-pin" r="4"/>
+          <text class="stop-place" y="53">3rd place</text>
+          <text class="stop-stat" y="75">88% accuracy</text>
+        </g>
+        <g class="hero-stop" data-stop=".78" transform="translate(290.86 138.82)">
+          <path class="stop-stem" d="M0 -6V-67"/>
+          <circle class="stop-pin" r="4"/>
+          <text class="stop-place" y="-95">1st place</text>
+          <text class="stop-stat" y="-73">94% accuracy</text>
+        </g>
+        <circle class="hero-messenger" cx="99" cy="114" r="4.7" fill="url(#ahead-spectrum)" opacity="0"/>
       </g>
-      <g class="hero-speed-pass" transform="translate(-130 -18)"></g>
-      <g class="hero-pair">
-        <g class="hero-ink-mark"><use href="#interlock-chevron" transform="translate(-102.75 -117.5)"/></g>
-        <g class="hero-spectrum-mark"><use href="#ahead-chevron" fill="url(#ahead-spectrum)" transform="translate(-102.5 -117.5)"/></g>
-      </g>
+      <circle class="hero-receiver-pulse" cx="341" cy="114" r="5" fill="none" stroke="url(#ahead-spectrum)" stroke-width="2" opacity="0"/>
+      <use href="#interlock-chevron" transform="translate(28 74) scale(.34)"/>
+      <use class="hero-receiver" href="#ahead-chevron" fill="url(#ahead-spectrum)" transform="translate(342 74) scale(.34)"/>
     </svg>
     <h1 class="hero-title">The ultimate <span class="hero-free">free</span> platform for competitors.</h1>
     <a class="hero-action" href="#login">

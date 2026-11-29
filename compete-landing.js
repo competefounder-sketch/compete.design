@@ -308,7 +308,7 @@ if (story) {
     });
   }
 
-  // Both locations sample the same 110-frame speed pass, including all eight trail copies.
+  // The speed pass in Perks uses four trailing silhouettes per mark.
   function position(frame, index) {
     const start = -210 - 22 * index;
     const end = 262 + 93 * index;
@@ -348,76 +348,99 @@ if (story) {
 
   const speed = document.getElementById('one-step-ahead');
   const perkArt = speed.querySelector('svg');
-  const hero = document.querySelector('.hero-scenes');
-  const heroArt = hero.querySelector('.hero-speed-pass');
-  // Clone the original artwork before either player builds its trailing silhouettes.
-  for (const shape of perkArt.querySelectorAll('.speed-mark')) {
-    heroArt.append(shape.cloneNode(true));
-  }
   const drawPerkSpeed = createSpeedPass(perkArt, gridWaves.create(speed.parentElement.querySelector('.local-grid')));
   playOnEntry(speed, 110, drawPerkSpeed);
 
+  // Both invitations reveal the dotted curve up to the travelling point.
+  function routePlayer(path, mask, dot) {
+    let length = 0;
+    let lastProgress = -1;
+    return progress => {
+      if (progress === lastProgress) return;
+      if (!length) {
+        length = path.getTotalLength();
+        mask.setAttribute('stroke-dasharray', length + ' ' + length);
+      }
+      const point = path.getPointAtLength(length * progress);
+      mask.setAttribute('stroke-dashoffset', length * (1 - progress));
+      dot.setAttribute('cx', point.x);
+      dot.setAttribute('cy', point.y);
+      lastProgress = progress;
+    };
+  }
+
+  const hero = document.querySelector('.hero-scenes');
+  const journey = hero.querySelector('.hero-journey');
+  const messenger = hero.querySelector('.hero-messenger');
+  const pulseRing = hero.querySelector('.hero-receiver-pulse');
+  const receiverMark = hero.querySelector('.hero-receiver');
+  const stops = [...hero.querySelectorAll('.hero-stop')].map(element => ({
+    element, distance:Number(element.dataset.stop)
+  }));
+  const drawRoute = routePlayer(hero.querySelector('#hero-invite-path'), hero.querySelector('mask use'), messenger);
   const heroWave = gridWaves.create();
-  const drawHeroSpeed = createSpeedPass(heroArt, heroWave);
-  const root = document.documentElement;
-  let inView = false;
+  const arrival = 5400;
+  const cycle = 8800;
+  let elapsed = 0;
+  let lastTick;
   let request = 0;
-  let frameDrawn;
-  let clock;
+  let inView = false;
 
-  function sampleHeroSpeed() {
-    const duration = clock.effect.getTiming().duration;
-    const elapsed = clock.currentTime % duration;
-    const frame = Math.max(0, Math.min(110, (elapsed - duration * .29) * .06));
-    if (frame !== frameDrawn) {
-      drawHeroSpeed(frame);
-      frameDrawn = frame;
-    }
-    request = requestAnimationFrame(sampleHeroSpeed);
+  function drawJourney(time) {
+    const progress = smooth(phase(time, 200, arrival));
+    const pulse = phase(time, arrival, arrival + 850);
+    const visible = 1 - smooth(phase(time, cycle - 500, cycle));
+    drawRoute(progress);
+    for (const stop of stops) stop.element.classList.toggle('reached', progress >= stop.distance);
+    messenger.setAttribute('opacity', smooth(phase(time, 0, 200)) * (1 - smooth(phase(time, arrival, arrival + 140))));
+    receiverMark.setAttribute('opacity', .66 + .34 * smooth(phase(time, arrival - 150, arrival + 200)) * visible);
+    pulseRing.setAttribute('r', 5 + 27 * easeOut(pulse));
+    pulseRing.setAttribute('opacity', time >= arrival ? .64 * (1 - pulse) : 0);
+    journey.setAttribute('opacity', visible);
+    gridWaves.draw(heroWave, hero, 341, 114, phase(time, arrival, arrival + 1000));
   }
 
-  function syncHeroSpeed() {
+  function tick(now) {
+    if (lastTick !== undefined) elapsed = (elapsed + now - lastTick) % cycle;
+    lastTick = now;
+    drawJourney(elapsed);
+    request = requestAnimationFrame(tick);
+  }
+  function syncJourney() {
     cancelAnimationFrame(request);
-    const paused = !inView || document.hidden || preference.matches ||
-      root.classList.contains('login-transit') || root.classList.contains('login-open');
-    hero.classList.toggle('out-of-view', paused);
-    if (paused) {
+    lastTick = undefined;
+    const root = document.documentElement;
+    hero.classList.toggle('is-playing', !preference.matches);
+    if (preference.matches) {
+      drawJourney(arrival + 1100);
+    } else if (inView && !document.hidden && !root.matches('.login-transit,.login-open,.login-boot')) {
+      drawJourney(elapsed);
+      request = requestAnimationFrame(tick);
+    } else {
       heroWave.style.opacity = 0;
-      frameDrawn = undefined;
-      return;
     }
-    clock = heroArt.getAnimations().find(a => a.animationName === 'hero-show-speed');
-    if (clock) sampleHeroSpeed();
   }
-  drawHeroSpeed(0);
+  syncJourney();
   new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting;
-    syncHeroSpeed();
+    syncJourney();
   }).observe(hero);
-  new MutationObserver(syncHeroSpeed).observe(root, {attributes:true, attributeFilter:['class']});
-  document.addEventListener('visibilitychange', syncHeroSpeed);
-  preference.addEventListener('change', syncHeroSpeed);
+  new MutationObserver(syncJourney).observe(document.documentElement, {attributes:true, attributeFilter:['class']});
+  document.addEventListener('visibilitychange', syncJourney);
+  preference.addEventListener('change', syncJourney);
 
   const invite = document.getElementById('invite-a-friend');
   const route = invite.querySelector('#invite-route');
-  let length = 0;
   const reveal = invite.querySelector('mask use');
   const dot = invite.querySelector('.invite-dot');
+  const drawInviteRoute = routePlayer(route, reveal, dot);
   const receiver = invite.querySelector('.invite-destination');
   const ring = invite.querySelector('.invite-pulse');
   const echo = gridWaves.create(invite.parentElement.querySelector('.local-grid'));
   const inviteArt = invite.querySelector('svg');
   playOnEntry(invite, 126, frame => {
     if (invite.hidden) return;
-    if (!length) {
-      length = route.getTotalLength();
-      reveal.setAttribute('stroke-dasharray', length + ' ' + length);
-    }
-    const progress = smooth(phase(frame, 12, 66));
-    const point = route.getPointAtLength(length * progress);
-    reveal.setAttribute('stroke-dashoffset', length * (1 - progress));
-    dot.setAttribute('cx', point.x);
-    dot.setAttribute('cy', point.y);
+    drawInviteRoute(smooth(phase(frame, 12, 66)));
     dot.setAttribute('opacity', frame >= 12 && frame < 66 ? 1 : 0);
     receiver.setAttribute('opacity', .3 + .7 * smooth(phase(frame, 65, 73)));
     const pulse = phase(frame, 66, 89);
