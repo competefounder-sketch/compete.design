@@ -69,7 +69,7 @@
   mask-position:var(--hero-grid-origin,center);
 }
 .home-grid::before {
-  mask-image:linear-gradient(180deg,#000,var(--landing-grid-center,#0005) 38%,var(--landing-grid-center,#0005) 62%,#000);
+  mask-image:linear-gradient(180deg,#000,#0005 38%,#0005 62%,#000);
 }
 .grid-reactions { display:none; }
 .home-grid:has(+ .glow:not([hidden])) .grid-reactions { visibility:hidden; }
@@ -205,7 +205,6 @@ details p { margin:0 26px clamp(18px,2vw,28px) 0; max-width:46ch; color:var(--mu
 .faq-items details:first-child { border-top:0; }
 .faq-items details:first-child summary {padding-top:0;}
 .final-cta { position:relative; isolation:isolate; overflow:hidden; display:grid; justify-items:center; align-content:center; gap:clamp(24px,3vw,44px); min-height:clamp(355px,48vw,570px); padding:60px var(--inset); background:var(--paper); color:var(--ink); border-block:1px solid var(--rule); }
-[data-theme="dark"] .final-cta {background-color:transparent;}
 .final-cta>*:not(.local-grid) { position:relative; z-index:1; }
 .closing-emblem .monogram { width:clamp(60px,7vw,90px); }
 .closing-claim { margin:0; width:min(100%,815px); }
