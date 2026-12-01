@@ -396,7 +396,7 @@ if (story) {
   const ranks = hero.querySelector('.hero-ranks');
   const rungs = [...ranks.querySelector('.rank-rungs').children];
   const rankCaption = ranks.querySelector('.rank-caption');
-  const rankNames = ['Rank I', 'Rank II', 'Rank III'];
+  const rankNames = ['Rank 3', 'Rank 2', 'Rank 1'];
   let activeScene;
 
   let elapsed = 0;
