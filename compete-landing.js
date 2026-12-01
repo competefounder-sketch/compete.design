@@ -386,7 +386,11 @@ if (story) {
   const inviteDuration = 4700;
   const cupDuration = 4200;
   const rankDuration = 4300;
-  const cycle = inviteDuration + cupDuration + rankDuration;
+  const world = hero.querySelector('.hero-world');
+  const worldEvents = [...world.querySelectorAll('.world-event')].map(mark => ({
+    mark, pulse:mark.querySelector('.world-pulse')
+  }));
+  const worldDuration = 6500;
   const cup = hero.querySelector('.hero-cup');
   const cupMap = cup.querySelector('.cup-map');
   const signal = cup.querySelector('.cup-signal');
@@ -465,8 +469,34 @@ if (story) {
     rankCaption.setAttribute('opacity', 1 - Math.max(Math.sin(Math.PI * second), Math.sin(Math.PI * third)));
   }
 
+  function drawWorld(time) {
+    const open = smooth(phase(time, 0, 620)) * (1 - smooth(phase(time, worldDuration - 680, worldDuration)));
+    world.setAttribute('opacity', open);
+    pose(senderMark, 33, 113, 0, .12, open);
+    pose(receiverMark, 407, 113, 0, .12, open);
+    receiverMark.setAttribute('opacity', .66 + .34 * open);
+    worldEvents.forEach(({mark, pulse}, index) => {
+      const age = time - 560 - index * 920;
+      mark.setAttribute('opacity', smooth(phase(age, 0, 300)));
+      const wave = phase(age, 0, 850);
+      pulse.setAttribute('r', 4 + 12 * easeOut(wave));
+      pulse.setAttribute('opacity', .7 * (1 - wave));
+    });
+  }
+
+  const scenes = [
+    {scene:inviteScene, duration:inviteDuration, draw:drawJourney},
+    {scene:cup, duration:cupDuration, draw:drawCup},
+    {scene:ranks, duration:rankDuration, draw:drawRanks},
+    {scene:world, duration:worldDuration, draw:drawWorld}
+  ];
+  const cycle = scenes.reduce((total, entry) => total + entry.duration, 0);
   function drawHero(time) {
-    const scene = time < inviteDuration ? inviteScene : time < inviteDuration + cupDuration ? cup : ranks;
+    let index = 0;
+    while (time >= scenes[index].duration && index < scenes.length - 1) {
+      time -= scenes[index++].duration;
+    }
+    const {scene, draw} = scenes[index];
     if (activeScene !== scene) {
       if (activeScene) activeScene.setAttribute('display', 'none');
       scene.removeAttribute('display');
@@ -477,9 +507,7 @@ if (story) {
         receiverMark.setAttribute('transform', 'translate(342 74) scale(.34)');
       }
     }
-    if (scene === inviteScene) drawJourney(time);
-    else if (scene === cup) drawCup(time - inviteDuration);
-    else drawRanks(time - inviteDuration - cupDuration);
+    draw(time);
   }
 
   function tick(now) {
