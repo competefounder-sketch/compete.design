@@ -370,18 +370,35 @@ if (story) {
   }
 
   const hero = document.querySelector('.hero-scenes');
-  const journey = hero.querySelector('.hero-journey');
+  const inviteScene = hero.querySelector('.hero-invite');
+  const journey = inviteScene.querySelector('.hero-journey');
+  const senderMark = hero.querySelector('.hero-sender');
   const messenger = hero.querySelector('.hero-messenger');
   const pulseRing = hero.querySelector('.hero-receiver-pulse');
   const receiverMark = hero.querySelector('.hero-receiver');
-  const stops = [...hero.querySelectorAll('.hero-stop')].map(element => ({
+  const stops = [...journey.querySelectorAll('.hero-stop')].map(element => ({
     element, distance:Number(element.dataset.stop)
   }));
-  const drawRoute = routePlayer(hero.querySelector('#hero-invite-path'), hero.querySelector('mask use'), messenger);
+  const drawRoute = routePlayer(hero.querySelector('#hero-invite-path'), hero.querySelector('#hero-invite-reveal use'), messenger);
   const heroWave = gridWaves.create();
   const departure = 140;
   const arrival = 2740;
-  const cycle = 4700;
+  const inviteDuration = 4700;
+  const cupDuration = 4200;
+  const rankDuration = 4300;
+  const cycle = inviteDuration + cupDuration + rankDuration;
+  const cup = hero.querySelector('.hero-cup');
+  const cupMap = cup.querySelector('.cup-map');
+  const signal = cup.querySelector('.cup-signal');
+  const selection = cup.querySelector('.cup-selection');
+  const ripple = selection.querySelector('.cup-ripple');
+  const drawCupRoute = routePlayer(hero.querySelector('#hero-cup-route'), hero.querySelector('#hero-cup-reveal use'), signal);
+  const ranks = hero.querySelector('.hero-ranks');
+  const rungs = [...ranks.querySelector('.rank-rungs').children];
+  const rankCaption = ranks.querySelector('.rank-caption');
+  const rankNames = ['Rank I', 'Rank II', 'Rank III'];
+  let activeScene;
+
   let elapsed = 0;
   let lastTick;
   let request = 0;
@@ -390,21 +407,85 @@ if (story) {
   function drawJourney(time) {
     const progress = smooth(phase(time, departure, arrival));
     const pulse = phase(time, arrival, arrival + 650);
-    const visible = 1 - smooth(phase(time, cycle - 320, cycle));
+    const visible = 1 - smooth(phase(time, inviteDuration - 320, inviteDuration));
+    inviteScene.setAttribute('opacity', smooth(phase(time, 0, departure)) * visible);
     drawRoute(progress);
     for (const stop of stops) stop.element.classList.toggle('reached', progress >= stop.distance);
     messenger.setAttribute('opacity', smooth(phase(time, 0, departure)) * (1 - smooth(phase(time, arrival, arrival + 140))));
     receiverMark.setAttribute('opacity', .66 + .34 * smooth(phase(time, arrival - 150, arrival + 200)) * visible);
     pulseRing.setAttribute('r', 5 + 27 * easeOut(pulse));
     pulseRing.setAttribute('opacity', time >= arrival ? .64 * (1 - pulse) : 0);
-    journey.setAttribute('opacity', visible);
     gridWaves.draw(heroWave, hero, 341, 114, phase(time, arrival, arrival + 1000));
+  }
+
+  // Every scene moves the same two marks from, and back to, the invitation pose.
+  function pose(mark, x, y, angle, scale, mix) {
+    const isLeft = mark === senderMark;
+    const pivot = isLeft ? 102.75 : 102.5;
+    const homeX = (isLeft ? 28 : 342) + pivot * .34;
+    const homeY = 74 + 117.5 * .34;
+    mark.setAttribute('transform',
+      'translate(' + (homeX + (x - homeX) * mix) + ' ' + (homeY + (y - homeY) * mix) + ')' +
+      ' rotate(' + angle * mix + ') scale(' + (.34 + (scale - .34) * mix) + ')' +
+      ' translate(' + -pivot + ' -117.5)');
+  }
+
+  function drawCup(time) {
+    const appear = smooth(phase(time, 0, 360));
+    const leave = smooth(phase(time, 3480, cupDuration));
+    const progress = smooth(phase(time, 260, 1720));
+    const lock = smooth(phase(time, 1450, 2150)) * (1 - leave);
+    const pulse = phase(time, 2050, 2750);
+    cup.setAttribute('opacity', appear * (1 - leave));
+    cupMap.setAttribute('opacity', 1 - .75 * lock);
+    drawCupRoute(progress);
+    selection.setAttribute('opacity', smooth(phase(time, 1780, 2200)));
+    ripple.setAttribute('r', 5 + 15 * easeOut(pulse));
+    ripple.setAttribute('opacity', 1 - pulse);
+    pose(senderMark, 254, 75, 0, .185, lock);
+    pose(receiverMark, 302, 75, 0, .185, lock);
+    receiverMark.setAttribute('opacity', .66 + .34 * lock);
+  }
+
+  function drawRanks(time) {
+    const fold = smooth(phase(time, 0, 760));
+    const leave = smooth(phase(time, 3480, rankDuration));
+    const stack = fold * (1 - leave);
+    const second = smooth(phase(time, 1240, 1610));
+    const third = smooth(phase(time, 2130, 2500));
+    const height = 140 - 29 * (second + third);
+    pose(senderMark, 220, height + 12, 90, .20, stack);
+    pose(receiverMark, 220, height - 12, -90, .20, stack);
+    receiverMark.setAttribute('opacity', .66 + .34 * stack);
+    ranks.setAttribute('opacity', stack);
+    const reached = [1, second, third];
+    rungs.forEach((rung, i) => rung.setAttribute('opacity', .18 + .62 * reached[i]));
+    const index = Number(second >= .5) + Number(third >= .5);
+    if (rankCaption.textContent !== rankNames[index]) rankCaption.textContent = rankNames[index];
+    rankCaption.setAttribute('opacity', 1 - Math.max(Math.sin(Math.PI * second), Math.sin(Math.PI * third)));
+  }
+
+  function drawHero(time) {
+    const scene = time < inviteDuration ? inviteScene : time < inviteDuration + cupDuration ? cup : ranks;
+    if (activeScene !== scene) {
+      if (activeScene) activeScene.setAttribute('display', 'none');
+      scene.removeAttribute('display');
+      activeScene = scene;
+      heroWave.style.opacity = 0;
+      if (scene === inviteScene) {
+        senderMark.setAttribute('transform', 'translate(28 74) scale(.34)');
+        receiverMark.setAttribute('transform', 'translate(342 74) scale(.34)');
+      }
+    }
+    if (scene === inviteScene) drawJourney(time);
+    else if (scene === cup) drawCup(time - inviteDuration);
+    else drawRanks(time - inviteDuration - cupDuration);
   }
 
   function tick(now) {
     if (lastTick !== undefined) elapsed = (elapsed + now - lastTick) % cycle;
     lastTick = now;
-    drawJourney(elapsed);
+    drawHero(elapsed);
     request = requestAnimationFrame(tick);
   }
   function syncJourney() {
@@ -413,9 +494,9 @@ if (story) {
     const root = document.documentElement;
     hero.classList.toggle('is-playing', !preference.matches);
     if (preference.matches) {
-      drawJourney(arrival + 1100);
+      drawHero(arrival + 1100);
     } else if (inView && !document.hidden && !root.matches('.login-transit,.login-open,.login-boot')) {
-      drawJourney(elapsed);
+      drawHero(elapsed);
       request = requestAnimationFrame(tick);
     } else {
       heroWave.style.opacity = 0;

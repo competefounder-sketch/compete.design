@@ -27,3 +27,11 @@
   #home.hero {min-height:calc(100svh - 68px); padding-block:20px;}
   .hero-scenes {width:min(100%,82svh); margin:0 auto 6px;}
 }
+.hero-caption {
+  font-family:var(--font-compete);
+  font-size:14px;
+  font-weight:700;
+  text-anchor:middle;
+}
+.cup-options {fill:var(--paper); stroke:currentColor; stroke-width:1.5; opacity:.5;}
+.rank-rungs {fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-dasharray:1 5;}

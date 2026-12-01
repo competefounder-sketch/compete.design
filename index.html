@@ -12,11 +12,11 @@
 <script src="theme.js?v=2"></script>
 <link rel="stylesheet" href="compete.css?v=compete-lettering">
 <link rel="stylesheet" href="compete-landing.css?v=unframed">
-<link rel="stylesheet" href="hero-scenes.css?v=invite-compact">
+<link rel="stylesheet" href="hero-scenes.css?v=journey-trio">
 <link rel="stylesheet" href="site-menu.css?v=center">
 <script defer src="site-menu.js?v=center"></script>
 <script defer src="join-glow.js"></script>
-<script defer src="compete-landing.js?v=invite-compact"></script>
+<script defer src="compete-landing.js?v=journey-trio"></script>
 <link rel="stylesheet" href="onboarding.css?v=compete-lettering">
 <link rel="stylesheet" href="login-frame.css?v=18">
 <noscript><style>
@@ -93,14 +93,19 @@ body:has(#login:target) > :is(.skip-link,.topbar,.shell,footer,.cursor-light,.gl
 <section id="home" class="hero" aria-label="Compete">
   <div class="hero-core">
     <svg class="hero-scenes" viewBox="12 10 416 204" role="img" aria-labelledby="hero-journey-title" aria-describedby="hero-journey-desc">
-      <title id="hero-journey-title">Invite a friend</title>
-      <desc id="hero-journey-desc">Example tournament journey: 5th place with 81% accuracy, 3rd place with 88% accuracy, and 1st place with 94% accuracy.</desc>
+      <title id="hero-journey-title">Share your journey, find a tournament and rank up</title>
+      <desc id="hero-journey-desc">A player shares three results: 5th, 3rd and 1st place. The two Compete chevrons then select an online cup and climb through three ranks.</desc>
       <defs>
         <path id="hero-invite-path" d="M99 114 C163 27 283 201 341 114"/>
         <mask id="hero-invite-reveal" maskUnits="userSpaceOnUse" x="90" y="45" width="260" height="140">
           <use href="#hero-invite-path" fill="none" stroke="white" stroke-width="10"/>
         </mask>
+        <path id="hero-cup-route" d="M99 114H144C198 114 193 75 250 75H278"/>
+        <mask id="hero-cup-reveal" maskUnits="userSpaceOnUse" x="90" y="65" width="200" height="60">
+          <use href="#hero-cup-route" fill="none" stroke="white" stroke-width="10"/>
+        </mask>
       </defs>
+      <g class="hero-invite">
       <use href="#hero-invite-path" class="hero-route" opacity=".18"/>
       <g class="hero-journey">
         <use href="#hero-invite-path" class="hero-route" opacity=".7" mask="url(#hero-invite-reveal)"/>
@@ -125,7 +130,29 @@ body:has(#login:target) > :is(.skip-link,.topbar,.shell,footer,.cursor-light,.gl
         <circle class="hero-messenger" cx="99" cy="114" r="4.7" fill="url(#ahead-spectrum)" opacity="0"/>
       </g>
       <circle class="hero-receiver-pulse" cx="341" cy="114" r="5" fill="none" stroke="url(#ahead-spectrum)" stroke-width="2" opacity="0"/>
-      <use href="#interlock-chevron" transform="translate(28 74) scale(.34)"/>
+      </g>
+      <g class="hero-cup" display="none">
+        <g class="cup-map">
+          <path class="hero-route" opacity=".22" d="M144 114H278 M144 114C198 114 193 153 250 153H278"/>
+          <use href="#hero-cup-route" class="hero-route" opacity=".28"/>
+          <use href="#hero-cup-route" class="hero-route" opacity=".8" mask="url(#hero-cup-reveal)"/>
+          <g class="cup-options"><circle cx="278" cy="114" r="3"/><circle cx="278" cy="153" r="3"/></g>
+        </g>
+        <circle class="cup-signal" r="4.7" fill="url(#ahead-spectrum)"/>
+        <g class="cup-selection" transform="translate(278 75)">
+          <circle class="cup-ripple" fill="none" stroke="url(#ahead-spectrum)" stroke-width="1.5"/>
+          <text class="hero-caption" y="44">Online cup</text>
+        </g>
+      </g>
+      <g class="hero-ranks" display="none">
+        <g class="rank-rungs">
+          <path d="M150 140h35m70 0h35"/>
+          <path d="M150 111h35m70 0h35"/>
+          <path d="M150 82h35m70 0h35"/>
+        </g>
+        <text class="hero-caption rank-caption" x="220" y="191">Rank I</text>
+      </g>
+      <use class="hero-sender" href="#interlock-chevron" transform="translate(28 74) scale(.34)"/>
       <use class="hero-receiver" href="#ahead-chevron" fill="url(#ahead-spectrum)" transform="translate(342 74) scale(.34)"/>
     </svg>
     <h1 class="hero-title">The ultimate <span class="hero-free">free</span> platform for competitors.</h1>
